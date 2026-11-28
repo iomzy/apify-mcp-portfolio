@@ -1,0 +1,96 @@
+{
+  "title": "Ashby & Lever Tech Jobs Scraper Input",
+  "description": "Extract structured startup and tech job postings from public Ashby (api.ashbyhq.com) and Lever (api.lever.co) ATS job boards in a unified JSON schema.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "ashbySlugs": {
+      "title": "Ashby Board Slugs or URLs",
+      "type": "array",
+      "description": "List of Ashby board slugs (e.g. 'linear', 'openai', 'ramp', 'notion') or full URLs (e.g. 'https://jobs.ashbyhq.com/linear').",
+      "editor": "stringList",
+      "prefill": ["linear", "ramp"],
+      "items": { "type": "string" }
+    },
+    "leverSlugs": {
+      "title": "Lever Board Slugs or URLs",
+      "type": "array",
+      "description": "List of Lever board slugs (e.g. 'palantir', 'netflix', 'spotify') or full URLs (e.g. 'https://jobs.lever.co/palantir').",
+      "editor": "stringList",
+      "prefill": ["palantir"],
+      "items": { "type": "string" }
+    },
+    "keywordFilter": {
+      "title": "Keyword Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive keyword match against job title, department, or team (e.g. 'engineer', 'sales', 'AI').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "departmentFilter": {
+      "title": "Department / Team Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive substring match against department or team name.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "locationFilter": {
+      "title": "Location Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive substring match against job location or country.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "remoteOnly": {
+      "title": "Remote Jobs Only",
+      "type": "boolean",
+      "description": "If true, return only roles marked as remote or distributed.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted Within Last N Days",
+      "type": "integer",
+      "description": "Filter to jobs published within the last N days (0 = all active jobs).",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 365
+    },
+    "includeContent": {
+      "title": "Include Full Job Description",
+      "type": "boolean",
+      "description": "If true, includes descriptionText and descriptionHtml. Leave false for lean, fast MCP runs.",
+      "default": false
+    },
+    "maxJobsPerBoard": {
+      "title": "Max Jobs Per Board",
+      "type": "integer",
+      "description": "Maximum number of matched jobs emitted per company board (sorted newest-first).",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxTotalJobs": {
+      "title": "Max Total Jobs",
+      "type": "integer",
+      "description": "Hard cap on total jobs pushed across all boards in one run.",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "concurrency": {
+      "title": "Concurrent Board Requests",
+      "type": "integer",
+      "description": "Number of company boards fetched concurrently (1-10).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration (Optional)",
+      "type": "object",
+      "description": "Ashby and Lever public posting APIs work directly without proxies.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": false }
+    }
+  }
+}

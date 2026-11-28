@@ -1,0 +1,99 @@
+{
+  "title": "Greenhouse Jobs & Hiring Signals Scraper Input",
+  "description": "Fetch structured open job postings, departments, office locations, and hiring signals from any company's public Greenhouse ATS job board. Accepts bare board slugs (e.g. 'anthropic', 'figma') or full Greenhouse board URLs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companySlugs": {
+      "title": "Company Board Slugs or Greenhouse URLs",
+      "type": "array",
+      "description": "List of Greenhouse company board tokens (e.g. 'anthropic', 'figma', 'airbnb', 'stripe') or full URLs (e.g. 'https://boards.greenhouse.io/figma' or 'https://job-boards.greenhouse.io/anthropic').",
+      "editor": "stringList",
+      "prefill": ["anthropic", "figma"],
+      "items": {
+        "type": "string"
+      }
+    },
+    "keywordFilter": {
+      "title": "Keyword Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive keyword to filter jobs by title or department (e.g. 'engineer', 'product manager', 'AI'). Set matchKeywordInDescription=true to also search full job descriptions.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "matchKeywordInDescription": {
+      "title": "Also Search Keyword in Description",
+      "type": "boolean",
+      "description": "If true (requires includeContent=true), also matches keywordFilter against full job description text.",
+      "default": false
+    },
+    "departmentFilter": {
+      "title": "Department Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive substring match against job departments (e.g. 'Engineering', 'Sales', 'Product').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "locationFilter": {
+      "title": "Location Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive substring match against job location or office names (e.g. 'San Francisco', 'London', 'New York', 'Remote').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "remoteOnly": {
+      "title": "Remote Jobs Only",
+      "type": "boolean",
+      "description": "If true, return only jobs explicitly marked as remote or distributed in their location, title, or metadata.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted / Updated Within Last N Days",
+      "type": "integer",
+      "description": "Filter to jobs published or updated within the last N days (e.g. 1 for last 24 hours, 7 for last week). Set to 0 for all active jobs.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 365
+    },
+    "includeContent": {
+      "title": "Include Full Job Description",
+      "type": "boolean",
+      "description": "If true, fetches full job description HTML and extracts clean plain text (descriptionText). Keep false for lean, ultra-fast MCP and hiring-signal runs.",
+      "default": false
+    },
+    "maxJobsPerCompany": {
+      "title": "Max Jobs Per Company",
+      "type": "integer",
+      "description": "Maximum number of matched jobs to emit per company board.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "maxTotalJobs": {
+      "title": "Max Total Jobs",
+      "type": "integer",
+      "description": "Hard cap on total jobs pushed across all company boards in a single run.",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "concurrency": {
+      "title": "Concurrent Board Requests",
+      "type": "integer",
+      "description": "Number of Greenhouse company boards fetched concurrently (1-10).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration (Optional)",
+      "type": "object",
+      "description": "Greenhouse's public JSON API works directly without proxies. Leave disabled for maximum speed and zero proxy overhead.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": ["companySlugs"]
+}

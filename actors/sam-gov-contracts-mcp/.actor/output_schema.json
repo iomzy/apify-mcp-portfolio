@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SAM.gov Federal Contracts Output",
+  "description": "Structured US federal contract opportunities dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "contracts": {
+      "type": "string",
+      "title": "SAM.gov Opportunities (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (Key-Value Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

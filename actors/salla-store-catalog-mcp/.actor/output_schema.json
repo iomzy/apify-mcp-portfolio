@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Salla Store Catalog Output",
+  "description": "Structured Salla storefront product catalog dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "products": {
+      "type": "string",
+      "title": "Salla Products (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (Key-Value Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

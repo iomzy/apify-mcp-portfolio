@@ -1,0 +1,44 @@
+{
+  "title": "SAM.gov Federal Contracts & Awards Scraper Input",
+  "description": "Search active US federal contract opportunities, solicitations, RFPs, set-asides, and awards directly via SAM.gov's public HAL+JSON search API.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": {
+      "title": "Search Keyword (Optional)",
+      "type": "string",
+      "description": "Keyword query to search SAM.gov contract opportunities (e.g. 'cybersecurity', 'software', 'cloud', 'construction'). Leave empty for all active opportunities.",
+      "editor": "textfield",
+      "default": "software"
+    },
+    "activeOnly": {
+      "title": "Active Opportunities Only",
+      "type": "boolean",
+      "description": "If true, returns only currently active federal contract opportunities.",
+      "default": true
+    },
+    "noticeType": {
+      "title": "Notice Type Code (Optional)",
+      "type": "string",
+      "description": "Optional SAM.gov notice type filter: 'o' (Solicitation), 'p' (Presolicitation), 'k' (Combined Synopsis/Solicitation), 'r' (Sources Sought), 'a' (Award Notice), or leave empty for all.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort parameter passed to SAM.gov API.",
+      "editor": "select",
+      "default": "-modifiedDate",
+      "enum": ["-modifiedDate", "-publishDate", "responseDate", "-relevance"]
+    },
+    "maxResults": {
+      "title": "Max Opportunities",
+      "type": "integer",
+      "description": "Maximum number of contract opportunities to extract.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    }
+  }
+}

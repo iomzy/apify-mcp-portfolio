@@ -1,0 +1,48 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "companySlug": { "type": "string", "title": "Company Slug" },
+      "companyName": { "type": "string", "title": "Company Name" },
+      "address": { "type": ["string", "null"], "title": "HQ Address" },
+      "country": { "type": ["string", "null"], "title": "Country" },
+      "website": { "type": ["string", "null"], "title": "Website" },
+      "totalShipments": { "type": ["integer", "null"], "title": "Total Shipments" },
+      "shipments12m": { "type": ["integer", "null"], "title": "Shipments (12m)" },
+      "estTotalShippingCostUsd": { "type": ["number", "null"], "title": "Est. Shipping Spend (USD)" },
+      "topSupplierName": { "type": ["string", "null"], "title": "Top Supplier" },
+      "topSupplierCountry": { "type": ["string", "null"], "title": "Top Supplier Country" },
+      "suppliersCount": { "type": "integer", "title": "Suppliers Extracted" },
+      "suppliers": { "type": "array", "title": "Suppliers" },
+      "topHsCodes": { "type": "array", "title": "Top HS Codes" },
+      "recentBols": { "type": "array", "title": "Recent BOLs" },
+      "sourceUrl": { "type": "string", "title": "ImportYeti URL" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    },
+    "required": ["companySlug", "companyName", "sourceUrl", "scrapedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "ImportYeti Importers Overview",
+      "transformation": {
+        "fields": ["companyName", "country", "totalShipments", "shipments12m", "estTotalShippingCostUsd", "topSupplierName", "topSupplierCountry", "suppliersCount", "sourceUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyName": { "label": "Importer", "format": "text" },
+          "country": { "label": "Country", "format": "text" },
+          "totalShipments": { "label": "Total Shipments", "format": "number" },
+          "shipments12m": { "label": "12m Shipments", "format": "number" },
+          "estTotalShippingCostUsd": { "label": "Est. Spend ($)", "format": "number" },
+          "topSupplierName": { "label": "Top Supplier", "format": "text" },
+          "topSupplierCountry": { "label": "Origin", "format": "text" },
+          "suppliersCount": { "label": "Suppliers", "format": "number" },
+          "sourceUrl": { "label": "ImportYeti", "format": "link" }
+        }
+      }
+    }
+  }
+}

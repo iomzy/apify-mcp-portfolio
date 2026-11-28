@@ -1,0 +1,684 @@
+{
+  "candidates": [
+    {
+      "id": "propertyfinder_mena",
+      "name": "PropertyFinder (UAE / KSA / Egypt)",
+      "lane": "B",
+      "portfolioGroup": "KSA/UAE",
+      "target_url": "https://www.propertyfinder.ae/",
+      "scores": {
+        "demand_proof": 22,
+        "supply_weakness": 23,
+        "recurring_b2b_mcp": 16,
+        "compute_margin_speed": 13,
+        "search_seo_clarity": 9
+      },
+      "top_incumbent_slug": "dhrumil/propertyfinder-scraper",
+      "top_incumbent_users": 1508,
+      "top_incumbent_success_rate": 66.67,
+      "top_incumbent_days_since_modified": 4,
+      "top_incumbent_price_per_1k": 4.0,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=propertyfinder&limit=30",
+        "https://apify.com/dhrumil/propertyfinder-scraper",
+        "https://apify.com/easyapi/propertyfinder-listing-scraper"
+      ],
+      "notes": "[KSA/UAE] KSA/UAE: 1,508u incumbent UNDER MAINTENANCE (66.67% sr, 3 MAU, $4/1k + 5x res multiplier); #2 288u 7mo stale | MCP gap: No official PropertyFinder MCP server; real-estate comps & yields via mcp.apify.com"
+    },
+    {
+      "id": "etimad_ksa",
+      "name": "Etimad Saudi Government Tenders",
+      "lane": "B",
+      "portfolioGroup": "KSA/UAE",
+      "target_url": "https://tenders.etimad.sa/",
+      "scores": {
+        "demand_proof": 18,
+        "supply_weakness": 21,
+        "recurring_b2b_mcp": 17,
+        "compute_margin_speed": 16,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "dottti/etimad-awards",
+      "top_incumbent_users": 17,
+      "top_incumbent_success_rate": 65.74,
+      "top_incumbent_days_since_modified": 1,
+      "top_incumbent_price_per_1k": 30.0,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=etimad&limit=30",
+        "https://apify.com/dottti/etimad-awards",
+        "https://apify.com/jungle_synthesizer/etimad-saudi-government-tenders-scraper"
+      ],
+      "notes": "[KSA/UAE] KSA B2G tenders: 17u awards actor at 65.74% sr charging $30/1k; 20u board scraper; zero MCP | MCP gap: No official Etimad MCP server; high-value KSA B2G tender & award feed for AI bid agents"
+    },
+    {
+      "id": "salla_zid_ksa",
+      "name": "Salla & Zid Merchant Storefronts",
+      "lane": "A",
+      "portfolioGroup": "KSA/UAE",
+      "target_url": "https://salla.sa/",
+      "scores": {
+        "demand_proof": 16,
+        "supply_weakness": 19,
+        "recurring_b2b_mcp": 16,
+        "compute_margin_speed": 19,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "abdulwhab95/salla-catalog-scraper",
+      "top_incumbent_users": 14,
+      "top_incumbent_success_rate": 100.0,
+      "top_incumbent_days_since_modified": 14,
+      "top_incumbent_price_per_1k": 2.5,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=salla&limit=30",
+        "https://apify.com/abdulwhab95/salla-catalog-scraper",
+        "https://apify.com/abdulwhab95/salla-zid-app-store-tracker"
+      ],
+      "notes": "[KSA/UAE] KSA D2C SaaS stores: 14-29u HTTP-only competitors at $2-$2.50/1k; high-margin direct JSON API | MCP gap: No official Salla/Zid catalog MCP server; KSA D2C SKU & price intelligence"
+    },
+    {
+      "id": "noon_mena",
+      "name": "Noon (UAE/KSA/EG)",
+      "lane": "A",
+      "portfolioGroup": "KSA/UAE",
+      "target_url": "https://www.noon.com/",
+      "scores": {
+        "demand_proof": 17,
+        "supply_weakness": 13,
+        "recurring_b2b_mcp": 15,
+        "compute_margin_speed": 14,
+        "search_seo_clarity": 9
+      },
+      "top_incumbent_slug": "saswave/noon-product-scraper",
+      "top_incumbent_users": 218,
+      "top_incumbent_success_rate": 96.24,
+      "top_incumbent_days_since_modified": 21,
+      "top_incumbent_price_per_1k": 2.0,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=noon&limit=30",
+        "https://github.com/Cybrarist/Discount-Bandit",
+        "https://apify.com/saswave/noon-product-scraper",
+        "https://apify.com/saswave/noon-seller-monitoring"
+      ],
+      "notes": "[KSA/UAE] KSA/UAE e-commerce: 218u/170u active incumbents (>96% sr), 1 Saudi GPU issue | MCP gap: No official Noon MCP server; GCC buy-box & SKU monitoring"
+    },
+    {
+      "id": "greenhouse_ats",
+      "name": "Greenhouse ATS Job Boards",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://boards.greenhouse.io/",
+      "scores": {
+        "demand_proof": 22,
+        "supply_weakness": 20,
+        "recurring_b2b_mcp": 19,
+        "compute_margin_speed": 19,
+        "search_seo_clarity": 9
+      },
+      "top_incumbent_slug": "bytepulselabs/greenhouse-job-scraper",
+      "top_incumbent_users": 1448,
+      "top_incumbent_success_rate": 62.2,
+      "top_incumbent_days_since_modified": 25,
+      "top_incumbent_price_per_1k": 2.0,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=greenhouse&limit=30",
+        "https://apify.com/bytepulselabs/greenhouse-job-scraper",
+        "https://apify.com/fantastic-jobs/greenhouse-jobs-api"
+      ],
+      "notes": "[Global] 1,448u incumbent at 62.2% sr + 112 MAU on $2/1k DB wrapper; clean public JSON API, zero official MCP | MCP gap: No official Greenhouse public job-board MCP; GTM hiring triggers & recruiting feed"
+    },
+    {
+      "id": "g2_saas",
+      "name": "G2 Software Products & Reviews",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.g2.com/",
+      "scores": {
+        "demand_proof": 23,
+        "supply_weakness": 24,
+        "recurring_b2b_mcp": 18,
+        "compute_margin_speed": 13,
+        "search_seo_clarity": 10
+      },
+      "top_incumbent_slug": "omkar-cloud/g2-product-scraper",
+      "top_incumbent_users": 1378,
+      "top_incumbent_success_rate": 49.47,
+      "top_incumbent_days_since_modified": 3,
+      "top_incumbent_price_per_1k": 0.5,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=g2&limit=30",
+        "https://apify.com/omkar-cloud/g2-product-scraper",
+        "https://apify.com/powerai/g2-product-reviews-scraper"
+      ],
+      "notes": "[Global] Top incumbent 1,378u UNDER MAINTENANCE (49.47% sr, 15 open issues); #2 at 52.14% sr ($4.99/1k, 8 issues); high WAF risk to verify in Phase 4 | MCP gap: No official G2 MCP server; AI sales battlecard & SaaS sentiment lookups"
+    },
+    {
+      "id": "clutch_b2b",
+      "name": "Clutch.co B2B Agencies & Reviews",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://clutch.co/",
+      "scores": {
+        "demand_proof": 21,
+        "supply_weakness": 22,
+        "recurring_b2b_mcp": 18,
+        "compute_margin_speed": 15,
+        "search_seo_clarity": 9
+      },
+      "top_incumbent_slug": "piotrv1001/clutch-listings-scraper",
+      "top_incumbent_users": 1320,
+      "top_incumbent_success_rate": 60.91,
+      "top_incumbent_days_since_modified": 13,
+      "top_incumbent_price_per_1k": 3.0,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=clutch&limit=30",
+        "https://apify.com/piotrv1001/clutch-listings-scraper",
+        "https://apify.com/saswave/clutch-company-scraper"
+      ],
+      "notes": "[Global] Top incumbent 1,320u at 60.91% sr (1.00 rat, $3/1k); #2 at 72.48% sr (52d stale); strong B2B vendor MCP demand | MCP gap: No official Clutch MCP server; B2B agency vendor sourcing by rate/min-project"
+    },
+    {
+      "id": "capterra_saas",
+      "name": "Capterra B2B Software & Reviews",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.capterra.com/",
+      "scores": {
+        "demand_proof": 20,
+        "supply_weakness": 23,
+        "recurring_b2b_mcp": 17,
+        "compute_margin_speed": 13,
+        "search_seo_clarity": 9
+      },
+      "top_incumbent_slug": "epctex/capterra-scraper",
+      "top_incumbent_users": 878,
+      "top_incumbent_success_rate": 0.0,
+      "top_incumbent_days_since_modified": 0,
+      "top_incumbent_price_per_1k": 3.5,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=capterra&limit=30",
+        "https://apify.com/epctex/capterra-scraper",
+        "https://apify.com/zen-studio/capterra-reviews-scraper"
+      ],
+      "notes": "[Global] 878u incumbent at 0.0% 30d sr (bills CU/proxy separately); #2 816u (232 MAU!) at 82.86% sr using residential proxy | MCP gap: No official Capterra MCP server; SaaS pricing & buyer review analysis"
+    },
+    {
+      "id": "ted_europa_tenders",
+      "name": "TED Europa EU Public Procurement Tenders",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://ted.europa.eu/",
+      "scores": {
+        "demand_proof": 17,
+        "supply_weakness": 21,
+        "recurring_b2b_mcp": 19,
+        "compute_margin_speed": 19,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "dltik/ted-europa-scraper",
+      "top_incumbent_users": 55,
+      "top_incumbent_success_rate": 100.0,
+      "top_incumbent_days_since_modified": 7,
+      "top_incumbent_price_per_1k": 5.0,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=ted%20europa&limit=30",
+        "https://apify.com/dltik/ted-europa-scraper"
+      ],
+      "notes": "[Global] EU B2G tenders: 55u incumbent (3.00 rat, $5/1k); official EU REST API + zero MCP server | MCP gap: No official TED Europa MCP server; EU B2G public procurement intelligence"
+    },
+    {
+      "id": "sam_gov_tenders",
+      "name": "SAM.gov Federal Procurement Contracts",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://sam.gov/",
+      "scores": {
+        "demand_proof": 18,
+        "supply_weakness": 20,
+        "recurring_b2b_mcp": 19,
+        "compute_margin_speed": 19,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "jungle_synthesizer/samgov-scraper",
+      "top_incumbent_users": 180,
+      "top_incumbent_success_rate": 100.0,
+      "top_incumbent_days_since_modified": 4,
+      "top_incumbent_price_per_1k": 1.0,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=sam.gov&limit=30",
+        "https://apify.com/jungle_synthesizer/samgov-scraper",
+        "https://apify.com/scrapesage/sam-gov-scraper"
+      ],
+      "notes": "[Global] US GovCon RFPs: 180u incumbent (1.00 rat); official REST API + zero MCP server | MCP gap: No official SAM.gov MCP server; US federal RFP & contract awards for GovCon agents"
+    },
+    {
+      "id": "dutch_supermarkets",
+      "name": "Dutch Supermarkets (Albert Heijn / Jumbo)",
+      "lane": "D",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.ah.nl/",
+      "scores": {
+        "demand_proof": 20,
+        "supply_weakness": 21,
+        "recurring_b2b_mcp": 17,
+        "compute_margin_speed": 17,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "harvestedge/dutch-supermarkets-all-11",
+      "top_incumbent_users": 185,
+      "top_incumbent_success_rate": 94.54,
+      "top_incumbent_days_since_modified": 183,
+      "top_incumbent_price_per_1k": 5.0,
+      "receipt_urls": [
+        "https://www.upwork.com/jobs/Grocery-span-class-highlight-price-span-comparison-span-class-highlight-web-span-app-with-daily-span-class-highlight-price-span-data-location-search-and_~022115858278628331479/?referrer_url_path=/nx/search/jobs/",
+        "https://api.apify.com/v2/store?search=albert%20heijn&limit=30",
+        "https://apify.com/harvestedge/dutch-supermarkets-all-11",
+        "https://apify.com/harvestedge/albert-heijn-api"
+      ],
+      "notes": "[Global] Paid Upwork $300 daily grocery job; top 185u/67u Actors 183d stale ($5/1k); AH mobile API exists | MCP gap: No official Albert Heijn/Jumbo MCP server; daily EU grocery price comparison"
+    },
+    {
+      "id": "producthunt_launches",
+      "name": "ProductHunt Launches & Makers",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.producthunt.com/",
+      "scores": {
+        "demand_proof": 17,
+        "supply_weakness": 19,
+        "recurring_b2b_mcp": 17,
+        "compute_margin_speed": 18,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "memo23/producthunt-scraper",
+      "top_incumbent_users": 477,
+      "top_incumbent_success_rate": 82.28,
+      "top_incumbent_days_since_modified": 4,
+      "top_incumbent_price_per_1k": 0.8,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=producthunt&limit=30",
+        "https://apify.com/memo23/producthunt-scraper",
+        "https://apify.com/parseforge/producthunt-scraper"
+      ],
+      "notes": "[Global] 477u incumbent at 82.28% sr; 350u actor 52d stale at $31.99/1k; clean GraphQL/SSR | MCP gap: No official ProductHunt Apify MCP tool with reliable PPE pricing"
+    },
+    {
+      "id": "vinted_resale",
+      "name": "Vinted Resale Marketplace",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.vinted.com/",
+      "scores": {
+        "demand_proof": 20,
+        "supply_weakness": 20,
+        "recurring_b2b_mcp": 14,
+        "compute_margin_speed": 13,
+        "search_seo_clarity": 9
+      },
+      "top_incumbent_slug": "kazkn/vinted-smart-scraper",
+      "top_incumbent_users": 1162,
+      "top_incumbent_success_rate": 55.4,
+      "top_incumbent_days_since_modified": 0,
+      "top_incumbent_price_per_1k": 2.5,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=vinted&limit=30",
+        "https://apify.com/kazkn/vinted-smart-scraper",
+        "https://apify.com/bebity/vinted-premium-actor"
+      ],
+      "notes": "[Global] 1,162u incumbent at 55.4% sr ($2.50/1k); 549u actor 2.92 rat; Datadome/WAF risk | MCP gap: No official Vinted MCP server; resale price/arbitrage intelligence"
+    },
+    {
+      "id": "turo_rentals",
+      "name": "Turo Car Rental Pricing & Availability",
+      "lane": "D",
+      "portfolioGroup": "Global",
+      "target_url": "https://turo.com/",
+      "scores": {
+        "demand_proof": 19,
+        "supply_weakness": 18,
+        "recurring_b2b_mcp": 15,
+        "compute_margin_speed": 14,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "knagymate/apify-turo-scraper",
+      "top_incumbent_users": 228,
+      "top_incumbent_success_rate": 91.63,
+      "top_incumbent_days_since_modified": 1,
+      "top_incumbent_price_per_1k": 5.0,
+      "receipt_urls": [
+        "https://www.upwork.com/jobs/Experienced-Python-span-class-highlight-Web-span-span-class-highlight-Scraping-span-Developer-Needed-Rental-Car-span-class-highlight-Price-span-span-class-highlight-Monitoring-span_~022124513342683750613/?referrer_url_path=/nx/search/jobs/",
+        "https://api.apify.com/v2/store?search=turo&limit=30",
+        "https://apify.com/knagymate/apify-turo-scraper",
+        "https://apify.com/abotapi/turo-scraper"
+      ],
+      "notes": "[Global] $1,000 Upwork job 5d ago; 228u incumbent at $5/1k, 0% sr on challenger | MCP gap: No official Turo MCP server; fleet pricing & availability monitoring"
+    },
+    {
+      "id": "autotrader_uk",
+      "name": "AutoTrader UK",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.autotrader.co.uk/",
+      "scores": {
+        "demand_proof": 17,
+        "supply_weakness": 18,
+        "recurring_b2b_mcp": 15,
+        "compute_margin_speed": 14,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "epctex/autotrader-scraper",
+      "top_incumbent_users": 621,
+      "top_incumbent_success_rate": 82.76,
+      "top_incumbent_days_since_modified": 0,
+      "top_incumbent_price_per_1k": 1.1,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=autotrader&limit=30",
+        "https://apify.com/epctex/autotrader-scraper",
+        "https://apify.com/epctex/autotradercouk-scraper"
+      ],
+      "notes": "[Global] 621u incumbent at 82.76% sr; high-value UK dealer comps | MCP gap: No official AutoTrader UK MCP server; dealer pricing & inventory feed"
+    },
+    {
+      "id": "alibaba_b2b",
+      "name": "Alibaba Wholesale Suppliers & SKUs",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.alibaba.com/",
+      "scores": {
+        "demand_proof": 19,
+        "supply_weakness": 15,
+        "recurring_b2b_mcp": 15,
+        "compute_margin_speed": 12,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "devcake/alibaba-products-scraper",
+      "top_incumbent_users": 1231,
+      "top_incumbent_success_rate": 97.65,
+      "top_incumbent_days_since_modified": 0,
+      "top_incumbent_price_per_1k": 1.2,
+      "receipt_urls": [
+        "https://www.upwork.com/jobs/Alibaba-CRM-Data-CMS_~022125178667051565747/?referrer_url_path=/nx/search/jobs/",
+        "https://api.apify.com/v2/store?search=alibaba&limit=30",
+        "https://apify.com/devcake/alibaba-products-scraper",
+        "https://apify.com/lexis-solutions/alibaba-scraper"
+      ],
+      "notes": "[Global] $200 Upwork Apify job; 1,231u at 2.94 rat, 380u at 84.85% sr ($11/1k) | MCP gap: No official Alibaba sourcing MCP; MOQ, wholesale tiers & supplier search"
+    },
+    {
+      "id": "ti_components",
+      "name": "TI.com (Texas Instruments Semiconductor Stock)",
+      "lane": "D",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.ti.com/",
+      "scores": {
+        "demand_proof": 18,
+        "supply_weakness": 23,
+        "recurring_b2b_mcp": 15,
+        "compute_margin_speed": 13,
+        "search_seo_clarity": 6
+      },
+      "top_incumbent_slug": null,
+      "top_incumbent_users": null,
+      "top_incumbent_success_rate": null,
+      "top_incumbent_days_since_modified": null,
+      "top_incumbent_price_per_1k": null,
+      "receipt_urls": [
+        "https://www.upwork.com/jobs/com-Inventory-span-class-highlight-Monitoring-span-amp-Checkout-Automation-Developer_~022115405961459870865/?referrer_url_path=/nx/search/jobs/",
+        "https://api.apify.com/v2/store?search=texas%20instruments&limit=30"
+      ],
+      "notes": "[Global] Paid Upwork BOM inventory contract; 0 Apify Actors | MCP gap: Zero Apify Actors & zero MCP server; BOM semiconductor stock/lead-time alerts"
+    },
+    {
+      "id": "trustradius_reviews",
+      "name": "TrustRadius Enterprise SaaS Reviews",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.trustradius.com/",
+      "scores": {
+        "demand_proof": 14,
+        "supply_weakness": 16,
+        "recurring_b2b_mcp": 16,
+        "compute_margin_speed": 15,
+        "search_seo_clarity": 7
+      },
+      "top_incumbent_slug": "zen-studio/trustradius-review-scraper",
+      "top_incumbent_users": 166,
+      "top_incumbent_success_rate": 91.44,
+      "top_incumbent_days_since_modified": 4,
+      "top_incumbent_price_per_1k": 3.99,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=trustradius&limit=30",
+        "https://apify.com/zen-studio/trustradius-review-scraper",
+        "https://apify.com/epctex/trustradius-scraper"
+      ],
+      "notes": "[Global] 166u incumbent at 91.44% sr ($3.99/1k) | MCP gap: No official TrustRadius MCP server; enterprise SaaS buyer intent"
+    },
+    {
+      "id": "faire_wholesale",
+      "name": "Faire B2B Wholesale Marketplace",
+      "lane": "C",
+      "portfolioGroup": "Global",
+      "target_url": "https://www.faire.com/",
+      "scores": {
+        "demand_proof": 15,
+        "supply_weakness": 19,
+        "recurring_b2b_mcp": 16,
+        "compute_margin_speed": 15,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "saswave/faire-brand-scraper",
+      "top_incumbent_users": 140,
+      "top_incumbent_success_rate": 100.0,
+      "top_incumbent_days_since_modified": 94,
+      "top_incumbent_price_per_1k": 13.0,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=faire&limit=30",
+        "https://apify.com/saswave/faire-brand-scraper",
+        "https://apify.com/scrapesage/faire-scraper"
+      ],
+      "notes": "[Global] 140u top brand scraper 94d stale at $13/1k; strong B2B wholesale MCP fit | MCP gap: No official Faire MCP server; B2B retail brand & wholesale catalog feed"
+    },
+    {
+      "id": "google_ads_transparency",
+      "name": "Google Ads Transparency Center",
+      "lane": "D",
+      "portfolioGroup": "Global",
+      "target_url": "https://adstransparency.google.com/",
+      "scores": {
+        "demand_proof": 19,
+        "supply_weakness": 14,
+        "recurring_b2b_mcp": 16,
+        "compute_margin_speed": 11,
+        "search_seo_clarity": 8
+      },
+      "top_incumbent_slug": "solidcode/ads-transparency-scraper",
+      "top_incumbent_users": 3025,
+      "top_incumbent_success_rate": 99.88,
+      "top_incumbent_days_since_modified": 7,
+      "top_incumbent_price_per_1k": 1.5,
+      "receipt_urls": [
+        "https://www.reddit.com/r/apify/comments/1xq8hhn/scrapers_to_identify_new_businesses_and_expanding/",
+        "https://apify.com/ideas/poweradspy-scraper",
+        "https://api.apify.com/v2/store?search=google%20ads%20transparency&limit=30",
+        "https://apify.com/solidcode/ads-transparency-scraper",
+        "https://apify.com/scrapesage/google-ads-transparency-scraper"
+      ],
+      "notes": "[Global] r/apify MCP demand; 3,025u actor has 1.93 rat, but 4,220u scrapesage has 99.81% sr | MCP gap: Requested by r/apify MCP user for detecting expanding businesses' ad campaigns"
+    },
+    {
+      "id": "instagram_entrenched",
+      "name": "Instagram Public Scraper",
+      "lane": "C",
+      "target_url": "https://www.instagram.com/",
+      "kill_filters": [
+        "healthy_entrenched_giant"
+      ],
+      "reject_reason": "apify/instagram-scraper has 506,503 users, 99%+ reliability, updated daily",
+      "top_incumbent_users": 506503,
+      "top_incumbent_success_rate": 99.0,
+      "top_incumbent_days_since_modified": 0,
+      "receipt_urls": [
+        "https://apify.com/apify/instagram-scraper"
+      ]
+    },
+    {
+      "id": "vezeeta_eg",
+      "name": "Vezeeta Doctor/Clinic Directory",
+      "lane": "B",
+      "target_url": "https://www.vezeeta.com/",
+      "kill_filters": [
+        "egypt_pdpl_violation"
+      ],
+      "reject_reason": "Egypt healthcare/doctor PII risk under Egypt PDPL + Egypt-only steering drop (max 5 users)",
+      "top_incumbent_users": 5,
+      "top_incumbent_success_rate": null,
+      "top_incumbent_days_since_modified": null,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=vezeeta&limit=30"
+      ]
+    },
+    {
+      "id": "zalo_whitepages_pii",
+      "name": "Zalo / Whitepages Personal Lookup",
+      "lane": "D",
+      "target_url": "https://zalo.me/",
+      "kill_filters": [
+        "egypt_pdpl_violation"
+      ],
+      "reject_reason": "Personal phone/messaging PII lookup; violates strict commercial-only / PDPL policy",
+      "top_incumbent_users": null,
+      "top_incumbent_success_rate": null,
+      "top_incumbent_days_since_modified": null,
+      "receipt_urls": [
+        "https://apify.com/ideas"
+      ]
+    },
+    {
+      "id": "hatla2ee_eg",
+      "name": "Hatla2ee Egypt Used Cars",
+      "lane": "A",
+      "target_url": "https://eg.hatla2ee.com/",
+      "kill_filters": [
+        "zero_demand_proof"
+      ],
+      "reject_reason": "Dropped per 80/20 steering: Egypt-only portal with weak USD demand (max 3 Apify users)",
+      "top_incumbent_users": 3,
+      "top_incumbent_success_rate": 100.0,
+      "top_incumbent_days_since_modified": 55,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=hatla2ee&limit=30"
+      ]
+    },
+    {
+      "id": "nawy_eg",
+      "name": "Nawy Egypt Real Estate",
+      "lane": "B",
+      "target_url": "https://www.nawy.com/",
+      "kill_filters": [
+        "zero_demand_proof"
+      ],
+      "reject_reason": "Dropped per 80/20 steering: Egypt-only portal with weak USD demand (max 2 Apify users)",
+      "top_incumbent_users": 2,
+      "top_incumbent_success_rate": 100.0,
+      "top_incumbent_days_since_modified": 1,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=nawy&limit=30"
+      ]
+    },
+    {
+      "id": "aqarmap_eg",
+      "name": "Aqarmap Egypt Real Estate",
+      "lane": "B",
+      "target_url": "https://aqarmap.com.eg/",
+      "kill_filters": [
+        "zero_demand_proof"
+      ],
+      "reject_reason": "Dropped per 80/20 steering: Egypt-only consumer portal with weak USD demand (max 67 users)",
+      "top_incumbent_users": 67,
+      "top_incumbent_success_rate": 93.33,
+      "top_incumbent_days_since_modified": 38,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=aqarmap&limit=30"
+      ]
+    },
+    {
+      "id": "wuzzuf_eg",
+      "name": "Wuzzuf Egypt Jobs",
+      "lane": "B",
+      "target_url": "https://wuzzuf.net/",
+      "kill_filters": [
+        "zero_demand_proof"
+      ],
+      "reject_reason": "Dropped per 80/20 steering: Egypt-only job board with healthy incumbents (112u at 97.75% sr)",
+      "top_incumbent_users": 112,
+      "top_incumbent_success_rate": 97.75,
+      "top_incumbent_days_since_modified": 2,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=wuzzuf&limit=30"
+      ]
+    },
+    {
+      "id": "jahez_ksa",
+      "name": "Jahez Food Delivery (KSA)",
+      "lane": "A",
+      "target_url": "https://www.jahez.net/",
+      "kill_filters": [
+        "zero_demand_proof"
+      ],
+      "reject_reason": "0 Apify Store supply and 0 external paid/Upwork/Ideas demand receipts found in sweep",
+      "top_incumbent_users": 0,
+      "top_incumbent_success_rate": null,
+      "top_incumbent_days_since_modified": null,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=jahez&limit=30"
+      ]
+    },
+    {
+      "id": "tanqeeb_mena",
+      "name": "Tanqeeb MENA Jobs",
+      "lane": "B",
+      "target_url": "https://www.tanqeeb.com/",
+      "kill_filters": [
+        "zero_demand_proof"
+      ],
+      "reject_reason": "Only 7 Apify users and zero external paid/Ideas/GitHub demand signals",
+      "top_incumbent_users": 7,
+      "top_incumbent_success_rate": 92.86,
+      "top_incumbent_days_since_modified": 4,
+      "receipt_urls": [
+        "https://api.apify.com/v2/store?search=tanqeeb&limit=30"
+      ]
+    },
+    {
+      "id": "kingscrowd_deals",
+      "name": "KingsCrowd Startup Deals",
+      "lane": "D",
+      "target_url": "https://kingscrowd.com/",
+      "kill_filters": [
+        "one_off_consumer_curiosity"
+      ],
+      "reject_reason": "Only 1 upvote on apify.com/ideas, 0 Store users, narrow niche curiosity",
+      "top_incumbent_users": 0,
+      "top_incumbent_success_rate": null,
+      "top_incumbent_days_since_modified": null,
+      "receipt_urls": [
+        "https://apify.com/ideas/kingscrowd-scraper"
+      ]
+    },
+    {
+      "id": "inter_cars_parts",
+      "name": "Inter Cars Auto Parts",
+      "lane": "D",
+      "target_url": "https://intercars.eu/",
+      "kill_filters": [
+        "zero_demand_proof"
+      ],
+      "reject_reason": "0 upvotes on apify.com/ideas and 0 Store users",
+      "top_incumbent_users": 0,
+      "top_incumbent_success_rate": null,
+      "top_incumbent_days_since_modified": null,
+      "receipt_urls": [
+        "https://apify.com/ideas/inter-cars-scraper"
+      ]
+    }
+  ]
+}

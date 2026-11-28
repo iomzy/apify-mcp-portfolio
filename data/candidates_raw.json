@@ -1,0 +1,2225 @@
+{
+  "meta": {
+    "totalCandidates": 44,
+    "laneCounts": {
+      "A": 11,
+      "B": 10,
+      "C": 12,
+      "D": 11
+    }
+  },
+  "candidates": [
+    {
+      "id": "keeta_ksa",
+      "name": "Keeta KSA Food Delivery",
+      "lane": "A",
+      "target_url": "https://www.mykeeta.com/",
+      "region": "KSA / GCC",
+      "commercial_use_case": "Restaurant listings, menu items, prices, modifiers & delivery fees by city zone for F&B intelligence",
+      "demand_signals": [
+        {
+          "type": "reddit_hiring",
+          "summary": "$1,000 hiring budget for Keeta KSA restaurant & menu scraper",
+          "source_url": "https://www.reddit.com/r/webscraping/comments/1sxdi8e/hiring_1000_budget_mobile_app_scraper_needed_for/"
+        },
+        {
+          "type": "apify_store_gap",
+          "summary": "0 Keeta food delivery Actors on Apify Store (search returns only Keepa typos)",
+          "source_url": "https://api.apify.com/v2/store?search=keeta&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "jahez_ksa",
+      "name": "Jahez Food Delivery (KSA)",
+      "lane": "A",
+      "target_url": "https://www.jahez.net/",
+      "region": "KSA",
+      "commercial_use_case": "Restaurant catalog, menu prices, ratings, delivery fees & offers across Saudi cities",
+      "demand_signals": [
+        {
+          "type": "apify_store_gap",
+          "summary": "0 Jahez Actors on Apify Store despite KSA delivery competitor demand",
+          "source_url": "https://api.apify.com/v2/store?search=jahez&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "hungerstation_ksa",
+      "name": "HungerStation (KSA)",
+      "lane": "A",
+      "target_url": "https://hungerstation.com/",
+      "region": "KSA",
+      "commercial_use_case": "Restaurant menus, promo pricing, delivery ETAs & merchant intelligence across KSA",
+      "demand_signals": [
+        {
+          "type": "apify_store_gap",
+          "summary": "Only 2 tiny Actors on Apify Store (max 3 total users)",
+          "source_url": "https://api.apify.com/v2/store?search=hungerstation&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "runekit/hungerstation-restaurants",
+          "storeUrl": "https://apify.com/runekit/hungerstation-restaurants",
+          "totalUsers": 3,
+          "totalUsers30Days": 2,
+          "runCount30d": 5,
+          "successRate30d": 100.0,
+          "daysSinceModified": 8,
+          "modifiedAt": "2026-11-19T14:56:03.640Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        },
+        {
+          "slug": "teodor_banea/hungerstation-restaurant-menu-scraper",
+          "storeUrl": "https://apify.com/teodor_banea/hungerstation-restaurant-menu-scraper",
+          "totalUsers": 1,
+          "totalUsers30Days": 1,
+          "runCount30d": 13,
+          "successRate30d": 100.0,
+          "daysSinceModified": 14,
+          "modifiedAt": "2026-11-13T06:41:25.642Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "salla_zid_ksa",
+      "name": "Salla & Zid Merchant Storefronts",
+      "lane": "A",
+      "target_url": "https://salla.sa/",
+      "region": "KSA / GCC",
+      "commercial_use_case": "D2C storefront product SKUs, prices, stock status, categories & merchant discovery across Saudi SaaS stores",
+      "demand_signals": [
+        {
+          "type": "apify_store_thin",
+          "summary": "Top Salla/Zid Actors have only 11-29 users at $2-$3/1k",
+          "source_url": "https://api.apify.com/v2/store?search=salla&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "abdulwhab95/salla-zid-app-store-tracker",
+          "storeUrl": "https://apify.com/abdulwhab95/salla-zid-app-store-tracker",
+          "totalUsers": 29,
+          "totalUsers30Days": 7,
+          "runCount30d": 22,
+          "successRate30d": 100.0,
+          "daysSinceModified": 25,
+          "modifiedAt": "2026-11-02T22:45:41.762Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        },
+        {
+          "slug": "abdulwhab95/salla-catalog-scraper",
+          "storeUrl": "https://apify.com/abdulwhab95/salla-catalog-scraper",
+          "totalUsers": 14,
+          "totalUsers30Days": 4,
+          "runCount30d": 3,
+          "successRate30d": 100.0,
+          "daysSinceModified": 14,
+          "modifiedAt": "2026-11-13T07:06:38.384Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.5
+        },
+        {
+          "slug": "almoutasem_nabil/salla-zid-store-scraper",
+          "storeUrl": "https://apify.com/almoutasem_nabil/salla-zid-store-scraper",
+          "totalUsers": 11,
+          "totalUsers30Days": 3,
+          "runCount30d": 8,
+          "successRate30d": 100.0,
+          "daysSinceModified": 62,
+          "modifiedAt": "2026-09-26T20:00:26.421Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 3.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "jarir_ksa",
+      "name": "Jarir Bookstore (KSA/GCC)",
+      "lane": "A",
+      "target_url": "https://www.jarir.com/",
+      "region": "KSA / GCC",
+      "commercial_use_case": "Daily electronics, smartphones, laptops & office SKU price/stock monitoring in Saudi retail",
+      "demand_signals": [
+        {
+          "type": "apify_store_broken_thin",
+          "summary": "Only 6 search results; max 12 users and 33.33% 30d success rate on scrapyspider/jarir-com-scraper",
+          "source_url": "https://api.apify.com/v2/store?search=jarir&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "scrapyspider/jarir-com-scraper",
+          "storeUrl": "https://apify.com/scrapyspider/jarir-com-scraper",
+          "totalUsers": 12,
+          "totalUsers30Days": 0,
+          "runCount30d": 6,
+          "successRate30d": 33.33,
+          "daysSinceModified": 196,
+          "modifiedAt": "2026-05-15T11:16:33.014Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "FREE",
+          "estimatedPricePer1000Usd": null
+        },
+        {
+          "slug": "boring_internet_explorer/jarir-scraper",
+          "storeUrl": "https://apify.com/boring_internet_explorer/jarir-scraper",
+          "totalUsers": 11,
+          "totalUsers30Days": 4,
+          "runCount30d": 57,
+          "successRate30d": 100.0,
+          "daysSinceModified": 15,
+          "modifiedAt": "2026-11-12T09:08:00.584Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.8
+        },
+        {
+          "slug": "gulfprices/saudi-uae-marketplace-scraper",
+          "storeUrl": "https://apify.com/gulfprices/saudi-uae-marketplace-scraper",
+          "totalUsers": 8,
+          "totalUsers30Days": 5,
+          "runCount30d": 941,
+          "successRate30d": 95.75,
+          "daysSinceModified": 69,
+          "modifiedAt": "2026-09-19T23:35:13.545Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "extra_ksa",
+      "name": "eXtra Saudi (extra.com)",
+      "lane": "A",
+      "target_url": "https://www.extra.com/",
+      "region": "KSA / GCC",
+      "commercial_use_case": "Consumer electronics & home appliance pricing, stock & promo monitoring",
+      "demand_signals": [
+        {
+          "type": "apify_store_thin",
+          "summary": "Top dedicated Actor has 14 users, modified 74 days ago",
+          "source_url": "https://api.apify.com/v2/store?search=extra%20saudi&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "boring_internet_explorer/extra-scraper",
+          "storeUrl": "https://apify.com/boring_internet_explorer/extra-scraper",
+          "totalUsers": 14,
+          "totalUsers30Days": 4,
+          "runCount30d": 60,
+          "successRate30d": 100.0,
+          "daysSinceModified": 74,
+          "modifiedAt": "2026-09-14T13:21:13.374Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.5
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "nahdi_ksa",
+      "name": "Nahdi Online Pharmacy (KSA)",
+      "lane": "A",
+      "target_url": "https://www.nahdionline.com/",
+      "region": "KSA",
+      "commercial_use_case": "OTC pharma, skincare & FMCG SKU pricing and availability monitoring for brands & distributors",
+      "demand_signals": [
+        {
+          "type": "apify_store_thin",
+          "summary": "Only 4 store matches; max 5-8 users at $4-$5/1k",
+          "source_url": "https://api.apify.com/v2/store?search=nahdi&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "stealth_mode/nahdionline-product-search-scraper",
+          "storeUrl": "https://apify.com/stealth_mode/nahdionline-product-search-scraper",
+          "totalUsers": 5,
+          "totalUsers30Days": 0,
+          "runCount30d": 1,
+          "successRate30d": 100.0,
+          "daysSinceModified": 17,
+          "modifiedAt": "2026-11-10T17:19:56.950Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.0
+        },
+        {
+          "slug": "boring_internet_explorer/nahdi-scraper",
+          "storeUrl": "https://apify.com/boring_internet_explorer/nahdi-scraper",
+          "totalUsers": 5,
+          "totalUsers30Days": 1,
+          "runCount30d": 10,
+          "successRate30d": 100.0,
+          "daysSinceModified": 56,
+          "modifiedAt": "2026-10-02T14:58:28.107Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "haraj_ksa",
+      "name": "Haraj (KSA Classifieds)",
+      "lane": "A",
+      "target_url": "https://haraj.com.sa/",
+      "region": "KSA",
+      "commercial_use_case": "Used vehicle prices, commercial equipment & regional market supply-demand analytics",
+      "demand_signals": [
+        {
+          "type": "apify_store_active",
+          "summary": "Growing KSA demand: 142 users on zen-studio/haraj-scraper, 49 on getascraper",
+          "source_url": "https://api.apify.com/v2/store?search=haraj&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "zen-studio/haraj-scraper",
+          "storeUrl": "https://apify.com/zen-studio/haraj-scraper",
+          "totalUsers": 142,
+          "totalUsers30Days": 21,
+          "runCount30d": 775,
+          "successRate30d": 100.0,
+          "daysSinceModified": 10,
+          "modifiedAt": "2026-11-17T08:14:23.163Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.49
+        },
+        {
+          "slug": "getascraper/haraj-scraper",
+          "storeUrl": "https://apify.com/getascraper/haraj-scraper",
+          "totalUsers": 49,
+          "totalUsers30Days": 5,
+          "runCount30d": 123,
+          "successRate30d": 98.37,
+          "daysSinceModified": 1,
+          "modifiedAt": "2026-11-26T01:24:12.295Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.89
+        },
+        {
+          "slug": "boring_internet_explorer/haraj-scraper",
+          "storeUrl": "https://apify.com/boring_internet_explorer/haraj-scraper",
+          "totalUsers": 10,
+          "totalUsers30Days": 1,
+          "runCount30d": 29,
+          "successRate30d": 100.0,
+          "daysSinceModified": 74,
+          "modifiedAt": "2026-09-14T13:17:16.540Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.49
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "noon_mena",
+      "name": "Noon (UAE/KSA/EG)",
+      "lane": "A",
+      "target_url": "https://www.noon.com/",
+      "region": "UAE / KSA / Egypt",
+      "commercial_use_case": "Multi-seller buy-box price tracking, SKU stock, promo vouchers & unauthorized seller detection",
+      "demand_signals": [
+        {
+          "type": "apify_store_active",
+          "summary": "Multiple active Actors (218, 170, 84, 248 users) showing strong GCC e-commerce demand",
+          "source_url": "https://api.apify.com/v2/store?search=noon&limit=30"
+        },
+        {
+          "type": "github_demand",
+          "summary": "Cybrarist/Discount-Bandit (765 stars, 14 open issues) tracks Noon & regional stores",
+          "source_url": "https://github.com/Cybrarist/Discount-Bandit"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "saswave/noon-product-scraper",
+          "storeUrl": "https://apify.com/saswave/noon-product-scraper",
+          "totalUsers": 218,
+          "totalUsers30Days": 33,
+          "runCount30d": 2606,
+          "successRate30d": 96.24,
+          "daysSinceModified": 21,
+          "modifiedAt": "2026-11-06T17:46:06.135Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        },
+        {
+          "slug": "memo23/noon-scraper",
+          "storeUrl": "https://apify.com/memo23/noon-scraper",
+          "totalUsers": 170,
+          "totalUsers30Days": 72,
+          "runCount30d": 2515,
+          "successRate30d": 99.8,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T08:38:23.286Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.8
+        },
+        {
+          "slug": "saswave/noon-seller-monitoring",
+          "storeUrl": "https://apify.com/saswave/noon-seller-monitoring",
+          "totalUsers": 84,
+          "totalUsers30Days": 3,
+          "runCount30d": 10404,
+          "successRate30d": 91.11,
+          "daysSinceModified": 13,
+          "modifiedAt": "2026-11-14T15:13:30.560Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.0
+        },
+        {
+          "slug": "buseta/noon-advanced-scraper",
+          "storeUrl": "https://apify.com/buseta/noon-advanced-scraper",
+          "totalUsers": 248,
+          "totalUsers30Days": 5,
+          "runCount30d": null,
+          "successRate30d": null,
+          "daysSinceModified": null,
+          "modifiedAt": null,
+          "rating": 3.3930147887827857,
+          "reviewCount": 2,
+          "pricingModel": "FREE",
+          "estimatedPricePer1000Usd": null
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "hatla2ee_eg",
+      "name": "Hatla2ee (Egypt Used Cars)",
+      "lane": "A",
+      "target_url": "https://eg.hatla2ee.com/",
+      "region": "Egypt / MENA",
+      "commercial_use_case": "Used car pricing benchmarks by make/model/year/city (excluding personal seller phone/names)",
+      "demand_signals": [
+        {
+          "type": "apify_store_thin",
+          "summary": "Max 3 users on Apify Store at $5/1k",
+          "source_url": "https://api.apify.com/v2/store?search=hatla2ee&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "boring_internet_explorer/hatla2ee-scraper",
+          "storeUrl": "https://apify.com/boring_internet_explorer/hatla2ee-scraper",
+          "totalUsers": 3,
+          "totalUsers30Days": 3,
+          "runCount30d": 62,
+          "successRate30d": 100.0,
+          "daysSinceModified": 55,
+          "modifiedAt": "2026-10-03T17:34:47.148Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        },
+        {
+          "slug": "dadhalfdev/hatla2ee-scraper",
+          "storeUrl": "https://apify.com/dadhalfdev/hatla2ee-scraper",
+          "totalUsers": 2,
+          "totalUsers30Days": 1,
+          "runCount30d": 2,
+          "successRate30d": 100.0,
+          "daysSinceModified": 19,
+          "modifiedAt": "2026-11-08T20:45:42.929Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "carrefour_mena",
+      "name": "Carrefour MENA (MAF)",
+      "lane": "A",
+      "target_url": "https://www.carrefouruae.com/",
+      "region": "UAE / KSA / Egypt",
+      "commercial_use_case": "Daily FMCG & grocery SKU price intelligence and promo tracking across GCC & Egypt",
+      "demand_signals": [
+        {
+          "type": "apify_store_active",
+          "summary": "111 users on 123webdata/carrefour-scraper (90.84% sr), 78 on blackfalcondata",
+          "source_url": "https://api.apify.com/v2/store?search=carrefour&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "123webdata/carrefour-scraper",
+          "storeUrl": "https://apify.com/123webdata/carrefour-scraper",
+          "totalUsers": 111,
+          "totalUsers30Days": 9,
+          "runCount30d": 131,
+          "successRate30d": 90.84,
+          "daysSinceModified": 3,
+          "modifiedAt": "2026-11-24T19:49:43.679Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.99
+        },
+        {
+          "slug": "blackfalcondata/carrefour-maf-scraper",
+          "storeUrl": "https://apify.com/blackfalcondata/carrefour-maf-scraper",
+          "totalUsers": 78,
+          "totalUsers30Days": 20,
+          "runCount30d": 2975,
+          "successRate30d": 98.86,
+          "daysSinceModified": 9,
+          "modifiedAt": "2026-11-18T09:59:01.711Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        },
+        {
+          "slug": "blackfalcondata/carrefour-scraper",
+          "storeUrl": "https://apify.com/blackfalcondata/carrefour-scraper",
+          "totalUsers": 46,
+          "totalUsers30Days": 8,
+          "runCount30d": 180,
+          "successRate30d": 93.89,
+          "daysSinceModified": 2,
+          "modifiedAt": "2026-11-25T20:13:07.218Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "etimad_ksa",
+      "name": "Etimad Saudi Government Tenders",
+      "lane": "B",
+      "target_url": "https://tenders.etimad.sa/",
+      "region": "KSA",
+      "commercial_use_case": "Public Saudi government RFP tenders, bid deadlines, categories & award results for B2B contractors",
+      "demand_signals": [
+        {
+          "type": "apify_store_weak_thin",
+          "summary": "Tiny supply (8-20 users); dottti/etimad-awards has 65.74% 30d success rate and charges $30/1k",
+          "source_url": "https://api.apify.com/v2/store?search=etimad&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "jungle_synthesizer/etimad-saudi-government-tenders-scraper",
+          "storeUrl": "https://apify.com/jungle_synthesizer/etimad-saudi-government-tenders-scraper",
+          "totalUsers": 20,
+          "totalUsers30Days": 5,
+          "runCount30d": 37,
+          "successRate30d": 91.89,
+          "daysSinceModified": 5,
+          "modifiedAt": "2026-11-22T03:15:54.491Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.0
+        },
+        {
+          "slug": "dottti/etimad-awards",
+          "storeUrl": "https://apify.com/dottti/etimad-awards",
+          "totalUsers": 17,
+          "totalUsers30Days": 8,
+          "runCount30d": 108,
+          "successRate30d": 65.74,
+          "daysSinceModified": 1,
+          "modifiedAt": "2026-11-26T09:26:24.335Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 30.0
+        },
+        {
+          "slug": "automatic/etimad-tenders-scraper",
+          "storeUrl": "https://apify.com/automatic/etimad-tenders-scraper",
+          "totalUsers": 8,
+          "totalUsers30Days": 4,
+          "runCount30d": 1869,
+          "successRate30d": 98.56,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T22:08:44.957Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.4
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "propertyfinder_mena",
+      "name": "PropertyFinder (UAE / KSA / Egypt)",
+      "lane": "B",
+      "target_url": "https://www.propertyfinder.ae/",
+      "region": "UAE / KSA / Egypt",
+      "commercial_use_case": "Commercial & residential property price comps, inventory turnover, brokerage analytics & yields",
+      "demand_signals": [
+        {
+          "type": "apify_store_broken_giant",
+          "summary": "Top scraper dhrumil/propertyfinder-scraper has 1,508 users but only 66.67% 30d success rate (3.74 rating); easyapi has 288 users and 1.00 rating",
+          "source_url": "https://api.apify.com/v2/store?search=propertyfinder&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "dhrumil/propertyfinder-scraper",
+          "storeUrl": "https://apify.com/dhrumil/propertyfinder-scraper",
+          "totalUsers": 1508,
+          "totalUsers30Days": 3,
+          "runCount30d": 15,
+          "successRate30d": 66.67,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T02:33:18.705Z",
+          "rating": 3.7353259485925476,
+          "reviewCount": 9,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.0
+        },
+        {
+          "slug": "easyapi/propertyfinder-listing-scraper",
+          "storeUrl": "https://apify.com/easyapi/propertyfinder-listing-scraper",
+          "totalUsers": 288,
+          "totalUsers30Days": 3,
+          "runCount30d": null,
+          "successRate30d": null,
+          "daysSinceModified": null,
+          "modifiedAt": null,
+          "rating": 1,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.99
+        },
+        {
+          "slug": "azzouzana/propertyfinder-ads-search-results-pages-scraper",
+          "storeUrl": "https://apify.com/azzouzana/propertyfinder-ads-search-results-pages-scraper",
+          "totalUsers": 232,
+          "totalUsers30Days": 15,
+          "runCount30d": 351,
+          "successRate30d": 100.0,
+          "daysSinceModified": 1,
+          "modifiedAt": "2026-11-26T21:44:19.195Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.0
+        },
+        {
+          "slug": "shahidirfan/Propertyfinder-Scraper",
+          "storeUrl": "https://apify.com/shahidirfan/Propertyfinder-Scraper",
+          "totalUsers": 212,
+          "totalUsers30Days": 47,
+          "runCount30d": 937,
+          "successRate30d": 99.89,
+          "daysSinceModified": 26,
+          "modifiedAt": "2026-11-01T15:40:06.849Z",
+          "rating": 5,
+          "reviewCount": 7,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.9
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "bayut_mena",
+      "name": "Bayut (UAE / KSA / MENA)",
+      "lane": "B",
+      "target_url": "https://www.bayut.com/",
+      "region": "UAE / KSA / Egypt",
+      "commercial_use_case": "Property listing comps, historical rent/sale pricing & agency/brokerage directory intelligence",
+      "demand_signals": [
+        {
+          "type": "reddit_demand",
+          "summary": "Active r/apify demand for multi-country Bayut real estate & brokerage extraction",
+          "source_url": "https://www.reddit.com/r/apify/comments/1ucchfq/built_my_first_actor_bayutrix/"
+        },
+        {
+          "type": "apify_store_active",
+          "summary": "565 users on memo23/apify-bayut-scraper; abotapi/bayut-com-scraper at 84.04% success",
+          "source_url": "https://api.apify.com/v2/store?search=bayut&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "memo23/apify-bayut-scraper",
+          "storeUrl": "https://apify.com/memo23/apify-bayut-scraper",
+          "totalUsers": 565,
+          "totalUsers30Days": 92,
+          "runCount30d": 1572,
+          "successRate30d": 97.58,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T11:09:10.461Z",
+          "rating": 5,
+          "reviewCount": 6,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.89
+        },
+        {
+          "slug": "easyapi/bayut-list-search-scraper",
+          "storeUrl": "https://apify.com/easyapi/bayut-list-search-scraper",
+          "totalUsers": 218,
+          "totalUsers30Days": 4,
+          "runCount30d": null,
+          "successRate30d": null,
+          "daysSinceModified": null,
+          "modifiedAt": null,
+          "rating": 3.99548137055959,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.99
+        },
+        {
+          "slug": "abotapi/bayut-com-scraper",
+          "storeUrl": "https://apify.com/abotapi/bayut-com-scraper",
+          "totalUsers": 115,
+          "totalUsers30Days": 9,
+          "runCount30d": 307,
+          "successRate30d": 84.04,
+          "daysSinceModified": 10,
+          "modifiedAt": "2026-11-17T04:45:21.194Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.5
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "aqar_ksa",
+      "name": "Aqar Saudi (sa.aqar.fm)",
+      "lane": "B",
+      "target_url": "https://sa.aqar.fm/",
+      "region": "KSA",
+      "commercial_use_case": "Saudi real estate price-per-sqm tracking, district supply & rental yield analytics",
+      "demand_signals": [
+        {
+          "type": "apify_store_weak_thin",
+          "summary": "Only 14-66 users; haketa/aqar-saudi-property-scraper at 85.19% success & $4/1k; sian.agency at $30/1k",
+          "source_url": "https://api.apify.com/v2/store?search=aqar&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "constructive_calm/saudi-real-estate-scraper",
+          "storeUrl": "https://apify.com/constructive_calm/saudi-real-estate-scraper",
+          "totalUsers": 66,
+          "totalUsers30Days": 9,
+          "runCount30d": 63,
+          "successRate30d": 96.83,
+          "daysSinceModified": 51,
+          "modifiedAt": "2026-10-07T10:06:08.867Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.0
+        },
+        {
+          "slug": "sian.agency/aqar-property-scraper",
+          "storeUrl": "https://apify.com/sian.agency/aqar-property-scraper",
+          "totalUsers": 42,
+          "totalUsers30Days": 3,
+          "runCount30d": 11,
+          "successRate30d": 100.0,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T08:16:02.855Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 30.0
+        },
+        {
+          "slug": "haketa/aqar-saudi-property-scraper",
+          "storeUrl": "https://apify.com/haketa/aqar-saudi-property-scraper",
+          "totalUsers": 14,
+          "totalUsers30Days": 5,
+          "runCount30d": 27,
+          "successRate30d": 85.19,
+          "daysSinceModified": 17,
+          "modifiedAt": "2026-11-10T03:04:17.422Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "nawy_eg",
+      "name": "Nawy (Egypt Real Estate Compounds)",
+      "lane": "B",
+      "target_url": "https://www.nawy.com/",
+      "region": "Egypt",
+      "commercial_use_case": "Developer compound unit pricing, payment plans & resale vs primary price index in Egypt",
+      "demand_signals": [
+        {
+          "type": "apify_store_gap",
+          "summary": "Near-zero supply: only 2 tiny Actors with 2 users each",
+          "source_url": "https://api.apify.com/v2/store?search=nawy&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "alien_force/nawy-listings-scraper",
+          "storeUrl": "https://apify.com/alien_force/nawy-listings-scraper",
+          "totalUsers": 2,
+          "totalUsers30Days": 1,
+          "runCount30d": 1,
+          "successRate30d": 100.0,
+          "daysSinceModified": 1,
+          "modifiedAt": "2026-11-26T13:36:53.431Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.0
+        },
+        {
+          "slug": "dadhalfdev/nawy-scraper",
+          "storeUrl": "https://apify.com/dadhalfdev/nawy-scraper",
+          "totalUsers": 2,
+          "totalUsers30Days": 1,
+          "runCount30d": 5,
+          "successRate30d": 100.0,
+          "daysSinceModified": 6,
+          "modifiedAt": "2026-11-21T15:10:53.434Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 3.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "aqarmap_eg",
+      "name": "Aqarmap (Egypt Real Estate)",
+      "lane": "B",
+      "target_url": "https://aqarmap.com.eg/",
+      "region": "Egypt / MENA",
+      "commercial_use_case": "Egypt residential/commercial price per sqm, district trends & developer listings",
+      "demand_signals": [
+        {
+          "type": "apify_store_thin",
+          "summary": "Top Actors have 8-67 users",
+          "source_url": "https://api.apify.com/v2/store?search=aqarmap&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "constructive_calm/egypt-real-estate-scraper",
+          "storeUrl": "https://apify.com/constructive_calm/egypt-real-estate-scraper",
+          "totalUsers": 67,
+          "totalUsers30Days": 3,
+          "runCount30d": 30,
+          "successRate30d": 93.33,
+          "daysSinceModified": 38,
+          "modifiedAt": "2026-10-20T16:34:49.040Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        },
+        {
+          "slug": "memo23/agarmap-cheerio",
+          "storeUrl": "https://apify.com/memo23/agarmap-cheerio",
+          "totalUsers": 50,
+          "totalUsers30Days": 3,
+          "runCount30d": 12,
+          "successRate30d": 100.0,
+          "daysSinceModified": 11,
+          "modifiedAt": "2026-11-16T15:04:32.208Z",
+          "rating": 5,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.75
+        },
+        {
+          "slug": "ocrad/aqarmap-scraper",
+          "storeUrl": "https://apify.com/ocrad/aqarmap-scraper",
+          "totalUsers": 8,
+          "totalUsers30Days": 3,
+          "runCount30d": 25,
+          "successRate30d": 100.0,
+          "daysSinceModified": 32,
+          "modifiedAt": "2026-10-26T19:52:33.625Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.3
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "wuzzuf_eg",
+      "name": "Wuzzuf (Egypt & MENA B2B Jobs)",
+      "lane": "B",
+      "target_url": "https://wuzzuf.net/",
+      "region": "Egypt / MENA",
+      "commercial_use_case": "Anonymized corporate hiring demand, required skills, salary bands & company hiring velocity",
+      "demand_signals": [
+        {
+          "type": "apify_store_active",
+          "summary": "112 and 110 users on top two Wuzzuf scrapers",
+          "source_url": "https://api.apify.com/v2/store?search=wuzzuf&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "blackfalcondata/wuzzuf-scraper",
+          "storeUrl": "https://apify.com/blackfalcondata/wuzzuf-scraper",
+          "totalUsers": 112,
+          "totalUsers30Days": 32,
+          "runCount30d": 711,
+          "successRate30d": 97.75,
+          "daysSinceModified": 2,
+          "modifiedAt": "2026-11-25T10:53:38.445Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.0
+        },
+        {
+          "slug": "shahidirfan/Wuzzuf-Jobs-Scraper",
+          "storeUrl": "https://apify.com/shahidirfan/Wuzzuf-Jobs-Scraper",
+          "totalUsers": 110,
+          "totalUsers30Days": 10,
+          "runCount30d": 42,
+          "successRate30d": 100.0,
+          "daysSinceModified": 64,
+          "modifiedAt": "2026-09-24T16:59:44.204Z",
+          "rating": 5,
+          "reviewCount": 4,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.0
+        },
+        {
+          "slug": "automation-lab/wuzzuf-jobs-scraper",
+          "storeUrl": "https://apify.com/automation-lab/wuzzuf-jobs-scraper",
+          "totalUsers": 32,
+          "totalUsers30Days": 11,
+          "runCount30d": 95,
+          "successRate30d": 90.53,
+          "daysSinceModified": 1,
+          "modifiedAt": "2026-11-26T12:38:56.300Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.92
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "tanqeeb_mena",
+      "name": "Tanqeeb (MENA Job Aggregator)",
+      "lane": "B",
+      "target_url": "https://www.tanqeeb.com/",
+      "region": "MENA",
+      "commercial_use_case": "Cross-GCC/MENA anonymized job market trend & hiring intelligence",
+      "demand_signals": [
+        {
+          "type": "apify_store_gap",
+          "summary": "Only 1 Actor with 7 users at $5/1k",
+          "source_url": "https://api.apify.com/v2/store?search=tanqeeb&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "scraper_guru/tanqeeb-jobs-scraper",
+          "storeUrl": "https://apify.com/scraper_guru/tanqeeb-jobs-scraper",
+          "totalUsers": 7,
+          "totalUsers30Days": 3,
+          "runCount30d": 14,
+          "successRate30d": 92.86,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T23:36:29.685Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "bayt_naukrigulf",
+      "name": "Bayt & Naukrigulf (MENA Jobs)",
+      "lane": "B",
+      "target_url": "https://www.bayt.com/",
+      "region": "GCC / MENA",
+      "commercial_use_case": "GCC corporate hiring intelligence, role demand & compensation benchmarks",
+      "demand_signals": [
+        {
+          "type": "apify_store_active",
+          "summary": "1,220 users on blackfalcondata/naukrigulf-scraper & 1,107 on blackfalcondata/bayt-scraper (healthy competitors)",
+          "source_url": "https://api.apify.com/v2/store?search=bayt&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "blackfalcondata/naukrigulf-scraper",
+          "storeUrl": "https://apify.com/blackfalcondata/naukrigulf-scraper",
+          "totalUsers": 1220,
+          "totalUsers30Days": 288,
+          "runCount30d": 10052,
+          "successRate30d": 99.55,
+          "daysSinceModified": 2,
+          "modifiedAt": "2026-11-25T10:06:19.638Z",
+          "rating": 5,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.0
+        },
+        {
+          "slug": "blackfalcondata/bayt-scraper",
+          "storeUrl": "https://apify.com/blackfalcondata/bayt-scraper",
+          "totalUsers": 1107,
+          "totalUsers30Days": 266,
+          "runCount30d": 12977,
+          "successRate30d": 99.88,
+          "daysSinceModified": 2,
+          "modifiedAt": "2026-11-25T15:37:22.762Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.99
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "vezeeta_eg",
+      "name": "Vezeeta Doctor/Clinic Directory",
+      "lane": "B",
+      "target_url": "https://www.vezeeta.com/",
+      "region": "Egypt / KSA / UAE",
+      "commercial_use_case": "Medical clinic consultation fees & specialty availability (high PDPL risk for Egyptian doctor personal data)",
+      "demand_signals": [
+        {
+          "type": "apify_store_gap",
+          "summary": "Only 1 Actor with 5 users",
+          "source_url": "https://api.apify.com/v2/store?search=vezeeta&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [],
+      "pdpl_check": "violation"
+    },
+    {
+      "id": "g2_saas",
+      "name": "G2 Software Products & Reviews",
+      "lane": "C",
+      "target_url": "https://www.g2.com/",
+      "region": "Global B2B",
+      "commercial_use_case": "B2B SaaS product intelligence, ratings, buyer sentiment & competitor battlecards via MCP/API",
+      "demand_signals": [
+        {
+          "type": "apify_store_broken_incumbent",
+          "summary": "omkar-cloud/g2-product-scraper has 1,378 users at 49.47% 30d success; powerai/g2-product-reviews-scraper has 780 users at 52.14% success (1.68 rating); zen-studio/g2-reviews-scraper has 1,249 users (2.69 rating, $6.49/1k)",
+          "source_url": "https://api.apify.com/v2/store?search=g2&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "omkar-cloud/g2-product-scraper",
+          "storeUrl": "https://apify.com/omkar-cloud/g2-product-scraper",
+          "totalUsers": 1378,
+          "totalUsers30Days": 181,
+          "runCount30d": 1140,
+          "successRate30d": 49.47,
+          "daysSinceModified": 3,
+          "modifiedAt": "2026-11-24T12:15:45.585Z",
+          "rating": 4.227183792494081,
+          "reviewCount": 7,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.5
+        },
+        {
+          "slug": "zen-studio/g2-reviews-scraper",
+          "storeUrl": "https://apify.com/zen-studio/g2-reviews-scraper",
+          "totalUsers": 1249,
+          "totalUsers30Days": 196,
+          "runCount30d": 5828,
+          "successRate30d": 90.12,
+          "daysSinceModified": 2,
+          "modifiedAt": "2026-11-25T15:03:05.951Z",
+          "rating": 2.687691435324837,
+          "reviewCount": 4,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 6.49
+        },
+        {
+          "slug": "memo23/g2-scraper",
+          "storeUrl": "https://apify.com/memo23/g2-scraper",
+          "totalUsers": 1151,
+          "totalUsers30Days": 155,
+          "runCount30d": 6424,
+          "successRate30d": 99.11,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T20:38:58.703Z",
+          "rating": 4.32649398870877,
+          "reviewCount": 7,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.75
+        },
+        {
+          "slug": "powerai/g2-product-reviews-scraper",
+          "storeUrl": "https://apify.com/powerai/g2-product-reviews-scraper",
+          "totalUsers": 780,
+          "totalUsers30Days": 12,
+          "runCount30d": 140,
+          "successRate30d": 52.14,
+          "daysSinceModified": 72,
+          "modifiedAt": "2026-09-16T06:52:08.632Z",
+          "rating": 1.6849138320540442,
+          "reviewCount": 5,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.99
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "clutch_b2b",
+      "name": "Clutch.co B2B Agencies & Reviews",
+      "lane": "C",
+      "target_url": "https://clutch.co/",
+      "region": "Global B2B",
+      "commercial_use_case": "B2B agency/vendor directory, hourly rates, min project size, verified client reviews & service lines",
+      "demand_signals": [
+        {
+          "type": "apify_store_broken_incumbent",
+          "summary": "piotrv1001/clutch-listings-scraper has 1,320 users at 60.91% 30d success (1.00 rating); saswave/clutch-company-scraper has 255 users at 72.48% success (52d stale); curious_coder has 1,000 users at $5/1k (61d stale)",
+          "source_url": "https://api.apify.com/v2/store?search=clutch&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "piotrv1001/clutch-listings-scraper",
+          "storeUrl": "https://apify.com/piotrv1001/clutch-listings-scraper",
+          "totalUsers": 1320,
+          "totalUsers30Days": 9,
+          "runCount30d": 110,
+          "successRate30d": 60.91,
+          "daysSinceModified": 13,
+          "modifiedAt": "2026-11-14T09:01:21.829Z",
+          "rating": 1,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 3.0
+        },
+        {
+          "slug": "curious_coder/clutch-scraper",
+          "storeUrl": "https://apify.com/curious_coder/clutch-scraper",
+          "totalUsers": 1000,
+          "totalUsers30Days": 11,
+          "runCount30d": 84,
+          "successRate30d": 94.05,
+          "daysSinceModified": 61,
+          "modifiedAt": "2026-09-27T05:09:59.731Z",
+          "rating": 4.094737492804967,
+          "reviewCount": 4,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        },
+        {
+          "slug": "saswave/clutch-company-scraper",
+          "storeUrl": "https://apify.com/saswave/clutch-company-scraper",
+          "totalUsers": 255,
+          "totalUsers30Days": 19,
+          "runCount30d": 258,
+          "successRate30d": 72.48,
+          "daysSinceModified": 52,
+          "modifiedAt": "2026-10-06T07:36:49.147Z",
+          "rating": 4.356850321955986,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.9
+        },
+        {
+          "slug": "powerai/clutch-reviews-scraper",
+          "storeUrl": "https://apify.com/powerai/clutch-reviews-scraper",
+          "totalUsers": 319,
+          "totalUsers30Days": 17,
+          "runCount30d": 97,
+          "successRate30d": 96.91,
+          "daysSinceModified": 209,
+          "modifiedAt": "2026-05-02T08:10:35.119Z",
+          "rating": 5,
+          "reviewCount": 3,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.99
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "capterra_saas",
+      "name": "Capterra B2B Software & Reviews",
+      "lane": "C",
+      "target_url": "https://www.capterra.com/",
+      "region": "Global B2B",
+      "commercial_use_case": "B2B SaaS pricing tiers, features & customer review extraction for competitive intelligence",
+      "demand_signals": [
+        {
+          "type": "apify_store_broken_incumbent",
+          "summary": "epctex/capterra-scraper has 878 users with 0.0% 30d success rate (3.39 rating); zen-studio/capterra-reviews-scraper has 816 users at 82.86% success",
+          "source_url": "https://api.apify.com/v2/store?search=capterra&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "epctex/capterra-scraper",
+          "storeUrl": "https://apify.com/epctex/capterra-scraper",
+          "totalUsers": 878,
+          "totalUsers30Days": 11,
+          "runCount30d": 13,
+          "successRate30d": 0.0,
+          "daysSinceModified": 0,
+          "modifiedAt": "2026-11-27T00:04:55.376Z",
+          "rating": 3.3919355387980676,
+          "reviewCount": 12,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 3.5
+        },
+        {
+          "slug": "zen-studio/capterra-reviews-scraper",
+          "storeUrl": "https://apify.com/zen-studio/capterra-reviews-scraper",
+          "totalUsers": 816,
+          "totalUsers30Days": 232,
+          "runCount30d": 7600,
+          "successRate30d": 82.86,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T19:56:39.546Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.99
+        },
+        {
+          "slug": "zen-studio/software-review-scraper",
+          "storeUrl": "https://apify.com/zen-studio/software-review-scraper",
+          "totalUsers": 606,
+          "totalUsers30Days": 98,
+          "runCount30d": 1789,
+          "successRate30d": 91.5,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T20:48:15.119Z",
+          "rating": 4,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.99
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "greenhouse_ats",
+      "name": "Greenhouse ATS Job Boards",
+      "lane": "C",
+      "target_url": "https://boards.greenhouse.io/",
+      "region": "Global B2B",
+      "commercial_use_case": "Structured tech/SaaS job feed across thousands of company Greenhouse boards for recruiting & sales-trigger MCP tools",
+      "demand_signals": [
+        {
+          "type": "apify_store_broken_incumbent",
+          "summary": "bytepulselabs/greenhouse-job-scraper has 1,448 users at only 62.2% 30d success rate; fantastic-jobs has 1,123 users at 3.00 rating",
+          "source_url": "https://api.apify.com/v2/store?search=greenhouse&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "bytepulselabs/greenhouse-job-scraper",
+          "storeUrl": "https://apify.com/bytepulselabs/greenhouse-job-scraper",
+          "totalUsers": 1448,
+          "totalUsers30Days": 71,
+          "runCount30d": 4571,
+          "successRate30d": 62.2,
+          "daysSinceModified": 25,
+          "modifiedAt": "2026-11-02T17:59:15.963Z",
+          "rating": 5,
+          "reviewCount": 7,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        },
+        {
+          "slug": "fantastic-jobs/greenhouse-jobs-api",
+          "storeUrl": "https://apify.com/fantastic-jobs/greenhouse-jobs-api",
+          "totalUsers": 1123,
+          "totalUsers30Days": 112,
+          "runCount30d": 1033,
+          "successRate30d": 99.9,
+          "daysSinceModified": 31,
+          "modifiedAt": "2026-10-27T09:22:32.543Z",
+          "rating": 3,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        },
+        {
+          "slug": "memo23/career-site-ats-jobs-api",
+          "storeUrl": "https://apify.com/memo23/career-site-ats-jobs-api",
+          "totalUsers": 331,
+          "totalUsers30Days": 59,
+          "runCount30d": 1097,
+          "successRate30d": 98.45,
+          "daysSinceModified": 11,
+          "modifiedAt": "2026-11-16T15:05:52.457Z",
+          "rating": 5,
+          "reviewCount": 6,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "vinted_resale",
+      "name": "Vinted Resale Marketplace",
+      "lane": "C",
+      "target_url": "https://www.vinted.com/",
+      "region": "EU / UK / US",
+      "commercial_use_case": "Second-hand apparel pricing, brand velocity & arbitrage monitoring",
+      "demand_signals": [
+        {
+          "type": "apify_store_broken_incumbent",
+          "summary": "kazkn/vinted-smart-scraper has 1,162 users at 55.4% 30d success; kazkn/vinted-turbo-scraper has 341 users at 31.32% success; bebity/vinted-premium-actor has 549 users (2.92 rating)",
+          "source_url": "https://api.apify.com/v2/store?search=vinted&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "epicscrapers/vinted-search-scraper",
+          "storeUrl": "https://apify.com/epicscrapers/vinted-search-scraper",
+          "totalUsers": 1170,
+          "totalUsers30Days": 190,
+          "runCount30d": 4845,
+          "successRate30d": 98.99,
+          "daysSinceModified": 16,
+          "modifiedAt": "2026-11-11T18:16:44.622Z",
+          "rating": 4.848916749191653,
+          "reviewCount": 5,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.5
+        },
+        {
+          "slug": "kazkn/vinted-smart-scraper",
+          "storeUrl": "https://apify.com/kazkn/vinted-smart-scraper",
+          "totalUsers": 1162,
+          "totalUsers30Days": 45,
+          "runCount30d": 1769,
+          "successRate30d": 55.4,
+          "daysSinceModified": 0,
+          "modifiedAt": "2026-11-27T00:41:45.680Z",
+          "rating": 5.000000000000001,
+          "reviewCount": 5,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.5
+        },
+        {
+          "slug": "bebity/vinted-premium-actor",
+          "storeUrl": "https://apify.com/bebity/vinted-premium-actor",
+          "totalUsers": 549,
+          "totalUsers30Days": 7,
+          "runCount30d": 4672,
+          "successRate30d": 99.96,
+          "daysSinceModified": 75,
+          "modifiedAt": "2026-09-13T11:51:07.414Z",
+          "rating": 2.916408575705482,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.9
+        },
+        {
+          "slug": "kazkn/vinted-turbo-scraper",
+          "storeUrl": "https://apify.com/kazkn/vinted-turbo-scraper",
+          "totalUsers": 341,
+          "totalUsers30Days": 13,
+          "runCount30d": 696,
+          "successRate30d": 31.32,
+          "daysSinceModified": 0,
+          "modifiedAt": "2026-11-27T11:16:38.831Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 3.5
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "autotrader_uk",
+      "name": "AutoTrader UK",
+      "lane": "C",
+      "target_url": "https://www.autotrader.co.uk/",
+      "region": "UK",
+      "commercial_use_case": "Dealer pricing comps, vehicle inventory turnover & EV/used market analytics",
+      "demand_signals": [
+        {
+          "type": "apify_store_weak_incumbent",
+          "summary": "epctex/autotrader-scraper has 621 users at 82.76% 30d success; parseforge charges $31.99/1k",
+          "source_url": "https://api.apify.com/v2/store?search=autotrader&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "epctex/autotrader-scraper",
+          "storeUrl": "https://apify.com/epctex/autotrader-scraper",
+          "totalUsers": 621,
+          "totalUsers30Days": 9,
+          "runCount30d": 29,
+          "successRate30d": 82.76,
+          "daysSinceModified": 0,
+          "modifiedAt": "2026-11-27T00:06:28.558Z",
+          "rating": 5,
+          "reviewCount": 8,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.1
+        },
+        {
+          "slug": "epctex/autotradercouk-scraper",
+          "storeUrl": "https://apify.com/epctex/autotradercouk-scraper",
+          "totalUsers": 401,
+          "totalUsers30Days": 27,
+          "runCount30d": 3189,
+          "successRate30d": 98.68,
+          "daysSinceModified": 0,
+          "modifiedAt": "2026-11-27T00:08:55.047Z",
+          "rating": 5,
+          "reviewCount": 7,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.9
+        },
+        {
+          "slug": "solidcode/autotrader-co-uk-scraper",
+          "storeUrl": "https://apify.com/solidcode/autotrader-co-uk-scraper",
+          "totalUsers": 87,
+          "totalUsers30Days": 26,
+          "runCount30d": 7395,
+          "successRate30d": 99.92,
+          "daysSinceModified": 48,
+          "modifiedAt": "2026-10-10T08:51:58.392Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.96
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "trustpilot_reviews",
+      "name": "Trustpilot Business Reviews",
+      "lane": "C",
+      "target_url": "https://www.trustpilot.com/",
+      "region": "Global B2B",
+      "commercial_use_case": "Company reputation & customer review intelligence",
+      "demand_signals": [
+        {
+          "type": "apify_store_weak_incumbent",
+          "summary": "getwally.net has 754 users at 82.41% success; thewolves has 412 users at 2.43 rating; memo23 dominates with 3,749 users at 92.09%",
+          "source_url": "https://api.apify.com/v2/store?search=trustpilot&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "memo23/trustpilot-scraper-ppe",
+          "storeUrl": "https://apify.com/memo23/trustpilot-scraper-ppe",
+          "totalUsers": 3749,
+          "totalUsers30Days": 714,
+          "runCount30d": 38267,
+          "successRate30d": 92.09,
+          "daysSinceModified": 0,
+          "modifiedAt": "2026-11-27T07:56:26.925Z",
+          "rating": 4.884763281535287,
+          "reviewCount": 21,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.65
+        },
+        {
+          "slug": "blackfalcondata/trustpilot-reviews-scraper",
+          "storeUrl": "https://apify.com/blackfalcondata/trustpilot-reviews-scraper",
+          "totalUsers": 1114,
+          "totalUsers30Days": 502,
+          "runCount30d": 32414,
+          "successRate30d": 99.62,
+          "daysSinceModified": 2,
+          "modifiedAt": "2026-11-25T20:14:42.050Z",
+          "rating": 5,
+          "reviewCount": 3,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.25
+        },
+        {
+          "slug": "getwally.net/trustpilot-reviews-scraper",
+          "storeUrl": "https://apify.com/getwally.net/trustpilot-reviews-scraper",
+          "totalUsers": 754,
+          "totalUsers30Days": 32,
+          "runCount30d": 1654,
+          "successRate30d": 82.41,
+          "daysSinceModified": 14,
+          "modifiedAt": "2026-11-13T14:51:31.366Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.5
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "producthunt_launches",
+      "name": "ProductHunt Launches & Makers",
+      "lane": "C",
+      "target_url": "https://www.producthunt.com/",
+      "region": "Global B2B",
+      "commercial_use_case": "Daily SaaS product launches, upvotes, categories & outbound GTM signals",
+      "demand_signals": [
+        {
+          "type": "apify_store_weak_incumbent",
+          "summary": "memo23/producthunt-scraper has 477 users at 82.28% success; parseforge has 350 users at $31.99/1k (52d stale)",
+          "source_url": "https://api.apify.com/v2/store?search=producthunt&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "memo23/producthunt-scraper",
+          "storeUrl": "https://apify.com/memo23/producthunt-scraper",
+          "totalUsers": 477,
+          "totalUsers30Days": 76,
+          "runCount30d": 1405,
+          "successRate30d": 82.28,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T11:36:39.654Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.8
+        },
+        {
+          "slug": "parseforge/producthunt-scraper",
+          "storeUrl": "https://apify.com/parseforge/producthunt-scraper",
+          "totalUsers": 350,
+          "totalUsers30Days": 26,
+          "runCount30d": 181,
+          "successRate30d": 97.79,
+          "daysSinceModified": 52,
+          "modifiedAt": "2026-10-06T16:26:58.894Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 31.99
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "alibaba_b2b",
+      "name": "Alibaba Wholesale Suppliers & SKUs",
+      "lane": "C",
+      "target_url": "https://www.alibaba.com/",
+      "region": "Global B2B",
+      "commercial_use_case": "B2B supplier sourcing, MOQ, wholesale price tiers & manufacturer catalogs",
+      "demand_signals": [
+        {
+          "type": "upwork_paid_job",
+          "summary": "$200 Upwork job requesting Alibaba CRM & Data CMS via Apify",
+          "source_url": "https://www.upwork.com/jobs/Alibaba-CRM-Data-CMS_~022125178667051565747/?referrer_url_path=/nx/search/jobs/"
+        },
+        {
+          "type": "apify_store_weak_incumbent",
+          "summary": "devcake/alibaba-products-scraper has 1,231 users with 2.94 rating; lexis-solutions has 380 users at 84.85% success ($11/1k, 2.00 rating)",
+          "source_url": "https://api.apify.com/v2/store?search=alibaba&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "zen-studio/alibaba-scraper",
+          "storeUrl": "https://apify.com/zen-studio/alibaba-scraper",
+          "totalUsers": 1358,
+          "totalUsers30Days": 368,
+          "runCount30d": 5412,
+          "successRate30d": 92.41,
+          "daysSinceModified": 2,
+          "modifiedAt": "2026-11-25T13:30:00.172Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 4.99
+        },
+        {
+          "slug": "devcake/alibaba-products-scraper",
+          "storeUrl": "https://apify.com/devcake/alibaba-products-scraper",
+          "totalUsers": 1231,
+          "totalUsers30Days": 120,
+          "runCount30d": 1742,
+          "successRate30d": 97.65,
+          "daysSinceModified": 0,
+          "modifiedAt": "2026-11-27T05:26:32.013Z",
+          "rating": 2.9435372069622727,
+          "reviewCount": 3,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.2
+        },
+        {
+          "slug": "lexis-solutions/alibaba-scraper",
+          "storeUrl": "https://apify.com/lexis-solutions/alibaba-scraper",
+          "totalUsers": 380,
+          "totalUsers30Days": 5,
+          "runCount30d": 33,
+          "successRate30d": 84.85,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T15:11:05.347Z",
+          "rating": 2.0025633882408993,
+          "reviewCount": 6,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 11.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "sam_gov_tenders",
+      "name": "SAM.gov Federal Procurement Contracts",
+      "lane": "C",
+      "target_url": "https://sam.gov/",
+      "region": "US B2G",
+      "commercial_use_case": "US federal RFPs, contract awards, NAICS codes & solicitation deadlines for GovCon teams",
+      "demand_signals": [
+        {
+          "type": "apify_store_weak_thin",
+          "summary": "Top Actor jungle_synthesizer/samgov-scraper has 180 users and 1.00 rating; next has 72 users",
+          "source_url": "https://api.apify.com/v2/store?search=sam.gov&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "jungle_synthesizer/samgov-scraper",
+          "storeUrl": "https://apify.com/jungle_synthesizer/samgov-scraper",
+          "totalUsers": 180,
+          "totalUsers30Days": 8,
+          "runCount30d": 748,
+          "successRate30d": 100.0,
+          "daysSinceModified": 4,
+          "modifiedAt": "2026-11-23T00:16:10.838Z",
+          "rating": 1,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.0
+        },
+        {
+          "slug": "scrapesage/sam-gov-scraper",
+          "storeUrl": "https://apify.com/scrapesage/sam-gov-scraper",
+          "totalUsers": 72,
+          "totalUsers30Days": 27,
+          "runCount30d": 257,
+          "successRate30d": 100.0,
+          "daysSinceModified": 29,
+          "modifiedAt": "2026-10-29T03:56:29.180Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.5
+        },
+        {
+          "slug": "automation-lab/samgov-government-contracts-scraper",
+          "storeUrl": "https://apify.com/automation-lab/samgov-government-contracts-scraper",
+          "totalUsers": 29,
+          "totalUsers30Days": 5,
+          "runCount30d": 2185,
+          "successRate30d": 99.63,
+          "daysSinceModified": 15,
+          "modifiedAt": "2026-11-12T09:49:12.447Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.115
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "instagram_entrenched",
+      "name": "Instagram Public Scraper (Giant Control)",
+      "lane": "C",
+      "target_url": "https://www.instagram.com/",
+      "region": "Global",
+      "commercial_use_case": "Social media scraping (entrenched giant benchmark)",
+      "demand_signals": [
+        {
+          "type": "apify_store_giant",
+          "summary": "apify/instagram-scraper has 506,503 users",
+          "source_url": "https://apify.com/apify/instagram-scraper"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "apify/instagram-scraper",
+          "storeUrl": "https://apify.com/apify/instagram-scraper",
+          "totalUsers": 506514,
+          "totalUsers30Days": 72568,
+          "runCount30d": 16252370,
+          "successRate30d": 99.56,
+          "daysSinceModified": 0,
+          "modifiedAt": "2026-11-27T13:25:24.565Z",
+          "rating": 4.676350038446144,
+          "reviewCount": 607,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.7
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "dutch_supermarkets",
+      "name": "Dutch Supermarkets (Albert Heijn / Jumbo)",
+      "lane": "D",
+      "target_url": "https://www.ah.nl/",
+      "region": "Netherlands / EU",
+      "commercial_use_case": "Daily grocery SKU price comparison, promotions & store catalog tracking",
+      "demand_signals": [
+        {
+          "type": "upwork_paid_job",
+          "summary": "$300 Upwork job for daily price comparison across 12 Dutch supermarkets (Albert Heijn, Jumbo, Lidl, etc.)",
+          "source_url": "https://www.upwork.com/jobs/Grocery-span-class-highlight-price-span-comparison-span-class-highlight-web-span-app-with-daily-span-class-highlight-price-span-data-location-search-and_~022115858278628331479/?referrer_url_path=/nx/search/jobs/"
+        },
+        {
+          "type": "apify_store_stale",
+          "summary": "Top multi-supermarket Actor harvestedge/dutch-supermarkets-all-11 (185u) and albert-heijn-api (67u) are both 183 days stale at $5/1k",
+          "source_url": "https://api.apify.com/v2/store?search=albert%20heijn&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "harvestedge/dutch-supermarkets-all-11",
+          "storeUrl": "https://apify.com/harvestedge/dutch-supermarkets-all-11",
+          "totalUsers": 185,
+          "totalUsers30Days": 13,
+          "runCount30d": 238,
+          "successRate30d": 94.54,
+          "daysSinceModified": 183,
+          "modifiedAt": "2026-05-28T13:34:53.199Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        },
+        {
+          "slug": "harvestedge/albert-heijn-api",
+          "storeUrl": "https://apify.com/harvestedge/albert-heijn-api",
+          "totalUsers": 67,
+          "totalUsers30Days": 6,
+          "runCount30d": 50,
+          "successRate30d": 96.0,
+          "daysSinceModified": 183,
+          "modifiedAt": "2026-05-28T13:09:01.554Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        },
+        {
+          "slug": "ratatoskr/albert-heijn-scraper",
+          "storeUrl": "https://apify.com/ratatoskr/albert-heijn-scraper",
+          "totalUsers": 6,
+          "totalUsers30Days": 2,
+          "runCount30d": 15,
+          "successRate30d": 100.0,
+          "daysSinceModified": 0,
+          "modifiedAt": "2026-11-27T12:06:27.011Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.85
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "turo_rentals",
+      "name": "Turo Car Rental Pricing & Availability",
+      "lane": "D",
+      "target_url": "https://turo.com/",
+      "region": "US / UK / CA / AU",
+      "commercial_use_case": "Peer-to-peer fleet pricing, availability calendars & host market utilization comps",
+      "demand_signals": [
+        {
+          "type": "upwork_paid_job",
+          "summary": "$1,000 fixed-price Upwork job (5 days ago) for Turo rental car price & availability monitoring",
+          "source_url": "https://www.upwork.com/jobs/Experienced-Python-span-class-highlight-Web-span-span-class-highlight-Scraping-span-Developer-Needed-Rental-Car-span-class-highlight-Price-span-span-class-highlight-Monitoring-span_~022124513342683750613/?referrer_url_path=/nx/search/jobs/"
+        },
+        {
+          "type": "apify_store_thin",
+          "summary": "knagymate/apify-turo-scraper has 228 users ($5/1k); abotapi/turo-scraper is at 0.0% 30d success",
+          "source_url": "https://api.apify.com/v2/store?search=turo&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "knagymate/apify-turo-scraper",
+          "storeUrl": "https://apify.com/knagymate/apify-turo-scraper",
+          "totalUsers": 228,
+          "totalUsers30Days": 24,
+          "runCount30d": 454,
+          "successRate30d": 91.63,
+          "daysSinceModified": 1,
+          "modifiedAt": "2026-11-26T22:50:25.022Z",
+          "rating": 5,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        },
+        {
+          "slug": "thirdwatch/turo-scraper",
+          "storeUrl": "https://apify.com/thirdwatch/turo-scraper",
+          "totalUsers": 21,
+          "totalUsers30Days": 1,
+          "runCount30d": 3,
+          "successRate30d": 100.0,
+          "daysSinceModified": 6,
+          "modifiedAt": "2026-11-21T20:27:10.722Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 8.0
+        },
+        {
+          "slug": "abotapi/turo-scraper",
+          "storeUrl": "https://apify.com/abotapi/turo-scraper",
+          "totalUsers": 17,
+          "totalUsers30Days": 6,
+          "runCount30d": 37,
+          "successRate30d": 0.0,
+          "daysSinceModified": 27,
+          "modifiedAt": "2026-10-31T11:53:15.955Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.8
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "immobiliare_it",
+      "name": "Immobiliare.it (Italy Real Estate)",
+      "lane": "D",
+      "target_url": "https://www.immobiliare.it/",
+      "region": "Italy / EU",
+      "commercial_use_case": "Real estate listing comps & historical price-drop pipelines",
+      "demand_signals": [
+        {
+          "type": "upwork_paid_job",
+          "summary": "Hourly $15-$35/hr 1-3mo Upwork job for immobiliare.it & idealista.it price-history pipeline",
+          "source_url": "https://www.upwork.com/jobs/Senior-Python-Engineer-Real-Estate-Listings-span-class-highlight-Scraper-span-amp-span-class-highlight-Price-span-History-Pipeline_~022116250135671348679/?referrer_url_path=/nx/search/jobs/"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "azzouzana/immobiliare-it-listing-page-scraper-by-search-url",
+          "storeUrl": "https://apify.com/azzouzana/immobiliare-it-listing-page-scraper-by-search-url",
+          "totalUsers": 767,
+          "totalUsers30Days": 63,
+          "runCount30d": 11803,
+          "successRate30d": 99.42,
+          "daysSinceModified": 1,
+          "modifiedAt": "2026-11-26T21:42:57.895Z",
+          "rating": 4.999402810730766,
+          "reviewCount": 6,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        },
+        {
+          "slug": "memo23/immobiliare-scraper",
+          "storeUrl": "https://apify.com/memo23/immobiliare-scraper",
+          "totalUsers": 672,
+          "totalUsers30Days": 171,
+          "runCount30d": 12801,
+          "successRate30d": 97.02,
+          "daysSinceModified": 1,
+          "modifiedAt": "2026-11-26T11:32:04.683Z",
+          "rating": 5.000000000000001,
+          "reviewCount": 9,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 0.7
+        },
+        {
+          "slug": "igolaizola/immobiliare-it-scraper",
+          "storeUrl": "https://apify.com/igolaizola/immobiliare-it-scraper",
+          "totalUsers": 249,
+          "totalUsers30Days": 46,
+          "runCount30d": 1117,
+          "successRate30d": 80.84,
+          "daysSinceModified": 3,
+          "modifiedAt": "2026-11-24T15:13:07.807Z",
+          "rating": 4.692753806907941,
+          "reviewCount": 2,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "ti_components",
+      "name": "TI.com (Texas Instruments Semiconductor Stock)",
+      "lane": "D",
+      "target_url": "https://www.ti.com/",
+      "region": "Global Electronics B2B",
+      "commercial_use_case": "Semiconductor part stock availability, pricing breaks & lead-time monitoring for BOM procurement",
+      "demand_signals": [
+        {
+          "type": "upwork_paid_job",
+          "summary": "Ongoing 1-3mo Upwork contract for TI.com product stock, price & availability monitoring",
+          "source_url": "https://www.upwork.com/jobs/com-Inventory-span-class-highlight-Monitoring-span-amp-Checkout-Automation-Developer_~022115405961459870865/?referrer_url_path=/nx/search/jobs/"
+        },
+        {
+          "type": "apify_store_gap",
+          "summary": "0 TI.com Actors on Apify Store",
+          "source_url": "https://api.apify.com/v2/store?search=texas%20instruments&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "pcpartpicker_hw",
+      "name": "PCPartPicker Hardware & Price Matrix",
+      "lane": "D",
+      "target_url": "https://pcpartpicker.com/",
+      "region": "Global Hardware",
+      "commercial_use_case": "PC component specs, cross-retailer price comparison & compatibility data for AI build agents / retail trackers",
+      "demand_signals": [
+        {
+          "type": "github_stale_repo",
+          "summary": "JonathanVusich/pcpartpicker (121 stars, pushed 2024-11-18, 5 open issues)",
+          "source_url": "https://github.com/JonathanVusich/pcpartpicker"
+        },
+        {
+          "type": "apify_store_thin",
+          "summary": "Only 1 Actor (lulzasaur/pcpartpicker-scraper) with 30 users charging $10/1k",
+          "source_url": "https://api.apify.com/v2/store?search=pcpartpicker&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "lulzasaur/pcpartpicker-scraper",
+          "storeUrl": "https://apify.com/lulzasaur/pcpartpicker-scraper",
+          "totalUsers": 30,
+          "totalUsers30Days": 0,
+          "runCount30d": 1,
+          "successRate30d": 100.0,
+          "daysSinceModified": 5,
+          "modifiedAt": "2026-11-22T07:11:05.385Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 10.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "stockx_sneakers",
+      "name": "StockX Resale Market Data",
+      "lane": "D",
+      "target_url": "https://stockx.com/",
+      "region": "Global Resale",
+      "commercial_use_case": "Live bid/ask spreads, last sale prices & size-level sneaker/collectible market feeds",
+      "demand_signals": [
+        {
+          "type": "github_stale_repo",
+          "summary": "matthew1232/stockx-api (180 stars, pushed 2023-02-12, 24 open issues)",
+          "source_url": "https://github.com/matthew1232/stockx-api"
+        },
+        {
+          "type": "apify_store_thin",
+          "summary": "Max 96 users on piotrv1001/stockx-listings-scraper; 84 users on rl1987/stockx-api-scraper ($3.99/1k)",
+          "source_url": "https://api.apify.com/v2/store?search=stockx&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "piotrv1001/stockx-listings-scraper",
+          "storeUrl": "https://apify.com/piotrv1001/stockx-listings-scraper",
+          "totalUsers": 96,
+          "totalUsers30Days": 7,
+          "runCount30d": 196,
+          "successRate30d": 100.0,
+          "daysSinceModified": 27,
+          "modifiedAt": "2026-10-31T15:35:41.140Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        },
+        {
+          "slug": "rl1987/stockx-api-scraper",
+          "storeUrl": "https://apify.com/rl1987/stockx-api-scraper",
+          "totalUsers": 84,
+          "totalUsers30Days": 21,
+          "runCount30d": 5587,
+          "successRate30d": 99.55,
+          "daysSinceModified": 5,
+          "modifiedAt": "2026-11-22T09:35:24.130Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 3.99
+        },
+        {
+          "slug": "xtracto/stockx-product-scraper",
+          "storeUrl": "https://apify.com/xtracto/stockx-product-scraper",
+          "totalUsers": 20,
+          "totalUsers30Days": 3,
+          "runCount30d": 171,
+          "successRate30d": 100.0,
+          "daysSinceModified": 16,
+          "modifiedAt": "2026-11-11T06:23:18.212Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "google_ads_transparency",
+      "name": "Google Ads Transparency Center",
+      "lane": "D",
+      "target_url": "https://adstransparency.google.com/",
+      "region": "Global B2B",
+      "commercial_use_case": "Competitor ad creatives, active ad velocity & advertiser spend/expansion signals via MCP",
+      "demand_signals": [
+        {
+          "type": "reddit_demand",
+          "summary": "r/apify MCP user wants scrapers detecting new Google Ads campaigns for expanding businesses",
+          "source_url": "https://www.reddit.com/r/apify/comments/1xq8hhn/scrapers_to_identify_new_businesses_and_expanding/"
+        },
+        {
+          "type": "apify_ideas",
+          "summary": "PowerAdSpy/Twitter Ads upvoted ad-intel requests on apify.com/ideas",
+          "source_url": "https://apify.com/ideas/poweradspy-scraper"
+        },
+        {
+          "type": "apify_store_weak",
+          "summary": "solidcode/ads-transparency-scraper has 3,025 users but 1.93 rating",
+          "source_url": "https://api.apify.com/v2/store?search=google%20ads%20transparency&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "scrapesage/google-ads-transparency-scraper",
+          "storeUrl": "https://apify.com/scrapesage/google-ads-transparency-scraper",
+          "totalUsers": 4220,
+          "totalUsers30Days": 1614,
+          "runCount30d": 75829,
+          "successRate30d": 99.81,
+          "daysSinceModified": 25,
+          "modifiedAt": "2026-11-02T00:49:16.580Z",
+          "rating": 5,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 2.0
+        },
+        {
+          "slug": "solidcode/ads-transparency-scraper",
+          "storeUrl": "https://apify.com/solidcode/ads-transparency-scraper",
+          "totalUsers": 3025,
+          "totalUsers30Days": 530,
+          "runCount30d": 187093,
+          "successRate30d": 99.88,
+          "daysSinceModified": 7,
+          "modifiedAt": "2026-11-20T08:19:10.369Z",
+          "rating": 1.9269582476631355,
+          "reviewCount": 4,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 1.5
+        },
+        {
+          "slug": "alkausari_mujahid/google-ads-transparency-scraper",
+          "storeUrl": "https://apify.com/alkausari_mujahid/google-ads-transparency-scraper",
+          "totalUsers": 511,
+          "totalUsers30Days": 52,
+          "runCount30d": 1885,
+          "successRate30d": 99.05,
+          "daysSinceModified": 14,
+          "modifiedAt": "2026-11-13T07:03:11.913Z",
+          "rating": 0,
+          "reviewCount": 0,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 12.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "inter_cars_parts",
+      "name": "Inter Cars Automotive Parts Catalog",
+      "lane": "D",
+      "target_url": "https://intercars.eu/",
+      "region": "EU B2B Automotive",
+      "commercial_use_case": "OEM/aftermarket auto parts SKUs, cross-references, fitment & manufacturer catalog extraction",
+      "demand_signals": [
+        {
+          "type": "apify_ideas",
+          "summary": "Open to develop request on apify.com/ideas",
+          "source_url": "https://apify.com/ideas/inter-cars-scraper"
+        },
+        {
+          "type": "apify_store_gap",
+          "summary": "0 Inter Cars Actors on Apify Store",
+          "source_url": "https://api.apify.com/v2/store?search=inter%20cars&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "saudi_remittance",
+      "name": "Saudi Remittance FX Rate Trackers",
+      "lane": "D",
+      "target_url": "https://www.alrajhibank.com.sa/",
+      "region": "KSA FX / Fintech",
+      "commercial_use_case": "Live SAR transfer exchange rates & fees across Al Rajhi, STC Pay, urpay & Enjaz for FX comparison apps",
+      "demand_signals": [
+        {
+          "type": "reddit_demand",
+          "summary": "r/webscraping builder of RemitRate app seeking reliable Saudi FX rate scrapers",
+          "source_url": "https://www.reddit.com/r/webscraping/comments/1xe67x8/how_to_track_saudi_remittance_rates_to_pakistan/"
+        },
+        {
+          "type": "apify_store_gap",
+          "summary": "0 Saudi remittance FX Actors on Apify Store",
+          "source_url": "https://api.apify.com/v2/store?search=saudi%20remittance&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "kingscrowd_deals",
+      "name": "KingsCrowd Private Startup Deals",
+      "lane": "D",
+      "target_url": "https://kingscrowd.com/",
+      "region": "US VC / RegCF",
+      "commercial_use_case": "Equity crowdfunding & startup investment deal terms, valuations & minimums",
+      "demand_signals": [
+        {
+          "type": "apify_ideas",
+          "summary": "Open to develop (1 upvote) on apify.com/ideas",
+          "source_url": "https://apify.com/ideas/kingscrowd-scraper"
+        },
+        {
+          "type": "apify_store_gap",
+          "summary": "0 KingsCrowd Actors on Apify Store",
+          "source_url": "https://api.apify.com/v2/store?search=kingscrowd&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [],
+      "pdpl_check": "safe_commercial"
+    },
+    {
+      "id": "zalo_whitepages_pii",
+      "name": "Zalo / Whitepages Personal Lookup (Control)",
+      "lane": "D",
+      "target_url": "https://zalo.me/",
+      "region": "Global / Vietnam",
+      "commercial_use_case": "Personal messaging / phone lookup (PII trap control)",
+      "demand_signals": [
+        {
+          "type": "apify_ideas",
+          "summary": "19 upvotes on apify.com/ideas (excluded as personal PII)",
+          "source_url": "https://apify.com/ideas"
+        }
+      ],
+      "apify_supply_snapshot": [],
+      "pdpl_check": "violation"
+    },
+    {
+      "id": "ted_europa_tenders",
+      "name": "TED Europa EU Public Procurement Tenders",
+      "lane": "C",
+      "target_url": "https://ted.europa.eu/",
+      "region": "EU B2G",
+      "commercial_use_case": "Official EU public tenders, procurement notices, CPV codes & contract awards for B2G sales teams & AI agents",
+      "demand_signals": [
+        {
+          "type": "apify_store_thin",
+          "summary": "Top TED Europa Actor (dltik/ted-europa-scraper) has only 55 users, 3.00 rating, $5/1k; zero official MCP server",
+          "source_url": "https://api.apify.com/v2/store?search=ted%20europa&limit=30"
+        }
+      ],
+      "apify_supply_snapshot": [
+        {
+          "slug": "dltik/ted-europa-scraper",
+          "storeUrl": "https://apify.com/dltik/ted-europa-scraper",
+          "totalUsers": 55,
+          "totalUsers30Days": 12,
+          "runCount30d": 177,
+          "successRate30d": 100.0,
+          "daysSinceModified": 7,
+          "modifiedAt": "2026-11-20T23:24:45.166Z",
+          "rating": 3,
+          "reviewCount": 1,
+          "pricingModel": "PAY_PER_EVENT",
+          "estimatedPricePer1000Usd": 5.0
+        }
+      ],
+      "pdpl_check": "safe_commercial"
+    }
+  ]
+}

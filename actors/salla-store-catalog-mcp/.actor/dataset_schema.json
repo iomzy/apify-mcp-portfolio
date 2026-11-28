@@ -1,0 +1,56 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "storeUrl": { "type": ["string", "null"], "title": "Store URL" },
+      "storeId": { "type": "string", "title": "Store ID" },
+      "productId": { "type": "string", "title": "Product ID" },
+      "sku": { "type": ["string", "null"], "title": "SKU" },
+      "gtin": { "type": ["string", "null"], "title": "GTIN" },
+      "mpn": { "type": ["string", "null"], "title": "MPN" },
+      "name": { "type": "string", "title": "Product Name" },
+      "brand": { "type": ["string", "null"], "title": "Brand" },
+      "category": { "type": ["string", "null"], "title": "Category" },
+      "price": { "type": ["number", "null"], "title": "Price" },
+      "regularPrice": { "type": ["number", "null"], "title": "Regular Price" },
+      "salePrice": { "type": ["number", "null"], "title": "Sale Price" },
+      "currency": { "type": ["string", "null"], "title": "Currency" },
+      "isOnSale": { "type": "boolean", "title": "On Sale" },
+      "isAvailable": { "type": "boolean", "title": "Available" },
+      "isOutOfStock": { "type": "boolean", "title": "Out of Stock" },
+      "quantity": { "type": ["integer", "null"], "title": "Quantity" },
+      "rating": { "type": ["number", "null"], "title": "Rating" },
+      "ratingCount": { "type": ["integer", "null"], "title": "Rating Count" },
+      "discountEnds": { "type": ["string", "null"], "title": "Discount Ends" },
+      "imageUrl": { "type": ["string", "null"], "title": "Image URL" },
+      "productUrl": { "type": ["string", "null"], "title": "Product URL" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    },
+    "required": ["storeId", "productId", "name", "scrapedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Salla Products Overview",
+      "transformation": {
+        "fields": ["storeId", "sku", "name", "price", "regularPrice", "currency", "isOnSale", "isAvailable", "quantity", "productUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "storeId": { "label": "Store ID", "format": "text" },
+          "sku": { "label": "SKU", "format": "text" },
+          "name": { "label": "Product", "format": "text" },
+          "price": { "label": "Price", "format": "number" },
+          "regularPrice": { "label": "Regular", "format": "number" },
+          "currency": { "label": "Currency", "format": "text" },
+          "isOnSale": { "label": "Sale", "format": "boolean" },
+          "isAvailable": { "label": "In Stock", "format": "boolean" },
+          "quantity": { "label": "Qty", "format": "number" },
+          "productUrl": { "label": "Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

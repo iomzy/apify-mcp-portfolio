@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "greenhouse-jobs-mcp-scraper",
+  "title": "Greenhouse Jobs & Hiring Signals Scraper (MCP Ready)",
+  "description": "Fast, lightweight HTTP/JSON scraper for public Greenhouse ATS job boards with 24h/N-day recency filters, remote detection, and native mcp.apify.com agent support.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,53 @@
+{
+  "title": "TED Europa EU Public Tenders Scraper Input",
+  "description": "Query official European Union public procurement notices, CPV codes, contract natures, and tender deadlines directly from TED Europa's v3 search API.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "cpvCodes": {
+      "title": "CPV Classification Codes",
+      "type": "array",
+      "description": "Optional list of EU CPV codes (e.g. '72000000' for IT services, '45000000' for construction). Joined with OR.",
+      "editor": "stringList",
+      "prefill": ["72000000"],
+      "items": { "type": "string" }
+    },
+    "countries": {
+      "title": "Buyer Countries (ISO 3166-1 alpha-3)",
+      "type": "array",
+      "description": "Optional 3-letter EU/EEA country codes (e.g. 'DEU', 'FRA', 'NLD', 'ESP', 'ITA', 'BEL'). Leave empty for all countries.",
+      "editor": "stringList",
+      "prefill": [],
+      "items": { "type": "string" }
+    },
+    "publishedAfter": {
+      "title": "Published After (YYYYMMDD)",
+      "type": "string",
+      "description": "Optional start date in YYYYMMDD format (e.g. '20261101') to fetch recent EU tenders.",
+      "editor": "textfield",
+      "default": "20261101"
+    },
+    "expertQuery": {
+      "title": "Custom TED Expert Query (Overrides Filters)",
+      "type": "string",
+      "description": "Optional raw TED v3 expert query (e.g. \"classification-cpv = 72000000 AND buyer-country = DEU\"). If provided, overrides cpvCodes/countries/publishedAfter.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "preferredLanguage": {
+      "title": "Preferred Title/Buyer Language (3-letter ISO)",
+      "type": "string",
+      "description": "Preferred language key to surface first for multilingual titles and buyer names (e.g. 'eng', 'deu', 'fra', 'spa'). Falls back automatically if unavailable.",
+      "editor": "textfield",
+      "default": "eng"
+    },
+    "maxResults": {
+      "title": "Max Tender Notices",
+      "type": "integer",
+      "description": "Maximum number of EU procurement notices to retrieve.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    }
+  }
+}

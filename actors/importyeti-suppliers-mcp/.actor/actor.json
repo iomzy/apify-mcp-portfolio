@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "importyeti-suppliers-mcp",
+  "title": "ImportYeti Importers & Suppliers Scraper (MCP Ready)",
+  "description": "Fast HTTP/RSC extractor for ImportYeti US customs sea-shipment histories, overseas supplier tables, HS/HTS product codes, and recent Bills of Lading—256 MB RAM, zero browser overhead, MCP ready.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Salla Saudi Store Catalog & Price Monitor Input",
+  "description": "Extract full product catalogs, SAR prices, discounts, SKUs, GTINs, ratings, and live stock availability from any Saudi Salla storefront.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Salla Storefront URLs",
+      "type": "array",
+      "description": "List of Salla merchant storefront URLs (e.g. 'https://sa.aldakheeloud.com/ar'). The Actor automatically resolves each store's Store-Identifier header.",
+      "editor": "stringList",
+      "prefill": ["https://sa.aldakheeloud.com/ar"],
+      "items": { "type": "string" }
+    },
+    "storeIdentifiers": {
+      "title": "Optional Direct Store Identifiers (Skips HTML Lookup)",
+      "type": "array",
+      "description": "Optional numeric Salla Store-Identifier IDs (e.g. '1517141131') to query api.salla.dev directly without fetching the storefront HTML.",
+      "editor": "stringList",
+      "prefill": [],
+      "items": { "type": "string" }
+    },
+    "categoryId": {
+      "title": "Optional Category ID",
+      "type": "string",
+      "description": "Optional Salla category ID (e.g. '1378565741') to filter products to a single category.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "onlyInStock": {
+      "title": "In-Stock Products Only",
+      "type": "boolean",
+      "description": "If true, returns only available / in-stock products.",
+      "default": false
+    },
+    "onlyOnSale": {
+      "title": "Discounted / On-Sale Products Only",
+      "type": "boolean",
+      "description": "If true, returns only products currently on sale.",
+      "default": false
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products Per Store",
+      "type": "integer",
+      "description": "Maximum number of products to extract per Salla store.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration (Optional)",
+      "type": "object",
+      "description": "Optional proxy config; api.salla.dev works directly without proxies.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": false }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "jobId": { "type": "integer", "title": "Job ID" },
+      "internalJobId": { "type": ["integer", "null"], "title": "Internal Job ID" },
+      "requisitionId": { "type": ["string", "null"], "title": "Requisition ID" },
+      "companySlug": { "type": "string", "title": "Company Slug" },
+      "companyName": { "type": ["string", "null"], "title": "Company Name" },
+      "title": { "type": "string", "title": "Job Title" },
+      "primaryDepartment": { "type": ["string", "null"], "title": "Department" },
+      "departments": { "type": "array", "items": { "type": "string" }, "title": "Departments" },
+      "location": { "type": ["string", "null"], "title": "Location" },
+      "offices": { "type": "array", "items": { "type": "string" }, "title": "Offices" },
+      "isRemote": { "type": "boolean", "title": "Remote" },
+      "firstPublished": { "type": ["string", "null"], "title": "First Published" },
+      "updatedAt": { "type": ["string", "null"], "title": "Updated At" },
+      "applicationDeadline": { "type": ["string", "null"], "title": "Application Deadline" },
+      "language": { "type": ["string", "null"], "title": "Language" },
+      "jobUrl": { "type": "string", "title": "Job URL" },
+      "descriptionText": { "type": ["string", "null"], "title": "Description (Plain Text)" },
+      "descriptionHtml": { "type": ["string", "null"], "title": "Description (HTML)" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    },
+    "required": ["jobId", "companySlug", "title", "jobUrl", "scrapedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Greenhouse Jobs Overview",
+      "transformation": {
+        "fields": [
+          "companyName",
+          "companySlug",
+          "title",
+          "primaryDepartment",
+          "location",
+          "isRemote",
+          "firstPublished",
+          "updatedAt",
+          "jobUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyName": { "label": "Company", "format": "text" },
+          "companySlug": { "label": "Slug", "format": "text" },
+          "title": { "label": "Job Title", "format": "text" },
+          "primaryDepartment": { "label": "Department", "format": "text" },
+          "location": { "label": "Location", "format": "text" },
+          "isRemote": { "label": "Remote", "format": "boolean" },
+          "firstPublished": { "label": "Published", "format": "date" },
+          "updatedAt": { "label": "Updated", "format": "date" },
+          "jobUrl": { "label": "Apply Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

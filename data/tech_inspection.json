@@ -1,0 +1,313 @@
+{
+  "generatedAt": "2026-11-27T14:13:00Z",
+  "originTested": "Cairo, Egypt",
+  "inspectedTargets": [
+    {
+      "rank": 1,
+      "id": "greenhouse_ats",
+      "name": "Greenhouse ATS Job Boards",
+      "portfolioGroup": "Global",
+      "score": 89,
+      "testedUrls": [
+        "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",
+        "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+        "https://job-boards.greenhouse.io/stripe"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "Direct Public REST JSON API",
+      "discoveredEndpoint": "GET https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs?content=true",
+      "jsonKeys": ["jobs", "meta", "absolute_url", "internal_job_id", "location", "metadata", "id", "updated_at", "requisition_id", "title", "company_name", "first_published", "language", "application_deadline"],
+      "antibot": "None on boards-api.greenhouse.io",
+      "proxyTier": "Direct / Datacenter (no residential proxy needed)",
+      "ramMb": 128,
+      "estNetMarginPct": 78,
+      "verdict": "GO"
+    },
+    {
+      "rank": 2,
+      "id": "g2_saas",
+      "name": "G2 Software Products & Reviews",
+      "portfolioGroup": "Global",
+      "score": 88,
+      "testedUrls": [
+        "https://www.g2.com/products/hubspot-crm/reviews",
+        "https://www.g2.com/categories/crm"
+      ],
+      "egyptReachable": false,
+      "httpStatus": 403,
+      "endpointType": "Blocked by WAF",
+      "discoveredEndpoint": null,
+      "antibot": "Cloudflare + DataDome Device Check (x-datadome: protected, geo.captcha-delivery.com)",
+      "proxyTier": "Residential Mandatory ($8/GB) + DataDome solver/browser",
+      "ramMb": 2048,
+      "estNetMarginPct": null,
+      "verdict": "NO-GO"
+    },
+    {
+      "rank": 3,
+      "id": "clutch_b2b",
+      "name": "Clutch.co B2B Agencies & Reviews",
+      "portfolioGroup": "Global",
+      "score": 85,
+      "testedUrls": [
+        "https://clutch.co/agencies/digital-marketing",
+        "https://clutch.co/web-developers"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "SSR HTML (Chromium loads cleanly; raw urllib hits 403 cf-mitigated: challenge)",
+      "discoveredEndpoint": "https://clutch.co/{category_slug}?page={n}",
+      "antibot": "Cloudflare challenge on bare HTTP; Chromium loads 200 without interactive Turnstile",
+      "proxyTier": "TLS-impersonating HTTP or Playwright + Datacenter/ISP fallback",
+      "ramMb": 1024,
+      "estNetMarginPct": 68,
+      "verdict": "CONDITIONAL GO"
+    },
+    {
+      "rank": 4,
+      "id": "ted_europa_tenders",
+      "name": "TED Europa EU Public Procurement Tenders",
+      "portfolioGroup": "Global",
+      "score": 84,
+      "testedUrls": [
+        "https://api.ted.europa.eu/v3/notices/search",
+        "https://ted.europa.eu/en/search/result"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "Official Public REST JSON API (bypasses 405 AWS WAF CAPTCHA on web UI)",
+      "discoveredEndpoint": "POST https://api.ted.europa.eu/v3/notices/search",
+      "jsonKeys": ["notices", "totalNoticeCount", "iterationNextToken", "timedOut"],
+      "antibot": "None on api.ted.europa.eu (web UI has 405 AWS WAF CAPTCHA)",
+      "proxyTier": "Direct / Datacenter (no proxy needed)",
+      "ramMb": 128,
+      "estNetMarginPct": 79,
+      "verdict": "GO"
+    },
+    {
+      "rank": 5,
+      "id": "sam_gov_tenders",
+      "name": "SAM.gov Federal Procurement Contracts",
+      "portfolioGroup": "Global",
+      "score": 84,
+      "testedUrls": [
+        "https://sam.gov/api/prod/sgs/v1/search/?index=opp&page=0&size=25&mode=search&is_active=true",
+        "https://sam.gov/search/?index=opp"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "Direct Public HAL+JSON REST API",
+      "discoveredEndpoint": "GET https://sam.gov/api/prod/sgs/v1/search/?index=opp&page={page}&size={size}&mode=search&responseType=json",
+      "jsonKeys": ["_embedded", "_links", "page", "title", "solicitationNumber", "publishDate", "modifiedDate", "responseDate", "type", "award", "organizationHierarchy"],
+      "antibot": "None on /api/prod/sgs/v1/search/",
+      "proxyTier": "Direct / Datacenter (no proxy needed)",
+      "ramMb": 128,
+      "estNetMarginPct": 79,
+      "verdict": "GO"
+    },
+    {
+      "rank": 6,
+      "id": "propertyfinder_mena",
+      "name": "PropertyFinder (UAE / KSA)",
+      "portfolioGroup": "KSA/UAE",
+      "score": 83,
+      "testedUrls": [
+        "https://www.propertyfinder.ae/en/buy/properties-for-sale.html",
+        "https://www.propertyfinder.sa/en/buy/properties-for-sale.html"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "HTML SSR (no public listing JSON XHR; 202 AWS WAF on bare urllib)",
+      "discoveredEndpoint": "https://www.propertyfinder.ae/en/buy/properties-for-sale.html?page={n}",
+      "antibot": "AWS WAF JS SDK telemetry + Google reCAPTCHA aframe",
+      "proxyTier": "Residential Mandatory ($8/GB) at scale + headless browser",
+      "ramMb": 1024,
+      "estNetMarginPct": 58,
+      "verdict": "CONDITIONAL GO"
+    },
+    {
+      "rank": 7,
+      "id": "dutch_supermarkets",
+      "name": "Dutch Supermarkets (Albert Heijn / Jumbo)",
+      "portfolioGroup": "Global",
+      "score": 83,
+      "testedUrls": [
+        "https://www.ah.nl/producten",
+        "https://api.ah.nl/mobile-services/product/search/v2?query=melk&size=3",
+        "https://www.jumbo.com/producten/"
+      ],
+      "egyptReachable": false,
+      "httpStatus": 403,
+      "endpointType": "Blocked by WAF",
+      "discoveredEndpoint": null,
+      "antibot": "Akamai Edge / Bot Manager Access Denied (403 across web & mobile API)",
+      "proxyTier": "NL Residential Mandatory ($8/GB) + Akamai bypass",
+      "ramMb": 1024,
+      "estNetMarginPct": null,
+      "verdict": "NO-GO"
+    },
+    {
+      "rank": 8,
+      "id": "capterra_saas",
+      "name": "Capterra B2B Software & Reviews",
+      "portfolioGroup": "Global",
+      "score": 82,
+      "testedUrls": [
+        "https://www.capterra.com/p/152398/HubSpot-CRM/",
+        "https://www.capterra.com/customer-relationship-management-software/"
+      ],
+      "egyptReachable": false,
+      "httpStatus": 403,
+      "endpointType": "Blocked by WAF",
+      "discoveredEndpoint": null,
+      "antibot": "Cloudflare Managed Challenge / Turnstile (cf-mitigated: challenge)",
+      "proxyTier": "Residential Mandatory ($8/GB) + Turnstile solver",
+      "ramMb": 2048,
+      "estNetMarginPct": null,
+      "verdict": "NO-GO"
+    },
+    {
+      "rank": 9,
+      "id": "etimad_ksa",
+      "name": "Etimad Saudi Government Tenders",
+      "portfolioGroup": "KSA/UAE",
+      "score": 80,
+      "testedUrls": [
+        "https://tenders.etimad.sa/Tender/AllSupplierTendersForVisitorAsync?PageSize=6&PublishDateId=5&pageNumber=1",
+        "https://tenders.etimad.sa/Tender/AllTendersForVisitor"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "Direct Public JSON XHR Endpoint",
+      "discoveredEndpoint": "GET https://tenders.etimad.sa/Tender/AllSupplierTendersForVisitorAsync?PageSize=24&PublishDateId=5&pageNumber={page}",
+      "jsonKeys": ["data", "totalCount", "pageSize", "currentPage", "tenderId", "referenceNumber", "tenderName", "tenderNumber", "branchName", "agencyName", "tenderStatusName", "tenderTypeName", "condetionalBookletPrice", "lastEnqueriesDate", "lastOfferPresentationDate", "offersOpeningDate", "tenderActivityName", "financialFees", "remainingDays"],
+      "antibot": "None on direct AllSupplierTendersForVisitorAsync HTTP GET (browser click pagination triggered F5 TSPD bot check)",
+      "proxyTier": "Direct / Datacenter (polite rate-limit + KSA datacenter fallback)",
+      "ramMb": 128,
+      "estNetMarginPct": 77,
+      "verdict": "GO"
+    },
+    {
+      "rank": 10,
+      "id": "producthunt_launches",
+      "name": "ProductHunt Launches & Makers",
+      "portfolioGroup": "Global",
+      "score": 79,
+      "testedUrls": [
+        "https://www.producthunt.com/",
+        "https://www.producthunt.com/leaderboard/daily/2026/11/26"
+      ],
+      "egyptReachable": false,
+      "httpStatus": 403,
+      "endpointType": "Blocked by WAF",
+      "discoveredEndpoint": null,
+      "antibot": "Cloudflare Managed Challenge (cf-mitigated: challenge)",
+      "proxyTier": "Residential + browser/Turnstile",
+      "ramMb": 1024,
+      "estNetMarginPct": null,
+      "verdict": "NO-GO"
+    },
+    {
+      "rank": 11,
+      "id": "salla_zid_ksa",
+      "name": "Salla Saudi D2C Merchant Storefronts",
+      "portfolioGroup": "KSA/UAE",
+      "score": 78,
+      "testedUrls": [
+        "https://salla.com/showcase",
+        "https://sa.aldakheeloud.com/ar",
+        "https://api.salla.dev/store/v1/products?source=categories&source_value[]=1378565741"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "Direct Salla Storefront REST JSON API (Store-Identifier extracted from storefront HTML)",
+      "discoveredEndpoint": "GET https://api.salla.dev/store/v1/products (with Store-Identifier header)",
+      "jsonKeys": ["status", "success", "data", "cursor", "id", "sku", "name", "url", "price", "regular_price", "sale_price", "currency", "is_available", "is_out_of_stock", "quantity", "brand", "category", "rating", "gtin"],
+      "antibot": "None on api.salla.dev/store/v1/products; storefront HTML uses Cloudflare precursor",
+      "proxyTier": "Direct / Datacenter",
+      "ramMb": 128,
+      "estNetMarginPct": 77,
+      "verdict": "GO"
+    },
+    {
+      "rank": 12,
+      "id": "vinted_resale",
+      "name": "Vinted Resale Marketplace",
+      "portfolioGroup": "Global",
+      "score": 76,
+      "testedUrls": [
+        "https://www.vinted.fr/catalog?search_text=nike",
+        "https://www.vinted.fr/api/v2/catalog/items?search_text=nike&per_page=5"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "HTML + session-gated API",
+      "discoveredEndpoint": null,
+      "antibot": "Cloudflare + first-party DataDome (dd.vinted.lt/js)",
+      "proxyTier": "Residential Mandatory ($8/GB) + DataDome cookies",
+      "ramMb": 1024,
+      "estNetMarginPct": null,
+      "verdict": "NO-GO"
+    },
+    {
+      "rank": 14,
+      "id": "turo_rentals",
+      "name": "Turo Car Rental Pricing & Availability",
+      "portfolioGroup": "Global",
+      "score": 74,
+      "testedUrls": [
+        "https://turo.com/us/en/search?country=US&defaultZoomLevel=11&location=Los%20Angeles%2C%20CA"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "Browser-gated API",
+      "discoveredEndpoint": "POST https://turo.com/api/bulk-quotes/v2",
+      "antibot": "Cloudflare + interactive bot check on search action",
+      "proxyTier": "Residential Mandatory ($8/GB) + headless browser",
+      "ramMb": 2048,
+      "estNetMarginPct": null,
+      "verdict": "NO-GO"
+    },
+    {
+      "rank": "Backup-Global-1",
+      "id": "ashby_lever_ats",
+      "name": "Ashby & Lever Tech Startup ATS Job Boards",
+      "portfolioGroup": "Global",
+      "score": null,
+      "testedUrls": [
+        "https://api.ashbyhq.com/posting-api/job-board/linear",
+        "https://api.lever.co/v0/postings/palantir?mode=json"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "Direct Public REST JSON APIs",
+      "discoveredEndpoint": "GET https://api.ashbyhq.com/posting-api/job-board/{slug} & GET https://api.lever.co/v0/postings/{slug}?mode=json",
+      "jsonKeys": ["jobs", "id", "title", "department", "team", "employmentType", "location", "isRemote", "publishedAt", "jobUrl", "applyUrl", "categories", "workplaceType", "hostedUrl"],
+      "antibot": "None on public posting APIs",
+      "proxyTier": "Direct / Datacenter (no proxy needed)",
+      "ramMb": 128,
+      "estNetMarginPct": 78,
+      "verdict": "GO"
+    },
+    {
+      "rank": "Backup-Global-2",
+      "id": "importyeti_supply",
+      "name": "ImportYeti US Bill-of-Lading & Supplier Intel",
+      "portfolioGroup": "Global",
+      "score": null,
+      "testedUrls": [
+        "https://www.importyeti.com/company/apple"
+      ],
+      "egyptReachable": true,
+      "httpStatus": 200,
+      "endpointType": "Next.js RSC SSR HTML + /api/ep JSON",
+      "discoveredEndpoint": "GET https://www.importyeti.com/company/{company_slug}",
+      "antibot": "Cloudflare JSD script (no interactive challenge in Chromium from Egypt)",
+      "proxyTier": "TLS-impersonating HTTP / Playwright fallback + Datacenter/Residential hybrid",
+      "ramMb": 512,
+      "estNetMarginPct": 71,
+      "verdict": "CONDITIONAL GO"
+    }
+  ]
+}

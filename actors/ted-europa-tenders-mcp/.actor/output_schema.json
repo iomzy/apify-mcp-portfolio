@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "TED Europa EU Tenders Output",
+  "description": "Structured EU public procurement notices dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "tenders": {
+      "type": "string",
+      "title": "EU Procurement Notices (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (Key-Value Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

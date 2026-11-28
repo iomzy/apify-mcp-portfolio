@@ -1,0 +1,51 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "atsProvider": { "type": "string", "title": "ATS" },
+      "companySlug": { "type": "string", "title": "Company Slug" },
+      "jobId": { "type": "string", "title": "Job ID" },
+      "title": { "type": "string", "title": "Job Title" },
+      "department": { "type": ["string", "null"], "title": "Department" },
+      "team": { "type": ["string", "null"], "title": "Team" },
+      "employmentType": { "type": ["string", "null"], "title": "Employment Type" },
+      "location": { "type": ["string", "null"], "title": "Location" },
+      "secondaryLocations": { "type": "array", "items": { "type": "string" }, "title": "Secondary Locations" },
+      "country": { "type": ["string", "null"], "title": "Country" },
+      "workplaceType": { "type": ["string", "null"], "title": "Workplace Type" },
+      "isRemote": { "type": "boolean", "title": "Remote" },
+      "publishedAt": { "type": ["string", "null"], "title": "Published At" },
+      "jobUrl": { "type": "string", "title": "Job URL" },
+      "applyUrl": { "type": ["string", "null"], "title": "Apply URL" },
+      "descriptionText": { "type": ["string", "null"], "title": "Description Text" },
+      "descriptionHtml": { "type": ["string", "null"], "title": "Description HTML" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    },
+    "required": ["atsProvider", "companySlug", "jobId", "title", "jobUrl", "scrapedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Ashby & Lever Jobs Overview",
+      "transformation": {
+        "fields": ["atsProvider", "companySlug", "title", "department", "team", "location", "workplaceType", "isRemote", "publishedAt", "jobUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "atsProvider": { "label": "ATS", "format": "text" },
+          "companySlug": { "label": "Company", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "department": { "label": "Department", "format": "text" },
+          "team": { "label": "Team", "format": "text" },
+          "location": { "label": "Location", "format": "text" },
+          "workplaceType": { "label": "Workplace", "format": "text" },
+          "isRemote": { "label": "Remote", "format": "boolean" },
+          "publishedAt": { "label": "Published", "format": "date" },
+          "jobUrl": { "label": "Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

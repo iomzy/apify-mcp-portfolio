@@ -1,0 +1,51 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "tenderId": { "type": ["integer", "null"], "title": "Tender ID" },
+      "referenceNumber": { "type": ["string", "null"], "title": "Reference #" },
+      "tenderNumber": { "type": ["string", "null"], "title": "Tender #" },
+      "tenderName": { "type": "string", "title": "Tender Name" },
+      "tenderType": { "type": ["string", "null"], "title": "Tender Type" },
+      "tenderStatus": { "type": ["string", "null"], "title": "Status" },
+      "agencyName": { "type": ["string", "null"], "title": "Government Agency" },
+      "branchName": { "type": ["string", "null"], "title": "Branch" },
+      "primaryActivity": { "type": ["string", "null"], "title": "Primary Activity" },
+      "bookletPriceSar": { "type": ["number", "null"], "title": "Booklet Price (SAR)" },
+      "financialFeesSar": { "type": ["number", "null"], "title": "Financial Fees (SAR)" },
+      "publishDate": { "type": ["string", "null"], "title": "Publish Date" },
+      "inquiryDeadline": { "type": ["string", "null"], "title": "Inquiry Deadline" },
+      "submissionDeadline": { "type": ["string", "null"], "title": "Submission Deadline" },
+      "offersOpeningDate": { "type": ["string", "null"], "title": "Offers Opening" },
+      "remainingDays": { "type": ["integer", "null"], "title": "Remaining Days" },
+      "insideKsa": { "type": ["boolean", "null"], "title": "Inside KSA" },
+      "detailUrl": { "type": "string", "title": "Etimad URL" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    },
+    "required": ["tenderName", "detailUrl", "scrapedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Etimad Saudi Tenders Overview",
+      "transformation": {
+        "fields": ["referenceNumber", "tenderName", "agencyName", "primaryActivity", "tenderType", "bookletPriceSar", "submissionDeadline", "remainingDays", "detailUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "referenceNumber": { "label": "Ref #", "format": "text" },
+          "tenderName": { "label": "Tender Title", "format": "text" },
+          "agencyName": { "label": "Agency", "format": "text" },
+          "primaryActivity": { "label": "Activity", "format": "text" },
+          "tenderType": { "label": "Type", "format": "text" },
+          "bookletPriceSar": { "label": "Booklet (SAR)", "format": "number" },
+          "submissionDeadline": { "label": "Deadline", "format": "date" },
+          "remainingDays": { "label": "Days Left", "format": "number" },
+          "detailUrl": { "label": "Etimad Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

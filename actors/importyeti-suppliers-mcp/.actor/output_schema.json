@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ImportYeti Supply Chain Output",
+  "description": "Structured US customs importer profiles, suppliers, HS codes, and Bills of Lading.",
+  "type": "object",
+  "properties": {
+    "companies": {
+      "type": "string",
+      "title": "Importer Profiles (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (Key-Value Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

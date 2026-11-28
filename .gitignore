@@ -1,0 +1,12 @@
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+storage/
+**/storage/
+apify_storage/
+.env
+.DS_Store
+# Large raw API sweep cache (reproducible via py scripts/apify_scan.py)
+data/apify_api_sweep.json

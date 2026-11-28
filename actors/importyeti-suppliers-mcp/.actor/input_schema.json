@@ -1,0 +1,48 @@
+{
+  "title": "ImportYeti Importers & Supplier Intelligence Input",
+  "description": "Extract public US customs sea-shipment histories, overseas supplier lists, HS/HTS codes, and recent Bills of Lading from ImportYeti company pages.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companySlugs": {
+      "title": "ImportYeti Company Slugs or URLs",
+      "type": "array",
+      "description": "List of ImportYeti company slugs (e.g. 'apple', 'nike', 'patagonia') or full ImportYeti company URLs (e.g. 'https://www.importyeti.com/company/apple').",
+      "editor": "stringList",
+      "prefill": ["apple", "nike"],
+      "items": { "type": "string" }
+    },
+    "maxSuppliersPerCompany": {
+      "title": "Max Top Suppliers Included",
+      "type": "integer",
+      "description": "Maximum number of overseas supplier records included per company profile (0 to 50).",
+      "default": 25,
+      "minimum": 0,
+      "maximum": 50
+    },
+    "maxRecentBols": {
+      "title": "Max Recent Bills of Lading Included",
+      "type": "integer",
+      "description": "Maximum number of recent sea-shipment Bills of Lading included per company (0 to 50).",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 50
+    },
+    "maxHsCodes": {
+      "title": "Max HS Codes Included",
+      "type": "integer",
+      "description": "Maximum number of top HS product categories included per company (0 to 25).",
+      "default": 10,
+      "minimum": 0,
+      "maximum": 25
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration (Recommended for Batch Runs)",
+      "type": "object",
+      "description": "Optional Apify Proxy configuration. Leave default or enable Datacenter/Residential proxy for larger batches.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": true }
+    }
+  },
+  "required": ["companySlugs"]
+}

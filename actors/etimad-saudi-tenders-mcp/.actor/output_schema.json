@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Etimad Saudi Tenders Output",
+  "description": "Structured Saudi government tenders dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "tenders": {
+      "type": "string",
+      "title": "Saudi Government Tenders (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (Key-Value Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

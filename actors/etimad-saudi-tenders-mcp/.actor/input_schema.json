@@ -1,0 +1,53 @@
+{
+  "title": "Etimad Saudi Government Tenders Scraper Input",
+  "description": "Extract public Saudi government procurement tenders, RFP submission deadlines, issuing ministries/agencies, and booklet fees directly from Etimad's public visitor endpoint.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "publishDateId": {
+      "title": "Publish Date Window",
+      "type": "integer",
+      "description": "Etimad publish date window ID: 1 = Anytime, 2 = Today, 3 = Last 7 days, 4 = Last 30 days, 5 = Last 60 days.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 6
+    },
+    "keywordFilter": {
+      "title": "Keyword Filter (Arabic or English, Optional)",
+      "type": "string",
+      "description": "Optional client-side filter matching tender name, issuing agency, or primary activity (e.g. 'صيانة', 'تقنية', 'إنشاء', 'IT').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "agencyFilter": {
+      "title": "Government Agency Filter (Optional)",
+      "type": "string",
+      "description": "Optional substring filter against the issuing Saudi government agency or branch name.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxTenders": {
+      "title": "Max Tenders",
+      "type": "integer",
+      "description": "Maximum number of public Etimad tenders to extract.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "pageSize": {
+      "title": "Page Size",
+      "type": "integer",
+      "description": "Number of tenders requested per API page (6 to 24 recommended).",
+      "default": 24,
+      "minimum": 6,
+      "maximum": 50
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration (Optional)",
+      "type": "object",
+      "description": "Optional proxy configuration; direct requests work cleanly for modest volumes.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": false }
+    }
+  }
+}

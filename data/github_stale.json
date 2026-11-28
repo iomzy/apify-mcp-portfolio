@@ -1,0 +1,1690 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-27T13:36:24.389559+00:00",
+    "queriesRun": 8,
+    "filteredReposCount": 41,
+    "issuesInspectedCount": 15
+  },
+  "repos": [
+    {
+      "fullName": "Cybrarist/Discount-Bandit",
+      "htmlUrl": "https://github.com/Cybrarist/Discount-Bandit",
+      "description": "A Multi-User Selfhosted price tracker for Amazon, Aliexpress, ebay and many more along with custom stores.  Get notified when price matches one or more criterias set by the user",
+      "stars": 765,
+      "forks": 47,
+      "openIssuesCount": 14,
+      "pushedAt": "2026-10-26T09:01:15Z",
+      "language": "PHP",
+      "topics": [
+        "amazon-price-tracker",
+        "automation",
+        "ebay",
+        "ecommerce",
+        "filamentphp",
+        "laravel",
+        "newegg",
+        "neweggwebsite",
+        "noon",
+        "price-tracker",
+        "scraper",
+        "target",
+        "walmart"
+      ],
+      "matchedQueries": [
+        "noon scraper"
+      ],
+      "isMenaMatch": true,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "dpiprotocol/dpi-oracle",
+      "htmlUrl": "https://github.com/dpiprotocol/dpi-oracle",
+      "description": "Dubai Property Index Oracle: Bayut API scraper + Switchboard on-chain feed",
+      "stars": 23,
+      "forks": 9,
+      "openIssuesCount": 0,
+      "pushedAt": "2026-03-10T21:37:28Z",
+      "language": "TypeScript",
+      "topics": [],
+      "matchedQueries": [
+        "bayut scraper"
+      ],
+      "isMenaMatch": true,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "ScraperHub/noon-scraper",
+      "htmlUrl": "https://github.com/ScraperHub/noon-scraper",
+      "description": "Noon.com Search Page and Product Page Scraper. To handle JS rendering and CAPTCHAs, we are using Crawlbase Crawling API.",
+      "stars": 6,
+      "forks": 2,
+      "openIssuesCount": 0,
+      "pushedAt": "2026-08-13T09:45:47Z",
+      "language": "Python",
+      "topics": [
+        "api",
+        "crawlbase",
+        "crawling",
+        "noon-product-page-scraper",
+        "noon-scraper",
+        "noon-serp-scraper",
+        "web-scraping"
+      ],
+      "matchedQueries": [
+        "noon scraper"
+      ],
+      "isMenaMatch": true,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "darwiish1337/scraper_md",
+      "htmlUrl": "https://github.com/darwiish1337/scraper_md",
+      "description": "Scalable e-commerce scraper for Amazon, Noon, AliExpress, Jumia, eBay, and any other e-commerce platform. Designed with an extensible architecture that allows users to easily add support for new e-commerce websites. Built with clean architecture, OOP, SOLID, CLI, and interactive mode.",
+      "stars": 6,
+      "forks": 4,
+      "openIssuesCount": 0,
+      "pushedAt": "2026-04-27T16:40:05Z",
+      "language": "Python",
+      "topics": [
+        "aliexpress",
+        "amazon",
+        "clean-architecture",
+        "cli",
+        "data-analysis",
+        "data-collection",
+        "dataset",
+        "ebay",
+        "ecommerce",
+        "noon",
+        "oop",
+        "pandas",
+        "python",
+        "solid",
+        "sqlite",
+        "web-scraping"
+      ],
+      "matchedQueries": [
+        "noon scraper"
+      ],
+      "isMenaMatch": true,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "estiens/world_cup_json",
+      "htmlUrl": "https://github.com/estiens/world_cup_json",
+      "description": "Rails backend for a scraper that outputs World Cup data as JSON",
+      "stars": 925,
+      "forks": 103,
+      "openIssuesCount": 20,
+      "pushedAt": "2023-09-07T18:34:32Z",
+      "language": "Ruby",
+      "topics": [],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "做了个开源的2026世界杯赛事实时分析站，分享给大家",
+          "htmlUrl": "https://github.com/estiens/world_cup_json/issues/257",
+          "updatedAt": "2026-06-30T13:43:01Z",
+          "comments": 0
+        },
+        {
+          "title": "MWC 2026",
+          "htmlUrl": "https://github.com/estiens/world_cup_json/issues/256",
+          "updatedAt": "2026-06-11T22:42:10Z",
+          "comments": 1
+        },
+        {
+          "title": "Data is scraped in \"latest_json\" column but do not fill the other columns in the database",
+          "htmlUrl": "https://github.com/estiens/world_cup_json/issues/255",
+          "updatedAt": "2024-07-18T22:57:20Z",
+          "comments": 0
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "world cup json",
+        "count": 5,
+        "top": [
+          {
+            "slug": "rastriq/rbauction-scraper",
+            "totalUsers": 64,
+            "url": "https://apify.com/rastriq/rbauction-scraper"
+          },
+          {
+            "slug": "getascraper/reed-expo-exhibitor-directory-scraper",
+            "totalUsers": 19,
+            "url": "https://apify.com/getascraper/reed-expo-exhibitor-directory-scraper"
+          },
+          {
+            "slug": "rastriq/tiktok-ad-library-scraper",
+            "totalUsers": 122,
+            "url": "https://apify.com/rastriq/tiktok-ad-library-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "KoushikNavuluri/Claude-API",
+      "htmlUrl": "https://github.com/KoushikNavuluri/Claude-API",
+      "description": "This project provides an unofficial API for Claude AI, allowing users to access and interact with Claude AI .",
+      "stars": 912,
+      "forks": 144,
+      "openIssuesCount": 29,
+      "pushedAt": "2024-08-17T12:46:18Z",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "api",
+        "chatbot",
+        "chatgpt",
+        "claude-ai",
+        "claude-api",
+        "python"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "The dropdown UI text is not displaying correctly. Please refine the message for clarity and proper visibility.",
+          "htmlUrl": "https://github.com/KoushikNavuluri/Claude-API/issues/107",
+          "updatedAt": "2025-04-02T05:56:06Z",
+          "comments": 0
+        },
+        {
+          "title": "Better readme",
+          "htmlUrl": "https://github.com/KoushikNavuluri/Claude-API/issues/106",
+          "updatedAt": "2024-11-23T17:31:05Z",
+          "comments": 0
+        },
+        {
+          "title": "Permission Error",
+          "htmlUrl": "https://github.com/KoushikNavuluri/Claude-API/issues/105",
+          "updatedAt": "2024-10-04T20:21:15Z",
+          "comments": 0
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "Claude API",
+        "count": 5,
+        "top": [
+          {
+            "slug": "johnvc/YoutubeTranscripts",
+            "totalUsers": 15532,
+            "url": "https://apify.com/johnvc/YoutubeTranscripts"
+          },
+          {
+            "slug": "hyperbach/ai-search-answers",
+            "totalUsers": 239,
+            "url": "https://apify.com/hyperbach/ai-search-answers"
+          },
+          {
+            "slug": "trakk/similarweb-scraper",
+            "totalUsers": 667,
+            "url": "https://apify.com/trakk/similarweb-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "drawrowfly/instagram-scraper",
+      "htmlUrl": "https://github.com/drawrowfly/instagram-scraper",
+      "description": "Instagram Scraper. Scrape useful data/posts from instagram users, hashtag and locations pages. Comments and people who liked specific posts and soon more. No login or API keys are required",
+      "stars": 909,
+      "forks": 109,
+      "openIssuesCount": 45,
+      "pushedAt": "2023-03-04T19:06:07Z",
+      "language": "TypeScript",
+      "topics": [],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "issue during scraping of hashtags, username, comments;",
+          "htmlUrl": "https://github.com/drawrowfly/instagram-scraper/issues/96",
+          "updatedAt": "2026-02-12T13:40:35Z",
+          "comments": 0
+        },
+        {
+          "title": "error ",
+          "htmlUrl": "https://github.com/drawrowfly/instagram-scraper/issues/93",
+          "updatedAt": "2025-10-11T18:32:40Z",
+          "comments": 4
+        },
+        {
+          "title": "Neither Output Nor Erros",
+          "htmlUrl": "https://github.com/drawrowfly/instagram-scraper/issues/78",
+          "updatedAt": "2025-04-01T20:50:15Z",
+          "comments": 2
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "instagram",
+        "count": 5,
+        "top": [
+          {
+            "slug": "apify/instagram-scraper",
+            "totalUsers": 506514,
+            "url": "https://apify.com/apify/instagram-scraper"
+          },
+          {
+            "slug": "apify/instagram-post-scraper",
+            "totalUsers": 164666,
+            "url": "https://apify.com/apify/instagram-post-scraper"
+          },
+          {
+            "slug": "apify/instagram-reel-scraper",
+            "totalUsers": 208610,
+            "url": "https://apify.com/apify/instagram-reel-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "soskek/bookcorpus",
+      "htmlUrl": "https://github.com/soskek/bookcorpus",
+      "description": "Crawl BookCorpus",
+      "stars": 867,
+      "forks": 112,
+      "openIssuesCount": 6,
+      "pushedAt": "2023-07-14T06:34:00Z",
+      "language": "Python",
+      "topics": [
+        "bookcorpus",
+        "corpus",
+        "crawler",
+        "nlp",
+        "scraper"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "Here’s a download link for all of bookcorpus as of Sept 2020",
+          "htmlUrl": "https://github.com/soskek/bookcorpus/issues/27",
+          "updatedAt": "2026-02-26T05:38:31Z",
+          "comments": 30
+        },
+        {
+          "title": "Books3 Links are Dead",
+          "htmlUrl": "https://github.com/soskek/bookcorpus/issues/30",
+          "updatedAt": "2024-07-11T03:23:34Z",
+          "comments": 1
+        },
+        {
+          "title": "Update on the `url_list.jsonl`",
+          "htmlUrl": "https://github.com/soskek/bookcorpus/issues/29",
+          "updatedAt": "2022-12-18T09:52:57Z",
+          "comments": 0
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "bookcorpus",
+        "count": 5,
+        "top": [
+          {
+            "slug": "jungle_synthesizer/cyberbackgroundchecks-people-search-scraper",
+            "totalUsers": 191,
+            "url": "https://apify.com/jungle_synthesizer/cyberbackgroundchecks-people-search-scraper"
+          },
+          {
+            "slug": "eduair94/checkleaked-cc",
+            "totalUsers": 85,
+            "url": "https://apify.com/eduair94/checkleaked-cc"
+          },
+          {
+            "slug": "reapx/linkedin-comment-scraper",
+            "totalUsers": 3,
+            "url": "https://apify.com/reapx/linkedin-comment-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "benibela/xidel",
+      "htmlUrl": "https://github.com/benibela/xidel",
+      "description": "Command line tool to download and extract data from HTML/XML pages or JSON-APIs, using CSS, XPath 3.0, XQuery 3.0, JSONiq or pattern matching.  It can also create new or transformed XML/HTML/JSON documents.",
+      "stars": 852,
+      "forks": 49,
+      "openIssuesCount": 26,
+      "pushedAt": "2025-02-22T16:58:02Z",
+      "language": "Pascal",
+      "topics": [
+        "cli",
+        "command-line",
+        "css-selector",
+        "curl",
+        "data-processing",
+        "datascraping",
+        "html",
+        "http",
+        "httpie",
+        "json",
+        "rest",
+        "scraper",
+        "web",
+        "webscraper",
+        "webscraping",
+        "wget",
+        "xml",
+        "xmlstarlet",
+        "xpath",
+        "xquery"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "Changing color scheme for json/xml/etc output ?",
+          "htmlUrl": "https://github.com/benibela/xidel/issues/127",
+          "updatedAt": "2026-08-11T21:36:48Z",
+          "comments": 2
+        },
+        {
+          "title": "\"Netscape HTTP Cookie File\" support?",
+          "htmlUrl": "https://github.com/benibela/xidel/issues/126",
+          "updatedAt": "2026-08-11T17:10:15Z",
+          "comments": 2
+        },
+        {
+          "title": "FAILED: multipageTryHttp",
+          "htmlUrl": "https://github.com/benibela/xidel/issues/125",
+          "updatedAt": "2026-03-02T14:29:55Z",
+          "comments": 1
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "xidel",
+        "count": 5,
+        "top": [
+          {
+            "slug": "dz_omar/screenshot",
+            "totalUsers": 346,
+            "url": "https://apify.com/dz_omar/screenshot"
+          },
+          {
+            "slug": "lexis-solutions/url-to-pdf-converter",
+            "totalUsers": 36,
+            "url": "https://apify.com/lexis-solutions/url-to-pdf-converter"
+          },
+          {
+            "slug": "viralanalyzer/screenshot-url",
+            "totalUsers": 30,
+            "url": "https://apify.com/viralanalyzer/screenshot-url"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "postmodern/spidr",
+      "htmlUrl": "https://github.com/postmodern/spidr",
+      "description": "A versatile Ruby web spidering library that can spider a site, multiple domains, certain links or infinitely. Spidr is designed to be fast and easy to use.",
+      "stars": 833,
+      "forks": 105,
+      "openIssuesCount": 16,
+      "pushedAt": "2026-01-12T09:23:16Z",
+      "language": "Ruby",
+      "topics": [
+        "crawler",
+        "ruby",
+        "scraper",
+        "spider",
+        "spider-links",
+        "web",
+        "web-crawler",
+        "web-scraper",
+        "web-scraping",
+        "web-spider"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "Support `<base>` field for relative urls",
+          "htmlUrl": "https://github.com/postmodern/spidr/issues/94",
+          "updatedAt": "2025-08-19T21:54:01Z",
+          "comments": 5
+        },
+        {
+          "title": "Switch to `Addressable::URI` for URI parsing",
+          "htmlUrl": "https://github.com/postmodern/spidr/issues/86",
+          "updatedAt": "2024-01-26T02:15:52Z",
+          "comments": 0
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "spidr",
+        "count": 5,
+        "top": [
+          {
+            "slug": "getdataforme/truckparkingclub-parser-spider",
+            "totalUsers": 6,
+            "url": "https://apify.com/getdataforme/truckparkingclub-parser-spider"
+          },
+          {
+            "slug": "getdataforme/zohomarketplace-discovery-spider",
+            "totalUsers": 5,
+            "url": "https://apify.com/getdataforme/zohomarketplace-discovery-spider"
+          },
+          {
+            "slug": "getdataforme/bjs-product-parser-spider",
+            "totalUsers": 11,
+            "url": "https://apify.com/getdataforme/bjs-product-parser-spider"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "josephlimtech/linkedin-profile-scraper-api",
+      "htmlUrl": "https://github.com/josephlimtech/linkedin-profile-scraper-api",
+      "description": "🕵️‍♂️  LinkedIn profile scraper returning structured profile data in JSON. ",
+      "stars": 796,
+      "forks": 180,
+      "openIssuesCount": 28,
+      "pushedAt": "2024-04-05T01:30:18Z",
+      "language": "TypeScript",
+      "topics": [
+        "crawler",
+        "crawling",
+        "expressjs",
+        "json",
+        "linkedin",
+        "linkedin-bot",
+        "linkedin-crawler",
+        "linkedin-profile",
+        "linkedin-profile-scraper",
+        "linkedin-scraper",
+        "linkedin-scraping",
+        "nodejs",
+        "profile-data",
+        "puppeteer",
+        "scraper",
+        "scrapers",
+        "scraping",
+        "scraping-websites",
+        "spider",
+        "website-scraper"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "TypeError: Executable not found in $PATH: \"/usr/bin/chromium-browser\"  code: \"ERR_INVALID_ARG_TYPE\"",
+          "htmlUrl": "https://github.com/josephlimtech/linkedin-profile-scraper-api/issues/52",
+          "updatedAt": "2025-07-08T12:43:20Z",
+          "comments": 1
+        },
+        {
+          "title": "all null data",
+          "htmlUrl": "https://github.com/josephlimtech/linkedin-profile-scraper-api/issues/50",
+          "updatedAt": "2024-10-25T15:46:14Z",
+          "comments": 8
+        },
+        {
+          "title": "Error: Failed to launch the browser process!",
+          "htmlUrl": "https://github.com/josephlimtech/linkedin-profile-scraper-api/issues/44",
+          "updatedAt": "2024-08-09T13:43:54Z",
+          "comments": 2
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "linkedin profile",
+        "count": 5,
+        "top": [
+          {
+            "slug": "harvestapi/linkedin-profile-scraper",
+            "totalUsers": 104529,
+            "url": "https://apify.com/harvestapi/linkedin-profile-scraper"
+          },
+          {
+            "slug": "harvestapi/linkedin-profile-search",
+            "totalUsers": 59945,
+            "url": "https://apify.com/harvestapi/linkedin-profile-search"
+          },
+          {
+            "slug": "harvestapi/linkedin-profile-posts",
+            "totalUsers": 52650,
+            "url": "https://apify.com/harvestapi/linkedin-profile-posts"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "DoctorD1501/JAVMovieScraper",
+      "htmlUrl": "https://github.com/DoctorD1501/JAVMovieScraper",
+      "description": "Scrape XBMC and Kodi movie metadeta and automatically rename files for Japanese Adult Videos (JAV), American Adult DVDs, and American Adult Webcontent",
+      "stars": 793,
+      "forks": 156,
+      "openIssuesCount": 127,
+      "pushedAt": "2024-03-14T15:36:26Z",
+      "language": "Java",
+      "topics": [],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "For anyone still needing this, here is an alternative you can try: JavOrganizer",
+          "htmlUrl": "https://github.com/DoctorD1501/JAVMovieScraper/issues/357",
+          "updatedAt": "2025-08-11T03:05:07Z",
+          "comments": 1
+        },
+        {
+          "title": "PLEASE COME BACK AND UPDATE THIS",
+          "htmlUrl": "https://github.com/DoctorD1501/JAVMovieScraper/issues/354",
+          "updatedAt": "2025-06-18T19:07:54Z",
+          "comments": 7
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "JAVMovieScraper",
+        "count": 0,
+        "top": []
+      }
+    },
+    {
+      "fullName": "piquette/finance-go",
+      "htmlUrl": "https://github.com/piquette/finance-go",
+      "description": ":bar_chart: Financial markets data library implemented in go.",
+      "stars": 791,
+      "forks": 107,
+      "openIssuesCount": 16,
+      "pushedAt": "2023-08-07T03:39:03Z",
+      "language": "Go",
+      "topics": [
+        "cryptocurrency",
+        "data",
+        "finance",
+        "financial-data",
+        "financial-markets",
+        "go-library",
+        "golang",
+        "options",
+        "pandas",
+        "scraper",
+        "stock-data",
+        "stock-market",
+        "stock-trading"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "Yahoo API changed 2/18/2025",
+          "htmlUrl": "https://github.com/piquette/finance-go/issues/32",
+          "updatedAt": "2026-01-02T16:43:07Z",
+          "comments": 6
+        },
+        {
+          "title": "Error fetching quote",
+          "htmlUrl": "https://github.com/piquette/finance-go/issues/34",
+          "updatedAt": "2026-01-02T09:59:29Z",
+          "comments": 0
+        },
+        {
+          "title": "YFinance changed their api's (or their security)",
+          "htmlUrl": "https://github.com/piquette/finance-go/issues/25",
+          "updatedAt": "2025-01-04T05:51:16Z",
+          "comments": 36
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "finance go",
+        "count": 5,
+        "top": [
+          {
+            "slug": "blackfalcondata/mobile-de-scraper",
+            "totalUsers": 557,
+            "url": "https://apify.com/blackfalcondata/mobile-de-scraper"
+          },
+          {
+            "slug": "architjn/yahoo-finance",
+            "totalUsers": 979,
+            "url": "https://apify.com/architjn/yahoo-finance"
+          },
+          {
+            "slug": "ponderable_hydrometer/yahoo-finance-scraper",
+            "totalUsers": 202,
+            "url": "https://apify.com/ponderable_hydrometer/yahoo-finance-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "drawrowfly/amazon-product-api",
+      "htmlUrl": "https://github.com/drawrowfly/amazon-product-api",
+      "description": "Amazon Scraper. Scrape products from the amazon search result or reviews from the specific product",
+      "stars": 783,
+      "forks": 217,
+      "openIssuesCount": 56,
+      "pushedAt": "2024-07-05T10:14:24Z",
+      "language": "JavaScript",
+      "topics": [],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "GitHub Sponsorship Inquiry – RapidProxy",
+          "htmlUrl": "https://github.com/drawrowfly/amazon-product-api/issues/138",
+          "updatedAt": "2026-09-16T02:05:05Z",
+          "comments": 0
+        },
+        {
+          "title": "Feature idea: Cross-reference Amazon products with China wholesale pricing (1688/Yiwugo)",
+          "htmlUrl": "https://github.com/drawrowfly/amazon-product-api/issues/137",
+          "updatedAt": "2026-02-12T13:05:41Z",
+          "comments": 0
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "amazon product",
+        "count": 5,
+        "top": [
+          {
+            "slug": "junglee/Amazon-crawler",
+            "totalUsers": 34043,
+            "url": "https://apify.com/junglee/Amazon-crawler"
+          },
+          {
+            "slug": "powerai/amazon-product-search-scraper",
+            "totalUsers": 423,
+            "url": "https://apify.com/powerai/amazon-product-search-scraper"
+          },
+          {
+            "slug": "thirdwatch/amazon-product-scraper",
+            "totalUsers": 470,
+            "url": "https://apify.com/thirdwatch/amazon-product-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "sananth12/ImageScraper",
+      "htmlUrl": "https://github.com/sananth12/ImageScraper",
+      "description": ":scissors: High performance, multi-threaded image scraper",
+      "stars": 774,
+      "forks": 104,
+      "openIssuesCount": 25,
+      "pushedAt": "2018-01-04T19:35:01Z",
+      "language": "Python",
+      "topics": [
+        "command-line",
+        "commandline-tool",
+        "pypi",
+        "python",
+        "scraper",
+        "scraping",
+        "terminal"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "Needs PAUSE function",
+          "htmlUrl": "https://github.com/sananth12/ImageScraper/issues/122",
+          "updatedAt": "2022-10-23T22:30:37Z",
+          "comments": 1
+        },
+        {
+          "title": "Can't download URLS with Chinese characters",
+          "htmlUrl": "https://github.com/sananth12/ImageScraper/issues/123",
+          "updatedAt": "2022-10-23T22:27:13Z",
+          "comments": 0
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "ImageScraper",
+        "count": 5,
+        "top": [
+          {
+            "slug": "shahidirfan/Pixabay-Image-Scraper",
+            "totalUsers": 45,
+            "url": "https://apify.com/shahidirfan/Pixabay-Image-Scraper"
+          },
+          {
+            "slug": "logiover/website-image-media-extractor",
+            "totalUsers": 184,
+            "url": "https://apify.com/logiover/website-image-media-extractor"
+          },
+          {
+            "slug": "memo23/unsplash-image-scraper",
+            "totalUsers": 219,
+            "url": "https://apify.com/memo23/unsplash-image-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "jcpeterson/openwebtext",
+      "htmlUrl": "https://github.com/jcpeterson/openwebtext",
+      "description": "Open clone of OpenAI's unreleased WebText dataset scraper. This version uses pushshift.io files instead of the API for speed.",
+      "stars": 770,
+      "forks": 85,
+      "openIssuesCount": 19,
+      "pushedAt": "2022-12-08T01:37:55Z",
+      "language": "Python",
+      "topics": [],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "Quick question",
+          "htmlUrl": "https://github.com/jcpeterson/openwebtext/issues/45",
+          "updatedAt": "2023-08-26T12:01:18Z",
+          "comments": 0
+        },
+        {
+          "title": "A question about dealing with dataset",
+          "htmlUrl": "https://github.com/jcpeterson/openwebtext/issues/44",
+          "updatedAt": "2023-06-14T03:37:04Z",
+          "comments": 0
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "openwebtext",
+        "count": 3,
+        "top": [
+          {
+            "slug": "dami_studio/ai-tts-voiceover",
+            "totalUsers": 14,
+            "url": "https://apify.com/dami_studio/ai-tts-voiceover"
+          },
+          {
+            "slug": "gochujang/pdf-rag-chunker",
+            "totalUsers": 3,
+            "url": "https://apify.com/gochujang/pdf-rag-chunker"
+          },
+          {
+            "slug": "bulkleads/ai-image-generator-flux",
+            "totalUsers": 2,
+            "url": "https://apify.com/bulkleads/ai-image-generator-flux"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "theahmadov/slash",
+      "htmlUrl": "https://github.com/theahmadov/slash",
+      "description": "The Slash OSINT Tool",
+      "stars": 764,
+      "forks": 119,
+      "openIssuesCount": 17,
+      "pushedAt": "2024-07-05T00:27:18Z",
+      "language": "Python",
+      "topics": [
+        "cyber-security",
+        "doxing",
+        "find-people",
+        "hack",
+        "hacking-tool",
+        "hacktoberfest",
+        "hideandsec",
+        "information-gathering",
+        "osint",
+        "programming",
+        "python",
+        "python3",
+        "scan",
+        "scraper",
+        "script",
+        "search",
+        "social-media",
+        "tools"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "@whiskeysockets/baileys\": \"github:asepgacor/Bailyes",
+          "htmlUrl": "https://github.com/theahmadov/slash/issues/26",
+          "updatedAt": "2026-05-06T08:23:34Z",
+          "comments": 0
+        },
+        {
+          "title": "the firt part doesn't work",
+          "htmlUrl": "https://github.com/theahmadov/slash/issues/25",
+          "updatedAt": "2026-05-04T16:13:13Z",
+          "comments": 0
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "slash",
+        "count": 5,
+        "top": [
+          {
+            "slug": "boring_code/get-urls-from-link",
+            "totalUsers": 267,
+            "url": "https://apify.com/boring_code/get-urls-from-link"
+          },
+          {
+            "slug": "fatihtahta/email-verifier-free-to-use",
+            "totalUsers": 545,
+            "url": "https://apify.com/fatihtahta/email-verifier-free-to-use"
+          },
+          {
+            "slug": "parseforge/slashdot-scraper",
+            "totalUsers": 2,
+            "url": "https://apify.com/parseforge/slashdot-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "Explosion-Scratch/claude-unofficial-api",
+      "htmlUrl": "https://github.com/Explosion-Scratch/claude-unofficial-api",
+      "description": "Unofficial API for Claude-2 via Claude Web (Also CLI)",
+      "stars": 745,
+      "forks": 75,
+      "openIssuesCount": 5,
+      "pushedAt": "2023-08-21T21:35:18Z",
+      "language": "JavaScript",
+      "topics": [
+        "api",
+        "claude",
+        "cli",
+        "gpt",
+        "llm",
+        "node",
+        "unofficial"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "josn.map is not a function with the CLI",
+          "htmlUrl": "https://github.com/Explosion-Scratch/claude-unofficial-api/issues/59",
+          "updatedAt": "2024-12-17T17:41:36Z",
+          "comments": 1
+        },
+        {
+          "title": "Everything broke",
+          "htmlUrl": "https://github.com/Explosion-Scratch/claude-unofficial-api/issues/51",
+          "updatedAt": "2024-11-03T03:20:39Z",
+          "comments": 30
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "claude unofficial",
+        "count": 5,
+        "top": [
+          {
+            "slug": "apify/instagram-scraper",
+            "totalUsers": 506514,
+            "url": "https://apify.com/apify/instagram-scraper"
+          },
+          {
+            "slug": "trudax/reddit-scraper-lite",
+            "totalUsers": 54992,
+            "url": "https://apify.com/trudax/reddit-scraper-lite"
+          },
+          {
+            "slug": "junglee/free-amazon-product-scraper",
+            "totalUsers": 15175,
+            "url": "https://apify.com/junglee/free-amazon-product-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "ZFC-Digital/cf-clearance-scraper",
+      "htmlUrl": "https://github.com/ZFC-Digital/cf-clearance-scraper",
+      "description": "This library was created for testing and training purposes to retrieve the page source of websites, create Cloudflare Turnstile tokens and create Cloudflare WAF sessions.",
+      "stars": 740,
+      "forks": 273,
+      "openIssuesCount": 9,
+      "pushedAt": "2025-09-03T17:11:13Z",
+      "language": "JavaScript",
+      "topics": [
+        "bypass",
+        "cf-clearance",
+        "cloudflare",
+        "cloudflare-scrape",
+        "cloudflare-scraper",
+        "scraper-api"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [
+        {
+          "title": "Empty Response Problem!!",
+          "htmlUrl": "https://github.com/ZFC-Digital/cf-clearance-scraper/issues/58",
+          "updatedAt": "2026-04-19T16:21:43Z",
+          "comments": 0
+        },
+        {
+          "title": "Does this repository support solving Cloudflare challenges?",
+          "htmlUrl": "https://github.com/ZFC-Digital/cf-clearance-scraper/issues/65",
+          "updatedAt": "2025-09-01T08:03:55Z",
+          "comments": 0
+        }
+      ],
+      "apifySupplyCheck": {
+        "query": "cf clearance",
+        "count": 5,
+        "top": [
+          {
+            "slug": "s_actors/home-depot-scraper",
+            "totalUsers": 144,
+            "url": "https://apify.com/s_actors/home-depot-scraper"
+          },
+          {
+            "slug": "automation-lab/target-scraper",
+            "totalUsers": 280,
+            "url": "https://apify.com/automation-lab/target-scraper"
+          },
+          {
+            "slug": "abotapi/kmart-au-scraper",
+            "totalUsers": 18,
+            "url": "https://apify.com/abotapi/kmart-au-scraper"
+          }
+        ]
+      }
+    },
+    {
+      "fullName": "cassidoo/scrapers",
+      "htmlUrl": "https://github.com/cassidoo/scrapers",
+      "description": "A list of scrapers from around the web.",
+      "stars": 732,
+      "forks": 109,
+      "openIssuesCount": 9,
+      "pushedAt": "2025-02-07T16:08:32Z",
+      "language": null,
+      "topics": [
+        "list",
+        "scrape-websites",
+        "scraper",
+        "web-scraper"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "ulixee/secret-agent",
+      "htmlUrl": "https://github.com/ulixee/secret-agent",
+      "description": "The web scraper that's nearly impossible to block - now called @ulixee/hero",
+      "stars": 729,
+      "forks": 48,
+      "openIssuesCount": 44,
+      "pushedAt": "2023-03-07T03:00:38Z",
+      "language": "TypeScript",
+      "topics": [
+        "automated",
+        "browser",
+        "chromium",
+        "devtools",
+        "mitm",
+        "mitmproxy",
+        "playwright",
+        "proxy",
+        "puppeteer",
+        "scraping",
+        "secretagent",
+        "stealth"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "rugantio/fbcrawl",
+      "htmlUrl": "https://github.com/rugantio/fbcrawl",
+      "description": "A Facebook crawler",
+      "stars": 694,
+      "forks": 218,
+      "openIssuesCount": 34,
+      "pushedAt": "2020-07-26T21:29:45Z",
+      "language": "Python",
+      "topics": [
+        "crawl",
+        "crawler",
+        "facebook",
+        "python",
+        "scraper",
+        "scrapy",
+        "spider"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "Nhoya/gOSINT",
+      "htmlUrl": "https://github.com/Nhoya/gOSINT",
+      "description": "OSINT Swiss Army Knife",
+      "stars": 679,
+      "forks": 81,
+      "openIssuesCount": 22,
+      "pushedAt": "2021-02-23T00:20:27Z",
+      "language": "Go",
+      "topics": [
+        "axfr",
+        "bitbucket",
+        "crawler",
+        "forensics",
+        "git",
+        "github",
+        "go",
+        "golang",
+        "haveibeenpwnd",
+        "infosec",
+        "osint",
+        "pentest",
+        "pgp",
+        "scraper",
+        "security",
+        "shodan",
+        "shodan-api",
+        "spider",
+        "telegram"
+      ],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "ohyicong/Google-Image-Scraper",
+      "htmlUrl": "https://github.com/ohyicong/Google-Image-Scraper",
+      "description": "A library to scrap google images",
+      "stars": 678,
+      "forks": 165,
+      "openIssuesCount": 20,
+      "pushedAt": "2025-02-16T15:22:47Z",
+      "language": "Python",
+      "topics": [],
+      "matchedQueries": [
+        "global_scraper",
+        "ecommerce_price",
+        "real_estate",
+        "jobs_tender",
+        "delivery_menu",
+        "b2b_directory"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "tedchou12/webull",
+      "htmlUrl": "https://github.com/tedchou12/webull",
+      "description": "Unofficial APIs for Webull.",
+      "stars": 640,
+      "forks": 176,
+      "openIssuesCount": 85,
+      "pushedAt": "2024-03-18T16:19:17Z",
+      "language": "Python",
+      "topics": [
+        "algotrade",
+        "algotrading",
+        "broker",
+        "broker-api",
+        "python",
+        "python-framework",
+        "trading",
+        "webull",
+        "webull-api"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "markowanga/stweet",
+      "htmlUrl": "https://github.com/markowanga/stweet",
+      "description": "Advanced python library to scrap Twitter (tweets, users) from unofficial API",
+      "stars": 622,
+      "forks": 68,
+      "openIssuesCount": 12,
+      "pushedAt": "2023-07-25T21:01:08Z",
+      "language": "Python",
+      "topics": [
+        "api",
+        "crawl",
+        "python",
+        "scrap",
+        "scrap-tweet",
+        "scrape",
+        "scraper",
+        "scrapper",
+        "search",
+        "searchrunner",
+        "tweet",
+        "tweets",
+        "twint",
+        "twitter",
+        "twitter-api",
+        "unofficial",
+        "user",
+        "users"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "cyberboysumanjay/JioSaavnAPI",
+      "htmlUrl": "https://github.com/cyberboysumanjay/JioSaavnAPI",
+      "description": "An unofficial API for JioSaavn written in Python 3",
+      "stars": 474,
+      "forks": 262,
+      "openIssuesCount": 11,
+      "pushedAt": "2024-08-08T19:57:20Z",
+      "language": "Python",
+      "topics": [
+        "api",
+        "downloadermp3",
+        "flask",
+        "flask-api",
+        "flask-application",
+        "jio",
+        "jio-saavn",
+        "jiosaavn",
+        "jiosaavn-downloader",
+        "mp3",
+        "music",
+        "python",
+        "python3",
+        "saavn",
+        "stream",
+        "streaming-api",
+        "streaming-audio"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "Ryuk-me/Torrent-Api-py",
+      "htmlUrl": "https://github.com/Ryuk-me/Torrent-Api-py",
+      "description": "An Unofficial API for 1337x, Piratebay, Nyaasi, Torlock, Torrent Galaxy, Zooqle, Kickass, Bitsearch, MagnetDL,Libgen, YTS, Limetorrent, TorrentFunk, Glodls, TorrentProject and YourBittorrent",
+      "stars": 430,
+      "forks": 246,
+      "openIssuesCount": 10,
+      "pushedAt": "2025-02-17T16:30:57Z",
+      "language": "Python",
+      "topics": [
+        "1337x-api",
+        "bitsearch-api",
+        "glodls-api",
+        "kickass-api",
+        "libgen-api",
+        "limetorrents",
+        "magnetdl-api",
+        "nyaasi-api",
+        "piratebay-api",
+        "scraping",
+        "torlock-api",
+        "torrent-api",
+        "torrent-galaxy",
+        "torrentfunk",
+        "torrentproject",
+        "torrents",
+        "yts-api",
+        "zooqle-api"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "Tishacy/SciDownl",
+      "htmlUrl": "https://github.com/Tishacy/SciDownl",
+      "description": "An unofficial api for downloading papers from SciHub via DOI, PMID, title",
+      "stars": 330,
+      "forks": 59,
+      "openIssuesCount": 23,
+      "pushedAt": "2024-02-11T13:59:28Z",
+      "language": "Python",
+      "topics": [
+        "doi",
+        "downloader",
+        "paper",
+        "pdf",
+        "pmid",
+        "scihub"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "beeeeeeeans/quora-api",
+      "htmlUrl": "https://github.com/beeeeeeeans/quora-api",
+      "description": "An unofficial API for Quora.",
+      "stars": 304,
+      "forks": 65,
+      "openIssuesCount": 15,
+      "pushedAt": "2016-10-09T22:15:34Z",
+      "language": "Python",
+      "topics": [
+        "api",
+        "flask",
+        "python",
+        "quora",
+        "quora-api",
+        "rest-api",
+        "web-api",
+        "web-scraping"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "cyberboysumanjay/Inshorts-News-API",
+      "htmlUrl": "https://github.com/cyberboysumanjay/Inshorts-News-API",
+      "description": "Unofficial API of Inshorts written in Flask",
+      "stars": 292,
+      "forks": 73,
+      "openIssuesCount": 10,
+      "pushedAt": "2023-09-28T06:20:28Z",
+      "language": "Python",
+      "topics": [
+        "api",
+        "flask",
+        "india",
+        "inshorts",
+        "news",
+        "news-api",
+        "newsapi",
+        "python",
+        "shortnews"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "Derfirm/pornhub-api",
+      "htmlUrl": "https://github.com/Derfirm/pornhub-api",
+      "description": "pornhub Unofficial api",
+      "stars": 231,
+      "forks": 38,
+      "openIssuesCount": 21,
+      "pushedAt": "2025-10-29T02:04:17Z",
+      "language": "Python",
+      "topics": [
+        "pornhub",
+        "pornhub-api"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "lolokraus/DegiroAPI",
+      "htmlUrl": "https://github.com/lolokraus/DegiroAPI",
+      "description": "An unofficial API for the trading platform Degiro, with the ability to get real time data and historical data",
+      "stars": 229,
+      "forks": 81,
+      "openIssuesCount": 38,
+      "pushedAt": "2022-03-11T19:35:09Z",
+      "language": "Python",
+      "topics": [
+        "api",
+        "degiro",
+        "degiro-patform",
+        "finance",
+        "python",
+        "real-time",
+        "stocks-api",
+        "trading-api"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "aviaryan/python-gsearch",
+      "htmlUrl": "https://github.com/aviaryan/python-gsearch",
+      "description": "🔍 Google Search unofficial API for Python with no external dependencies",
+      "stars": 219,
+      "forks": 28,
+      "openIssuesCount": 9,
+      "pushedAt": "2021-02-06T18:56:28Z",
+      "language": "Python",
+      "topics": [],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "cyberboysumanjay/Carbon-API",
+      "htmlUrl": "https://github.com/cyberboysumanjay/Carbon-API",
+      "description": "Unofficial API for generating beautiful images of your source code using Carbon.",
+      "stars": 190,
+      "forks": 48,
+      "openIssuesCount": 8,
+      "pushedAt": "2023-09-26T10:12:59Z",
+      "language": "Python",
+      "topics": [
+        "api",
+        "beautiful",
+        "beautiful-code",
+        "carbon",
+        "carbonnowsh",
+        "code",
+        "flask",
+        "get",
+        "heroku",
+        "image",
+        "post",
+        "pyppeteer",
+        "python",
+        "python3",
+        "snippet"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "Erol444/gpt4-openai-api",
+      "htmlUrl": "https://github.com/Erol444/gpt4-openai-api",
+      "description": "Python package that provides (unofficial) API access to the GPT-4 through chat.openai.com. Works with langchain. Supports search DALL-E 3, plugins, continuing generation.",
+      "stars": 184,
+      "forks": 36,
+      "openIssuesCount": 10,
+      "pushedAt": "2025-03-04T11:11:13Z",
+      "language": "Python",
+      "topics": [
+        "api",
+        "browsing",
+        "chatgpt",
+        "dall-e-3",
+        "gpt4",
+        "langchain",
+        "llm",
+        "openai",
+        "plugins",
+        "python"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "matthew1232/stockx-api",
+      "htmlUrl": "https://github.com/matthew1232/stockx-api",
+      "description": "Easy access to StockX's unofficial API through promises. ",
+      "stars": 180,
+      "forks": 64,
+      "openIssuesCount": 24,
+      "pushedAt": "2023-02-12T11:31:08Z",
+      "language": "JavaScript",
+      "topics": [],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "iSarabjitDhiman/InstaGPy",
+      "htmlUrl": "https://github.com/iSarabjitDhiman/InstaGPy",
+      "description": "InstaGPy is an Instagram Unofficial API to extract data from Instargam Profiles. Scrape data from user's profile like username, userid, bio, email, phone, followers/followings list, profile media, account_type, etc.",
+      "stars": 172,
+      "forks": 35,
+      "openIssuesCount": 6,
+      "pushedAt": "2024-05-24T14:50:04Z",
+      "language": "Python",
+      "topics": [
+        "insta-api",
+        "insta-scrape",
+        "instagpy",
+        "instagram",
+        "instagram-api",
+        "instagram-bot",
+        "instagram-bots",
+        "instagram-client",
+        "instagram-email-scraper",
+        "instagram-phone-number-scraper",
+        "instagram-scraper",
+        "instascraper",
+        "python",
+        "python3"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "JonathanVusich/pcpartpicker",
+      "htmlUrl": "https://github.com/JonathanVusich/pcpartpicker",
+      "description": "This is an unofficial API for the website pcpartpicker.com.",
+      "stars": 121,
+      "forks": 11,
+      "openIssuesCount": 5,
+      "pushedAt": "2024-11-18T21:44:37Z",
+      "language": "Python",
+      "topics": [
+        "pcpartpicker",
+        "pip",
+        "pypi",
+        "python3",
+        "webscraper"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "TimPietrusky/codepen-awesomepi",
+      "htmlUrl": "https://github.com/TimPietrusky/codepen-awesomepi",
+      "description": "An unofficial API for CodePen.io",
+      "stars": 108,
+      "forks": 9,
+      "openIssuesCount": 9,
+      "pushedAt": "2015-03-29T13:42:57Z",
+      "language": "PHP",
+      "topics": [],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    },
+    {
+      "fullName": "wiz64/saavn-web-ui",
+      "htmlUrl": "https://github.com/wiz64/saavn-web-ui",
+      "description": "Saavn Music Player & MP3 Downloader - Web UI for saavn-unofficial api. Search and play ad-free music.",
+      "stars": 105,
+      "forks": 48,
+      "openIssuesCount": 6,
+      "pushedAt": "2024-08-05T11:43:03Z",
+      "language": "HTML",
+      "topics": [
+        "ffmpeg",
+        "hacktoberfest",
+        "javascript",
+        "jiosaavn",
+        "mp3",
+        "music",
+        "music-player",
+        "saavn",
+        "youtube-dl",
+        "youtube-downloader",
+        "ytdl"
+      ],
+      "matchedQueries": [
+        "unofficial_api"
+      ],
+      "isMenaMatch": false,
+      "recentOpenIssues": [],
+      "apifySupplyCheck": null
+    }
+  ]
+}

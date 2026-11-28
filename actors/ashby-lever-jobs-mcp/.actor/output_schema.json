@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Ashby & Lever Jobs Output",
+  "description": "Unified Ashby and Lever job postings dataset and run summary.",
+  "type": "object",
+  "properties": {
+    "jobs": {
+      "type": "string",
+      "title": "Matched Jobs (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (Key-Value Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

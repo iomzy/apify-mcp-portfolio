@@ -1,0 +1,51 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "noticeId": { "type": "string", "title": "Notice ID" },
+      "solicitationNumber": { "type": ["string", "null"], "title": "Solicitation #" },
+      "title": { "type": "string", "title": "Title" },
+      "noticeTypeCode": { "type": ["string", "null"], "title": "Type Code" },
+      "noticeType": { "type": ["string", "null"], "title": "Notice Type" },
+      "isActive": { "type": "boolean", "title": "Active" },
+      "isCanceled": { "type": "boolean", "title": "Canceled" },
+      "publishDate": { "type": ["string", "null"], "title": "Published" },
+      "modifiedDate": { "type": ["string", "null"], "title": "Modified" },
+      "responseDate": { "type": ["string", "null"], "title": "Response Deadline" },
+      "responseTimeZone": { "type": ["string", "null"], "title": "Time Zone" },
+      "department": { "type": ["string", "null"], "title": "Department" },
+      "subTier": { "type": ["string", "null"], "title": "Sub-Tier Agency" },
+      "office": { "type": ["string", "null"], "title": "Office" },
+      "officeLocation": { "type": ["string", "null"], "title": "Office Location" },
+      "awardeeName": { "type": ["string", "null"], "title": "Awardee" },
+      "awardeeUei": { "type": ["string", "null"], "title": "Awardee UEI" },
+      "descriptionText": { "type": ["string", "null"], "title": "Description" },
+      "samUrl": { "type": "string", "title": "SAM.gov URL" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    },
+    "required": ["noticeId", "title", "samUrl", "scrapedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "SAM.gov Opportunities Overview",
+      "transformation": {
+        "fields": ["solicitationNumber", "title", "noticeType", "department", "office", "responseDate", "awardeeName", "samUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "solicitationNumber": { "label": "Solicitation #", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "noticeType": { "label": "Type", "format": "text" },
+          "department": { "label": "Department", "format": "text" },
+          "office": { "label": "Office", "format": "text" },
+          "responseDate": { "label": "Deadline", "format": "date" },
+          "awardeeName": { "label": "Awardee", "format": "text" },
+          "samUrl": { "label": "SAM.gov", "format": "link" }
+        }
+      }
+    }
+  }
+}

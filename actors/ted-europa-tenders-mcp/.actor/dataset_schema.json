@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "publicationNumber": { "type": "string", "title": "Publication Number" },
+      "publicationDate": { "type": ["string", "null"], "title": "Publication Date" },
+      "noticeType": { "type": ["string", "null"], "title": "Notice Type" },
+      "title": { "type": ["string", "null"], "title": "Title" },
+      "buyerName": { "type": ["string", "null"], "title": "Buyer" },
+      "buyerCountries": { "type": "array", "items": { "type": "string" }, "title": "Countries" },
+      "cpvCodes": { "type": "array", "items": { "type": "string" }, "title": "CPV Codes" },
+      "contractNature": { "type": "array", "items": { "type": "string" }, "title": "Contract Nature" },
+      "submissionDeadlines": { "type": "array", "items": { "type": "string" }, "title": "Deadlines" },
+      "noticeUrl": { "type": "string", "title": "TED Notice URL" },
+      "xmlUrl": { "type": ["string", "null"], "title": "XML URL" },
+      "pdfUrl": { "type": ["string", "null"], "title": "PDF URL" },
+      "scrapedAt": { "type": "string", "title": "Scraped At" }
+    },
+    "required": ["publicationNumber", "noticeUrl", "scrapedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "TED Europa Notices Overview",
+      "transformation": {
+        "fields": ["publicationNumber", "publicationDate", "noticeType", "title", "buyerName", "buyerCountries", "cpvCodes", "noticeUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "publicationNumber": { "label": "Notice #", "format": "text" },
+          "publicationDate": { "label": "Published", "format": "text" },
+          "noticeType": { "label": "Type", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "buyerName": { "label": "Buyer", "format": "text" },
+          "buyerCountries": { "label": "Country", "format": "array" },
+          "cpvCodes": { "label": "CPV", "format": "array" },
+          "noticeUrl": { "label": "TED Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

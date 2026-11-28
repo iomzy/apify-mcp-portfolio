@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "salla-store-catalog-mcp",
+  "title": "Salla Saudi Store Catalog & Price Monitor (MCP Ready)",
+  "description": "Fast HTTP/JSON product catalog, SKU, SAR price, discount, and stock extractor for Saudi Salla e-commerce storefronts via api.salla.dev—128 MB RAM, zero browsers, MCP ready.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

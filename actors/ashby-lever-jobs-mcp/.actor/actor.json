@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "ashby-lever-jobs-mcp",
+  "title": "Ashby & Lever Tech Jobs Scraper (MCP Ready)",
+  "description": "Fast, lightweight HTTP/JSON scraper for public Ashby and Lever ATS job boards with recency filters, remote detection, and native mcp.apify.com agent support.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

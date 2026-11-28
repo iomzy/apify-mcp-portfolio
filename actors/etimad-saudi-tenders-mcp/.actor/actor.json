@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "etimad-saudi-tenders-mcp",
+  "title": "Etimad Saudi Tenders & Gov Awards Scraper (MCP Ready)",
+  "description": "Fast direct JSON extractor for Saudi government public procurement tenders, RFP deadlines, agencies, and booklet fees on Etimad (tenders.etimad.sa)—runs on 128 MB RAM with native mcp.apify.com support.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,21 @@
+# Apify Store & MCP Data Portfolio (`iOmz`)
+
+A portfolio of **7 lightweight, low-RAM HTTP/JSON Apify Actors & MCP Data Tools** built for recurring B2B/B2G intelligence and AI-agent discovery via `mcp.apify.com`.
+
+## Live Actors (`iOmz`)
+
+| # | Actor | Region / Vertical | PPE Price | Store / Console URL |
+|---:|---|---|---:|---|
+| 1 | `greenhouse-jobs-mcp-scraper` | Global B2B ATS | `$0.90 / 1,000` | https://apify.com/iomz/greenhouse-jobs-mcp-scraper |
+| 2 | `ashby-lever-jobs-mcp` | Global B2B ATS | `$0.90 / 1,000` | https://apify.com/iomz/ashby-lever-jobs-mcp |
+| 3 | `ted-europa-tenders-mcp` | EU B2G Tenders | `$1.50 / 1,000` | https://apify.com/iomz/ted-europa-tenders-mcp |
+| 4 | `sam-gov-contracts-mcp` | US B2G Contracts | `$1.50 / 1,000` | https://apify.com/iomz/sam-gov-contracts-mcp |
+| 5 | `etimad-saudi-tenders-mcp` | KSA B2G Tenders | `$3.00 / 1,000` | https://apify.com/iomz/etimad-saudi-tenders-mcp |
+| 6 | `salla-store-catalog-mcp` | KSA D2C E-Com | `$1.50 / 1,000` | https://apify.com/iomz/salla-store-catalog-mcp |
+| 7 | `importyeti-suppliers-mcp` | Global Supply Chain | `$4.99 / 1,000` | https://apify.com/iomz/importyeti-suppliers-mcp |
+
+## Structure
+- `actors/` — All 7 Apify Python Actors (`128–256 MB` RAM, bundled PPE, strict input/output/dataset schemas)
+- `scripts/` — Reconnaissance, GitHub stale-repo scanner, deterministic rubric scorer, and HTTP/WAF prober
+- `reports/` — `shortlist.md` and `portfolio_go_no_go.md`
+- `data/` — Audited supply/demand and technical inspection JSON datasets

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "sam-gov-contracts-mcp",
+  "title": "SAM.gov Federal Contracts, RFPs & Awards Scraper (MCP Ready)",
+  "description": "Fast direct HAL+JSON extractor for US federal procurement opportunities, RFPs, set-asides, and contract awards on SAM.gov—runs on 128 MB RAM with zero proxies and native mcp.apify.com support.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

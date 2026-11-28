@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "ted-europa-tenders-mcp",
+  "title": "TED Europa EU Tenders & Procurement API Scraper (MCP Ready)",
+  "description": "Fast official v3 JSON API extractor for European Union public procurement notices, CPV codes, buyers, and tender deadlines on TED Europa—bypasses web UI WAF blocks on 128 MB RAM.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
