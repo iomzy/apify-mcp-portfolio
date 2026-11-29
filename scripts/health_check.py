@@ -13,6 +13,7 @@ SLUGS = [
     "etimad-saudi-tenders-mcp",
     "salla-store-catalog-mcp",
     "importyeti-suppliers-mcp",
+    "clutch-agencies-mcp-scraper",
 ]
 
 

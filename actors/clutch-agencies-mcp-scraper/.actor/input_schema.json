@@ -1,0 +1,73 @@
+{
+  "title": "Clutch.co B2B Agency Directory Scraper Input",
+  "description": "Search and extract B2B agencies, hourly rates, minimum project sizes, ratings, review counts, direct websites, and service focus breakdowns from Clutch.co directory categories.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "categoryUrls": {
+      "title": "Clutch Category URLs or Slugs",
+      "type": "array",
+      "description": "List of Clutch.co directory category URLs (e.g. https://clutch.co/agencies/digital-marketing, https://clutch.co/web-developers) or shorthand slugs (e.g. it-services/artificial-intelligence).",
+      "editor": "stringList",
+      "default": ["https://clutch.co/agencies/digital-marketing"],
+      "prefill": ["https://clutch.co/agencies/digital-marketing"],
+      "example": ["https://clutch.co/agencies/digital-marketing", "https://clutch.co/web-developers"]
+    },
+    "maxAgenciesPerCategory": {
+      "title": "Max Agencies Per Category",
+      "type": "integer",
+      "description": "Maximum number of agencies to extract per category URL (1 to 5000).",
+      "default": 50,
+      "prefill": 50,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "includeSponsored": {
+      "title": "Include Sponsored Listings",
+      "type": "boolean",
+      "description": "Include Clutch sponsored listings at the top of category pages. Set to false for organic directory rankings only.",
+      "default": true
+    },
+    "verifiedOnly": {
+      "title": "Verified Agencies Only",
+      "type": "boolean",
+      "description": "Only return agencies with a Clutch Verified or Premier Verified badge.",
+      "default": false
+    },
+    "minRating": {
+      "title": "Minimum Rating (0–5)",
+      "type": "number",
+      "description": "Optional minimum Clutch client rating filter (e.g. 4.5). Set to 0 to disable.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "minReviews": {
+      "title": "Minimum Review Count",
+      "type": "integer",
+      "description": "Optional minimum number of verified client reviews (e.g. 10). Set to 0 to disable.",
+      "default": 0,
+      "minimum": 0
+    },
+    "locationFilter": {
+      "title": "Location Filter (Substring)",
+      "type": "string",
+      "description": "Optional case-insensitive location filter (e.g. 'New York', 'London', 'CA'). Leave empty for all locations.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Apify Proxy settings (enabled by default for reliable Clutch.co access on datacenter IPs).",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      }
+    }
+  },
+  "required": ["categoryUrls"]
+}

@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Clutch Agencies Overview",
+      "transformation": {
+        "fields": [
+          "companyName",
+          "rating",
+          "reviewCount",
+          "verificationTier",
+          "minProjectSize",
+          "hourlyRate",
+          "employeeCount",
+          "location",
+          "topService",
+          "websiteUrl",
+          "profileUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyName": { "label": "Agency", "format": "text" },
+          "rating": { "label": "Rating", "format": "number" },
+          "reviewCount": { "label": "Reviews", "format": "number" },
+          "verificationTier": { "label": "Verification", "format": "text" },
+          "minProjectSize": { "label": "Min Project", "format": "text" },
+          "hourlyRate": { "label": "Hourly Rate", "format": "text" },
+          "employeeCount": { "label": "Team Size", "format": "text" },
+          "location": { "label": "Location", "format": "text" },
+          "topService": { "label": "Top Service", "format": "text" },
+          "websiteUrl": { "label": "Website", "format": "link" },
+          "profileUrl": { "label": "Clutch Profile", "format": "link" }
+        }
+      }
+    }
+  }
+}

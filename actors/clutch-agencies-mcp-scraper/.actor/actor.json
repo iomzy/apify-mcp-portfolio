@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "clutch-agencies-mcp-scraper",
+  "title": "Clutch.co B2B Agencies, Rates & Reviews Scraper (MCP Ready)",
+  "description": "Extract verified B2B agencies from Clutch.co with clean direct website URLs, hourly rates, minimum project sizes, employee counts, client ratings, and service focus breakdowns—MCP ready.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
