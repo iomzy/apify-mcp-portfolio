@@ -362,7 +362,7 @@ async def main() -> None:
 
                 status = None
                 html_text = ""
-                for attempt in range(3):
+                for attempt in range(5):
                     proxy_url = await proxy_cfg_obj.new_url() if proxy_cfg_obj else None
                     try:
                         status, html_text = await fetch_html(current_url, proxy_url)
@@ -372,13 +372,13 @@ async def main() -> None:
                             Actor.log.warning(f"Category page not found (HTTP 404): {current_url}")
                             break
                         Actor.log.warning(
-                            f"HTTP {status} (len={len(html_text)}) on {current_url} (attempt {attempt + 1})"
+                            f"HTTP {status} (len={len(html_text)}) on {current_url} (attempt {attempt + 1}/5)"
                         )
                     except Exception as exc:
                         Actor.log.warning(
-                            f"Fetch error on {current_url} (attempt {attempt + 1}): {exc}"
+                            f"Fetch error on {current_url} (attempt {attempt + 1}/5): {exc}"
                         )
-                    await asyncio.sleep(1.5 * (attempt + 1))
+                    await asyncio.sleep(min(4.0, 1.2 * (attempt + 1)))
 
                 if status != 200 or ("provider-list-item" not in html_text and "provider-row" not in html_text):
                     blocked_pages += 1

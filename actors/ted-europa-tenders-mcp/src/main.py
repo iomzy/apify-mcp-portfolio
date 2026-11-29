@@ -67,7 +67,12 @@ def build_query(cpv_codes: list[str], countries: list[str], published_after: str
     if published_after.strip():
         date_val = published_after.strip().replace("-", "")
         clauses.append(f"publication-date >= {date_val}")
-    return " AND ".join(clauses) if clauses else "publication-date >= 20261101"
+    else:
+        default_since = (
+            datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=30)
+        ).strftime("%Y%m%d")
+        clauses.append(f"publication-date >= {default_since}")
+    return " AND ".join(clauses)
 
 
 def transform_notice(n: dict[str, Any], preferred_lang: str, scraped_at: str) -> dict[str, Any]:

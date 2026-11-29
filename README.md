@@ -1,8 +1,8 @@
 # Apify Store & MCP Data Portfolio (`iOmz`)
 
-A portfolio of **7 lightweight, low-RAM HTTP/JSON Apify Actors & MCP Data Tools** built for recurring B2B/B2G intelligence and AI-agent discovery via `mcp.apify.com`.
+A portfolio of **8 lightweight, low-RAM HTTP/JSON Apify Actors & MCP Data Tools** built for recurring B2B/B2G intelligence and AI-agent discovery via `mcp.apify.com`.
 
-## Live Actors (`iOmz`)
+## Portfolio Actors (`iOmz`)
 
 | # | Actor | Region / Vertical | PPE Price | Store / Console URL |
 |---:|---|---|---:|---|
@@ -13,9 +13,12 @@ A portfolio of **7 lightweight, low-RAM HTTP/JSON Apify Actors & MCP Data Tools*
 | 5 | `etimad-saudi-tenders-mcp` | KSA B2G Tenders | `$3.00 / 1,000` | https://apify.com/iomz/etimad-saudi-tenders-mcp |
 | 6 | `salla-store-catalog-mcp` | KSA D2C E-Com | `$1.50 / 1,000` | https://apify.com/iomz/salla-store-catalog-mcp |
 | 7 | `importyeti-suppliers-mcp` | Global Supply Chain | `$4.99 / 1,000` | https://apify.com/iomz/importyeti-suppliers-mcp |
+| 8 | `clutch-agencies-mcp-scraper` | Global B2B Agencies | `$4.50 / 1,000` | https://apify.com/iomz/clutch-agencies-mcp-scraper |
 
 ## Structure
-- `actors/` — All 7 Apify Python Actors (`128–256 MB` RAM, bundled PPE, strict input/output/dataset schemas)
-- `scripts/` — Reconnaissance, GitHub stale-repo scanner, deterministic rubric scorer, and HTTP/WAF prober
+- `actors/` — All 8 Apify Python Actors (`128–256 MB` RAM, bundled PPE, strict input/output/dataset schemas)
+- `assets/icons/` — Custom dark-theme icons for all 8 Actors
+- `marketing/` — Zero-ad launch posts (`r/apify`, `r/n8n`, LinkedIn EN/AR) and importable n8n workflow JSONs
+- `scripts/` — Reconnaissance, GitHub stale-repo scanner, deterministic rubric scorer, HTTP/WAF prober, and daily health check (`health_check.py`)
 - `reports/` — `shortlist.md` and `portfolio_go_no_go.md`
 - `data/` — Audited supply/demand and technical inspection JSON datasets

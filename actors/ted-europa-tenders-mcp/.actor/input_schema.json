@@ -23,9 +23,9 @@
     "publishedAfter": {
       "title": "Published After (YYYYMMDD)",
       "type": "string",
-      "description": "Optional start date in YYYYMMDD format (e.g. '20261101') to fetch recent EU tenders.",
+      "description": "Optional start date in YYYYMMDD format (e.g. '20261101'). Leave empty to automatically query the last 30 days.",
       "editor": "textfield",
-      "default": "20261101"
+      "default": ""
     },
     "expertQuery": {
       "title": "Custom TED Expert Query (Overrides Filters)",
