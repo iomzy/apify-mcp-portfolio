@@ -1,0 +1,73 @@
+{
+  "name": "Daily Competitor Hiring Radar (Greenhouse ATS -> Slack)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 8 }]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily 08:00 Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/iomz~greenhouse-jobs-mcp-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "memory", "value": "128" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companySlugs\": [\"anthropic\", \"figma\", \"airbnb\"],\n  \"departmentFilter\": \"Engineering\",\n  \"postedWithinDays\": 1,\n  \"includeContent\": false,\n  \"maxJobsPerCompany\": 25,\n  \"maxTotalJobs\": 100\n}"
+      },
+      "id": "apify-greenhouse-call",
+      "name": "Fetch Last 24h Greenhouse Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            { "value1": "={{ $json.jobUrl }}", "operation": "isNotEmpty" }
+          ]
+        }
+      },
+      "id": "filter-non-empty",
+      "name": "Has New Jobs?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "text": "={{ `🚀 *${$json.companyName}* posted *${$json.title}* (${$json.primaryDepartment || 'General'}) — ${$json.location || 'Unspecified'} ${$json.isRemote ? '[Remote]' : ''}\\n${$json.jobUrl}` }}"
+      },
+      "id": "slack-alert",
+      "name": "Post Hiring Signal to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1000, 260]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 Trigger": {
+      "main": [[{ "node": "Fetch Last 24h Greenhouse Jobs", "type": "main", "index": 0 }]]
+    },
+    "Fetch Last 24h Greenhouse Jobs": {
+      "main": [[{ "node": "Has New Jobs?", "type": "main", "index": 0 }]]
+    },
+    "Has New Jobs?": {
+      "main": [[{ "node": "Post Hiring Signal to Slack", "type": "main", "index": 0 }], []]
+    }
+  }
+}

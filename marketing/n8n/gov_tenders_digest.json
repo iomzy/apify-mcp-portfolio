@@ -1,0 +1,67 @@
+{
+  "name": "Daily GovCon & EU Tenders Digest (SAM.gov + TED Europa)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 9 }]
+        }
+      },
+      "id": "daily-trigger",
+      "name": "Daily 09:00 Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/iomz~sam-gov-contracts-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "memory", "value": "128" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"keyword\": \"software\",\n  \"activeOnly\": true,\n  \"maxResults\": 25\n}"
+      },
+      "id": "sam-gov-node",
+      "name": "Fetch SAM.gov RFPs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/iomz~ted-europa-tenders-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "memory", "value": "128" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"cpvCodes\": [\"72000000\"],\n  \"publishedAfter\": \"20261101\",\n  \"maxResults\": 25\n}"
+      },
+      "id": "ted-europa-node",
+      "name": "Fetch TED Europa IT Tenders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 400]
+    }
+  ],
+  "connections": {
+    "Daily 09:00 Trigger": {
+      "main": [[
+        { "node": "Fetch SAM.gov RFPs", "type": "main", "index": 0 },
+        { "node": "Fetch TED Europa IT Tenders", "type": "main", "index": 0 }
+      ]]
+    }
+  }
+}
