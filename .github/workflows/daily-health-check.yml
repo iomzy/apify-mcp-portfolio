@@ -1,0 +1,22 @@
+name: Daily Apify Portfolio Health Check
+
+on:
+  schedule:
+    # Runs daily at 08:00 UTC (10:00 AM Cairo / EET)
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Apify portfolio health & Store indexing check
+        run: python scripts/health_check.py
