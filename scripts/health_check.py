@@ -4,7 +4,7 @@ import sys
 import urllib.error
 import urllib.request
 
-USERNAME = "iOmz"
+USERNAME = "iomz"
 SLUGS = [
     "greenhouse-jobs-mcp-scraper",
     "ashby-lever-jobs-mcp",
