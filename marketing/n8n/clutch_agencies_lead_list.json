@@ -1,0 +1,132 @@
+{
+  "name": "Clutch.co Verified B2B Agency Lead List -> Google Sheets",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual-1",
+      "name": "Manual Trigger (or Weekly Schedule)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/iomz~clutch-agencies-mcp-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "memory",
+              "value": "256"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"categoryUrls\": [\n    \"https://clutch.co/agencies/digital-marketing\"\n  ],\n  \"maxAgenciesPerCategory\": 100,\n  \"includeSponsored\": false,\n  \"verifiedOnly\": true,\n  \"minRating\": 4.7,\n  \"minReviews\": 15,\n  \"locationFilter\": \"\",\n  \"proxyConfiguration\": {\n    \"useApifyProxy\": true\n  }\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-clutch-2",
+      "name": "Scrape Verified Clutch.co Agencies (256 MB)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "notes": "Set HTTP Header Auth credential: Header Name = Authorization, Value = Bearer <YOUR_APIFY_TOKEN>"
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map((item) => {\n  const d = item.json;\n  const services = Array.isArray(d.serviceFocus)\n    ? d.serviceFocus.slice(0, 3).map((s) => `${s.sharePct}% ${s.service}`).join(', ')\n    : (d.topService || '');\n  return {\n    json: {\n      companyName: d.companyName || '',\n      websiteUrl: d.websiteUrl || '',\n      profileUrl: d.profileUrl || '',\n      verificationTier: d.verificationTier || '',\n      rating: d.rating ?? '',\n      reviewCount: d.reviewCount ?? 0,\n      hourlyRate: d.hourlyRate || '',\n      minProjectSize: d.minProjectSize || '',\n      employeeCount: d.employeeCount || '',\n      location: d.location || '',\n      topServices: services,\n      reviewSummary: d.reviewSummary || '',\n      scrapedAt: d.scrapedAt || ''\n    }\n  };\n});"
+      },
+      "id": "format-rows-3",
+      "name": "Format Agency Rows for CRM / Sheets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Clutch Agencies",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "profileUrl"
+          ]
+        },
+        "options": {}
+      },
+      "id": "gsheets-upsert-4",
+      "name": "Upsert Agencies into Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger (or Weekly Schedule)": {
+      "main": [
+        [
+          {
+            "node": "Scrape Verified Clutch.co Agencies (256 MB)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Verified Clutch.co Agencies (256 MB)": {
+      "main": [
+        [
+          {
+            "node": "Format Agency Rows for CRM / Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Agency Rows for CRM / Sheets": {
+      "main": [
+        [
+          {
+            "node": "Upsert Agencies into Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "Apify"
+    },
+    {
+      "name": "B2B Leads"
+    },
+    {
+      "name": "Clutch"
+    }
+  ]
+}
