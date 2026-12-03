@@ -15,6 +15,7 @@ SLUGS = [
     "salla-store-catalog-mcp",
     "importyeti-suppliers-mcp",
     "clutch-agencies-mcp-scraper",
+    "shopify-store-catalog-mcp",
 ]
 
 
@@ -98,7 +99,7 @@ def main() -> int:
         for a in alerts:
             print("  !", a)
         return 2
-    print("\nAll 8 published Actors healthy & indexed (zero maintenance notices, >=95% SR).")
+    print(f"\nAll {len(SLUGS)} published Actors healthy & indexed (zero maintenance notices, >=95% SR).")
     return 0
 
 

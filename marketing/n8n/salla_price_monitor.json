@@ -1,0 +1,70 @@
+{
+  "name": "Daily Salla KSA Store Price & Stock Drop Monitor (-> Google Sheets)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 7 }]
+        }
+      },
+      "id": "salla-schedule",
+      "name": "Daily 07:00 UTC Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/iomz~salla-store-catalog-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "memory", "value": "128" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"storeUrls\": [\"https://sa.aldakheeloud.com\"],\n  \"onlyOnSale\": true,\n  \"onlyInStock\": true,\n  \"maxProductsPerStore\": 100\n}"
+      },
+      "id": "salla-apify-call",
+      "name": "Fetch Salla Sale & Stock Catalog",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{ $json.productId }}", "operation": "isNotEmpty" }]
+        }
+      },
+      "id": "salla-filter",
+      "name": "Has Matching Products?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "id", "value": "YOUR_GOOGLE_SHEET_ID" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Salla_Price_Tracker" },
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      },
+      "id": "salla-sheets",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1000, 280]
+    }
+  ],
+  "connections": {
+    "Daily 07:00 UTC Trigger": { "main": [[{ "node": "Fetch Salla Sale & Stock Catalog", "type": "main", "index": 0 }]] },
+    "Fetch Salla Sale & Stock Catalog": { "main": [[{ "node": "Has Matching Products?", "type": "main", "index": 0 }]] },
+    "Has Matching Products?": { "main": [[{ "node": "Append to Google Sheets", "type": "main", "index": 0 }], []] }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-store-catalog-mcp",
+  "title": "Shopify Store Catalog, Variants & Price Monitor (MCP Ready)",
+  "description": "Fast 128 MB HTTP/JSON Shopify storefront product scraper via /products.json extracting SKUs, variant prices, discounts, stock availability, collections, and Matrixify-ready fields with native mcp.apify.com support.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

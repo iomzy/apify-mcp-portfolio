@@ -1,0 +1,52 @@
+{
+  "name": "Daily Saudi Etimad Government Tenders Alert (-> Slack / Telegram)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "days", "daysInterval": 1, "triggerAtHour": 6 }]
+        }
+      },
+      "id": "etimad-trigger",
+      "name": "Daily 06:00 UTC Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/iomz~etimad-saudi-tenders-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "memory", "value": "128" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"publishDateId\": 5,\n  \"keywordFilter\": \"\",\n  \"maxTenders\": 50\n}"
+      },
+      "id": "etimad-apify",
+      "name": "Fetch New Etimad Saudi Tenders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "text": "={{ `🏛️ *${$json.tenderName}*\\nAgency: ${$json.agencyName}\\nBooklet: ${$json.bookletPriceSar ?? 'N/A'} SAR | Remaining: ${$json.remainingDays ?? '?'} days\\n${$json.detailUrl}` }}"
+      },
+      "id": "etimad-slack",
+      "name": "Post Saudi Tender to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Daily 06:00 UTC Trigger": { "main": [[{ "node": "Fetch New Etimad Saudi Tenders", "type": "main", "index": 0 }]] },
+    "Fetch New Etimad Saudi Tenders": { "main": [[{ "node": "Post Saudi Tender to Slack", "type": "main", "index": 0 }]] }
+  }
+}

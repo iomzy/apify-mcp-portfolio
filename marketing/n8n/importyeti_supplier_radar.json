@@ -1,0 +1,55 @@
+{
+  "name": "Weekly Competitor Supply-Chain & Importer Radar (ImportYeti -> Google Sheets)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "weeksInterval": 1 }]
+        }
+      },
+      "id": "iy-trigger",
+      "name": "Weekly Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/iomz~importyeti-suppliers-mcp/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "memory", "value": "256" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companySlugs\": [\"apple\", \"nike\"],\n  \"maxSuppliersPerCompany\": 15,\n  \"maxRecentBols\": 10\n}"
+      },
+      "id": "iy-apify",
+      "name": "Fetch ImportYeti Sea-Shipment Suppliers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "id", "value": "YOUR_GOOGLE_SHEET_ID" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Importer_Suppliers" },
+        "columns": { "mappingMode": "autoMapInputData" }
+      },
+      "id": "iy-sheets",
+      "name": "Log Suppliers to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Weekly Trigger": { "main": [[{ "node": "Fetch ImportYeti Sea-Shipment Suppliers", "type": "main", "index": 0 }]] },
+    "Fetch ImportYeti Sea-Shipment Suppliers": { "main": [[{ "node": "Log Suppliers to Google Sheets", "type": "main", "index": 0 }]] }
+  }
+}

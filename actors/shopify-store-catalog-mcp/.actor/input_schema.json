@@ -1,0 +1,64 @@
+{
+  "title": "Shopify Store Catalog & Price Monitor Input",
+  "description": "Extract full product catalogs, SKU prices, discounts, variant options, and live stock availability from any public Shopify storefront via /products.json without headless browsers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify Store URLs",
+      "type": "array",
+      "description": "One or more public Shopify storefront base URLs (e.g., 'https://www.allbirds.com', 'https://www.gymshark.com') or collection URLs ('https://store.com/collections/sale').",
+      "editor": "stringList",
+      "prefill": ["https://www.allbirds.com"],
+      "items": { "type": "string" }
+    },
+    "collectionHandle": {
+      "title": "Collection Handle Filter (Optional)",
+      "type": "string",
+      "description": "Optional Shopify collection slug (e.g., 'new-arrivals', 'mens-shoes') to query /collections/{handle}/products.json.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "keywordFilter": {
+      "title": "Keyword Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive filter matched against product title, vendor, product_type, or tags.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "onlyInStock": {
+      "title": "Only In-Stock Variants",
+      "type": "boolean",
+      "description": "If true, emit only products/variants where available=true.",
+      "default": false
+    },
+    "onlyOnSale": {
+      "title": "Only Discounted / On-Sale Items",
+      "type": "boolean",
+      "description": "If true, emit only items where compare_at_price > price.",
+      "default": false
+    },
+    "flattenVariants": {
+      "title": "Flatten One Row Per Variant (Matrixify-Ready)",
+      "type": "boolean",
+      "description": "If true (recommended for Excel/Matrixify), emits 1 row per variant SKU. If false, emits 1 summary row per parent product with min price, sale status, and variantsCount.",
+      "default": true
+    },
+    "maxItemsPerStore": {
+      "title": "Max Items Per Store",
+      "type": "integer",
+      "description": "Maximum number of variant rows (or products) pushed per store.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration (Optional)",
+      "type": "object",
+      "description": "Most Shopify /products.json feeds work directly without proxies. Enable Apify Proxy only if a store rate-limits datacenter IPs.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": false }
+    }
+  },
+  "required": ["storeUrls"]
+}
