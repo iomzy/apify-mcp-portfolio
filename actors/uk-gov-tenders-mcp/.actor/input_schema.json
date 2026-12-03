@@ -1,0 +1,64 @@
+{
+  "title": "UK Contracts Finder & Find a Tender Scraper Input",
+  "description": "Query official UK Government OCDS procurement APIs (Contracts Finder and Find a Tender) for active UK tenders, contract values, CPV codes, deadlines, and awarded suppliers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "UK Procurement Portals",
+      "type": "array",
+      "description": "Official UK OCDS portals to query: 'contracts_finder' (UK Contracts Finder, £12k+ public contracts) and/or 'find_a_tender' (UK Find a Tender, high-value £138k+ public tenders).",
+      "editor": "stringList",
+      "default": ["contracts_finder", "find_a_tender"],
+      "prefill": ["contracts_finder", "find_a_tender"],
+      "items": { "type": "string" }
+    },
+    "daysBack": {
+      "title": "Days Back to Search",
+      "type": "integer",
+      "description": "Number of calendar days back from today to fetch published/updated UK notices (1 to 365). Default 14 days.",
+      "default": 14,
+      "prefill": 14,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "stages": {
+      "title": "Procurement Stages (Optional)",
+      "type": "array",
+      "description": "Optional OCDS stage filter: 'planning', 'tender', 'award'. Leave empty for all stages.",
+      "editor": "stringList",
+      "default": [],
+      "items": { "type": "string" }
+    },
+    "keywordFilter": {
+      "title": "Keyword Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive keyword matched against tender title, description, or buyer name (e.g. 'software', 'cyber', 'cloud', 'construction'). Leave empty for all notices.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "cpvPrefix": {
+      "title": "CPV Code Prefix (Optional)",
+      "type": "string",
+      "description": "Optional CPV classification prefix filter (e.g. '72' for IT services, '48' for software packages, '45' for construction). Leave empty for all CPV codes.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "minValueGbp": {
+      "title": "Minimum Estimated Value (GBP)",
+      "type": "integer",
+      "description": "Optional minimum contract value in GBP (e.g. 50000 for £50k+ opportunities). Set to 0 to include undisclosed/all values.",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxTenders": {
+      "title": "Max Tenders to Extract",
+      "type": "integer",
+      "description": "Maximum total UK procurement notices to extract across selected sources (1 to 5000).",
+      "default": 100,
+      "prefill": 100,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  }
+}

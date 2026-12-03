@@ -16,6 +16,8 @@ SLUGS = [
     "importyeti-suppliers-mcp",
     "clutch-agencies-mcp-scraper",
     "shopify-store-catalog-mcp",
+    "sec-edgar-form-d-mcp",
+    "uk-gov-tenders-mcp",
 ]
 
 

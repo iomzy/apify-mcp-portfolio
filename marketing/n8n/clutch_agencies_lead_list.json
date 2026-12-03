@@ -1,13 +1,39 @@
 {
-  "name": "Clutch.co Verified B2B Agency Lead List -> Google Sheets",
+  "name": "Clutch.co Verified B2B Agency Lead List to Google Sheets (via Apify)",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Clutch.co Verified B2B Agency Lead List\n\nAutomatically extracts verified B2B agencies from any **Clutch.co** directory category (e.g., digital marketing, web development, AI agencies) using a lightweight 256 MB Apify Actor — including **clean decoded direct agency websites**, hourly rates, minimum project budgets, employee counts, client ratings, and service focus percentages — and upserts them into Google Sheets.\n\n### Quick Setup (2 Minutes)\n1. **Apify API Token:** Create an **HTTP Header Auth** credential in the Apify node:\n   - **Name:** `Authorization`\n   - **Value:** `Bearer YOUR_APIFY_API_TOKEN`\n2. **Google Sheets:** Connect your Google Sheets credential, create a sheet named `Clutch Agencies`, and replace `REPLACE_WITH_YOUR_GOOGLE_SHEET_ID` with your spreadsheet ID.\n3. **Customize Filters:** Edit `categoryUrls`, `minRating`, `minReviews`, `verifiedOnly`, or `locationFilter` inside the HTTP Request JSON body.\n4. Click **Test workflow** (or swap the Manual Trigger for a **Schedule Trigger** for weekly agency refreshes).",
+        "height": 340,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sticky-overview-0",
+      "name": "Sticky Note - Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -100]
+    },
+    {
+      "parameters": {
+        "content": "### Data Transformation & Deduplication\n- Formats the top 3 `serviceFocus` percentages into a readable string (`30% SEO, 25% PPC`).\n- Uses **Append or Update** matched on `profileUrl` so re-running the workflow updates ratings/reviews without creating duplicate agency rows.",
+        "height": 180,
+        "width": 420,
+        "color": 6
+      },
+      "id": "sticky-transform-5",
+      "name": "Sticky Note - Deduplication",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [700, 60]
+    },
     {
       "parameters": {},
       "id": "trigger-manual-1",
-      "name": "Manual Trigger (or Weekly Schedule)",
+      "name": "Start Workflow",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [220, 300]
+      "position": [220, 320]
     },
     {
       "parameters": {
@@ -32,21 +58,20 @@
         }
       },
       "id": "apify-clutch-2",
-      "name": "Scrape Verified Clutch.co Agencies (256 MB)",
+      "name": "Fetch Verified Clutch.co Agencies",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [480, 300],
-      "notes": "Set HTTP Header Auth credential: Header Name = Authorization, Value = Bearer <YOUR_APIFY_TOKEN>"
+      "position": [480, 320]
     },
     {
       "parameters": {
         "jsCode": "return items.map((item) => {\n  const d = item.json;\n  const services = Array.isArray(d.serviceFocus)\n    ? d.serviceFocus.slice(0, 3).map((s) => `${s.sharePct}% ${s.service}`).join(', ')\n    : (d.topService || '');\n  return {\n    json: {\n      companyName: d.companyName || '',\n      websiteUrl: d.websiteUrl || '',\n      profileUrl: d.profileUrl || '',\n      verificationTier: d.verificationTier || '',\n      rating: d.rating ?? '',\n      reviewCount: d.reviewCount ?? 0,\n      hourlyRate: d.hourlyRate || '',\n      minProjectSize: d.minProjectSize || '',\n      employeeCount: d.employeeCount || '',\n      location: d.location || '',\n      topServices: services,\n      reviewSummary: d.reviewSummary || '',\n      scrapedAt: d.scrapedAt || ''\n    }\n  };\n});"
       },
       "id": "format-rows-3",
-      "name": "Format Agency Rows for CRM / Sheets",
+      "name": "Format Agency Rows for Sheets",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [740, 300]
+      "position": [740, 320]
     },
     {
       "parameters": {
@@ -73,33 +98,33 @@
       "name": "Upsert Agencies into Google Sheets",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [1000, 300]
+      "position": [1000, 320]
     }
   ],
   "connections": {
-    "Manual Trigger (or Weekly Schedule)": {
+    "Start Workflow": {
       "main": [
         [
           {
-            "node": "Scrape Verified Clutch.co Agencies (256 MB)",
+            "node": "Fetch Verified Clutch.co Agencies",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Scrape Verified Clutch.co Agencies (256 MB)": {
+    "Fetch Verified Clutch.co Agencies": {
       "main": [
         [
           {
-            "node": "Format Agency Rows for CRM / Sheets",
+            "node": "Format Agency Rows for Sheets",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Format Agency Rows for CRM / Sheets": {
+    "Format Agency Rows for Sheets": {
       "main": [
         [
           {

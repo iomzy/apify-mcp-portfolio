@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "SEC Form D Funded Startups",
+      "transformation": {
+        "fields": [
+          "entityName",
+          "formType",
+          "filingDate",
+          "industryGroup",
+          "totalOfferingUsd",
+          "totalSoldUsd",
+          "city",
+          "state",
+          "leadExecutive",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "entityName": { "label": "Company", "format": "text" },
+          "formType": { "label": "Form", "format": "text" },
+          "filingDate": { "label": "Filed", "format": "text" },
+          "industryGroup": { "label": "Industry", "format": "text" },
+          "totalOfferingUsd": { "label": "Offering ($)", "format": "number" },
+          "totalSoldUsd": { "label": "Sold ($)", "format": "number" },
+          "city": { "label": "City", "format": "text" },
+          "state": { "label": "State", "format": "text" },
+          "leadExecutive": { "label": "Executive / Director", "format": "text" },
+          "filingUrl": { "label": "SEC Filing", "format": "link" }
+        }
+      }
+    }
+  }
+}

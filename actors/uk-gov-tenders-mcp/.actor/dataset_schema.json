@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "UK Public Tenders Overview",
+      "transformation": {
+        "fields": [
+          "source",
+          "publishedDate",
+          "stage",
+          "title",
+          "buyerName",
+          "valueAmount",
+          "valueCurrency",
+          "cpvCode",
+          "submissionDeadline",
+          "noticeUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "source": { "label": "Portal", "format": "text" },
+          "publishedDate": { "label": "Published", "format": "text" },
+          "stage": { "label": "Stage", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "buyerName": { "label": "Buyer", "format": "text" },
+          "valueAmount": { "label": "Value", "format": "number" },
+          "valueCurrency": { "label": "Currency", "format": "text" },
+          "cpvCode": { "label": "CPV", "format": "text" },
+          "submissionDeadline": { "label": "Deadline", "format": "text" },
+          "noticeUrl": { "label": "Notice Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 ---
-title: How to Query the TED Europa v3 Procurement API Without Hitting AWS WAF 405 CAPTCHA (Python + MCP)
+title: How to Query the TED Europa v3 Procurement API Without Hitting AWS WAF 405 Blocks (Python + MCP)
 published: false
-description: Stop fighting 405 AWS WAF CAPTCHAs on ted.europa.eu. Here is how to query EU public tenders directly via TED's official v3 Search REST API in Python or connect it to an AI agent via MCP.
+description: Stop fighting 405 AWS WAF blocks on ted.europa.eu. Here is how to query EU public tenders directly via TED's official v3 Search REST API in Python or connect it to an AI agent via MCP.
 tags: python, api, webscraping, mcp
 ---
 
@@ -9,10 +9,10 @@ If you've ever tried to scrape European Union public procurement notices from `h
 
 ```text
 HTTP/2 405 Method Not Allowed
-x-amzn-waf-action: captcha
+x-amzn-waf-action: challenge
 ```
 
-TED Europa protects its web frontend with AWS WAF interactive challenges. Most developers respond by throwing heavier browsers and expensive residential proxies at the HTML search page.
+TED Europa protects its web frontend with strict AWS WAF gates. Most developers respond by throwing heavier browsers and expensive residential proxies at the HTML search page.
 
 **You don't need a browser or a single proxy.** The EU Publications Office exposes a fast, unauthenticated, official REST JSON search API (`POST https://api.ted.europa.eu/v3/notices/search`) that bypasses the web UI's AWS WAF completely.
 

@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "UK Government Tenders OCDS Output",
+  "description": "Normalized UK Contracts Finder and Find a Tender OCDS procurement notices and run summary.",
+  "type": "object",
+  "properties": {
+    "tenders": {
+      "type": "string",
+      "title": "UK Public Tenders (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (Key-Value Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

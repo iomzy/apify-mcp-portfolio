@@ -1,0 +1,66 @@
+{
+  "title": "SEC EDGAR Form D Funded Startups Scraper Input",
+  "description": "Query official SEC EDGAR Form D & D/A private placement filings to discover newly funded US startups, exact raise amounts, industries, headquarters, and corporate officers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "daysBack": {
+      "title": "Days Back to Search",
+      "type": "integer",
+      "description": "Number of calendar days back from today to search Form D filings (1 to 365). Default 14 days.",
+      "default": 14,
+      "prefill": 14,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "newFilingsOnly": {
+      "title": "New Form D Filings Only (Exclude D/A Amendments)",
+      "type": "boolean",
+      "description": "If true, returns only initial Form D notices (newly announced raises) and skips D/A amendments.",
+      "default": false
+    },
+    "excludePooledFunds": {
+      "title": "Exclude Pooled Investment / Hedge Funds",
+      "type": "boolean",
+      "description": "If true (recommended for startup/B2B lead gen), excludes pooled investment funds, hedge funds, and VC fund vehicles so you get operating startups and companies.",
+      "default": true
+    },
+    "industryFilter": {
+      "title": "Industry Group Filter (Optional)",
+      "type": "string",
+      "description": "Case-insensitive substring match against SEC Form D industryGroup (e.g. 'Technology', 'Biotechnology', 'Health Care', 'Energy', 'Real Estate'). Leave empty for all industries.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "stateFilter": {
+      "title": "State / Country Code Filter (Optional)",
+      "type": "string",
+      "description": "Optional 2-letter US state code filter on issuer headquarters (e.g. 'CA', 'NY', 'TX', 'MA'). Leave empty for all states.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "minOfferingUsd": {
+      "title": "Minimum Total Offering Amount (USD)",
+      "type": "integer",
+      "description": "Optional minimum totalOfferingAmount in USD (e.g. 500000 for $500k+ rounds). Set to 0 to disable.",
+      "default": 0,
+      "minimum": 0
+    },
+    "minSoldUsd": {
+      "title": "Minimum Amount Already Sold (USD)",
+      "type": "integer",
+      "description": "Optional minimum totalAmountSold in USD (e.g. 250000 for already-closed capital). Set to 0 to disable.",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxFilings": {
+      "title": "Max Filings to Extract",
+      "type": "integer",
+      "description": "Maximum number of matched Form D filings to enrich and push (1 to 2000).",
+      "default": 50,
+      "prefill": 50,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}

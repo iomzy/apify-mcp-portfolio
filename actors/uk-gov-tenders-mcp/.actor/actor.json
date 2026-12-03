@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "uk-gov-tenders-mcp",
+  "title": "UK Contracts Finder & Find a Tender OCDS Scraper (MCP Ready)",
+  "description": "Extract live UK public procurement tenders, RFPs, contract values (GBP), CPV codes, and awards from BOTH UK Contracts Finder and UK Find a Tender official OCDS JSON APIs—128 MB RAM, zero proxies, MCP ready.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

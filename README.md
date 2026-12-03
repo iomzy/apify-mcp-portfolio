@@ -1,6 +1,6 @@
 # Apify Store & MCP Data Portfolio (`iOmz`)
 
-A portfolio of **9 lightweight, low-RAM HTTP/JSON Apify Actors & MCP Data Tools** built for recurring B2B/B2G intelligence and AI-agent discovery via `mcp.apify.com`.
+A portfolio of **11 lightweight, low-RAM HTTP/JSON Apify Actors & MCP Data Tools** built for recurring B2B/B2G intelligence and AI-agent discovery via `mcp.apify.com`.
 
 ## Portfolio Actors (`iOmz`)
 
@@ -15,10 +15,12 @@ A portfolio of **9 lightweight, low-RAM HTTP/JSON Apify Actors & MCP Data Tools*
 | 7 | `importyeti-suppliers-mcp` | Global Supply Chain | `$4.99 / 1,000` | https://apify.com/iomz/importyeti-suppliers-mcp |
 | 8 | `clutch-agencies-mcp-scraper` | Global B2B Agencies | `$4.50 / 1,000` | https://apify.com/iomz/clutch-agencies-mcp-scraper |
 | 9 | `shopify-store-catalog-mcp` | Global D2C E-Com | `$0.75 / 1,000` | https://apify.com/iomz/shopify-store-catalog-mcp |
+| 10 | `sec-edgar-form-d-mcp` | US VC / Funded Startups | `$15.00 / 1,000` | https://apify.com/iomz/sec-edgar-form-d-mcp |
+| 11 | `uk-gov-tenders-mcp` | UK B2G OCDS Tenders | `$4.50 / 1,000` | https://apify.com/iomz/uk-gov-tenders-mcp |
 
 ## Structure
-- `actors/` — All 9 Apify Python Actors (`128–256 MB` RAM, bundled PPE, strict input/output/dataset schemas)
-- `assets/icons/` — Custom dark-theme icons for all 9 Actors
+- `actors/` — All 11 Apify Python Actors (`128–256 MB` RAM, bundled PPE, strict input/output/dataset schemas)
+- `assets/icons/` — Custom dark-theme icons for all 11 Actors
 - `marketing/` — Zero-ad launch posts, Dev.to SEO tutorials, MCP directory submissions, and 6 importable n8n workflow JSONs
 - `scripts/` — Reconnaissance, GitHub stale-repo scanner, deterministic rubric scorer, HTTP/WAF prober, and daily health check (`health_check.py`)
 - `reports/` — `shortlist.md` and `portfolio_go_no_go.md`

@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-form-d-mcp",
+  "title": "SEC EDGAR Form D Funded Startups & VC Filings (MCP Ready)",
+  "description": "Extract newly funded US startups, venture capital raises, exact offering/sold dollar amounts, industry groups, and executive officers directly from official SEC EDGAR Form D XML filings—128 MB RAM, zero proxies, MCP ready.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR Form D Filings Output",
+  "description": "Structured SEC EDGAR Form D private-placement fundraising filings and run summary.",
+  "type": "object",
+  "properties": {
+    "filings": {
+      "type": "string",
+      "title": "Form D Filings (Dataset)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary (Key-Value Store)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}
