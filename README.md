@@ -21,7 +21,7 @@ A portfolio of **11 lightweight, low-RAM HTTP/JSON Apify Actors & MCP Data Tools
 ## Structure
 - `actors/` — All 11 Apify Python Actors (`128–256 MB` RAM, bundled PPE, strict input/output/dataset schemas)
 - `assets/icons/` — Custom dark-theme icons for all 11 Actors
-- `marketing/` — Zero-ad launch posts, Dev.to SEO tutorials, MCP directory submissions, and 6 importable n8n workflow JSONs
+- `marketing/` — Zero-ad launch posts, Dev.to SEO tutorials, MCP directory submissions, and 7 importable n8n workflow JSONs
 - `scripts/` — Reconnaissance, GitHub stale-repo scanner, deterministic rubric scorer, HTTP/WAF prober, and daily health check (`health_check.py`)
 - `reports/` — `shortlist.md` and `portfolio_go_no_go.md`
 - `data/` — Audited supply/demand and technical inspection JSON datasets

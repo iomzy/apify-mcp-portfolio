@@ -1,0 +1,746 @@
+{
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "name": "AI-Scored Newly Funded US Startup Outbound Pipeline (SEC EDGAR Form D + Apify + OpenAI + Google Sheets + Slack)",
+  "tags": [
+    {
+      "name": "Lead Generation"
+    },
+    {
+      "name": "Sales"
+    },
+    {
+      "name": "AI"
+    },
+    {
+      "name": "Apify"
+    }
+  ],
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## AI-Scored Newly Funded US Startup Outbound Pipeline (SEC EDGAR Form D + Apify + OpenAI + Google Sheets + Slack)\n\n### How it works\n\nThis workflow runs on a weekday schedule or manual trigger to find newly funded US startups from SEC EDGAR Form D data via Apify. It applies ICP filters, removes filings already present in a Google Sheets CRM, then loops through new startups and uses OpenAI to score fit and draft outreach. Qualified records are upserted into Google Sheets, and high-value hot leads are additionally posted to Slack before the loop continues.\n\n### Setup steps\n\n- Configure the Apify HTTP request with your Apify API token (`Authorization: Bearer <token>`) to call `iomz/sec-edgar-form-d-mcp` (https://apify.com/iomz/sec-edgar-form-d-mcp).\n- Connect Google Sheets credentials and point both CRM nodes to the correct spreadsheet, worksheet, and key columns for deduplication/upsert.\n- Configure OpenAI credentials for the chat model used by the LLM chain and verify the structured JSON output schema matches the downstream code node.\n- Connect Slack credentials and select the destination channel for hot-lead alerts.\n- Set the workflow timezone and confirm the weekday 9AM schedule, then adjust the ICP filter values in the configuration node as needed.\n\n### Customization\n\nChange daysBack, industryFilter, stateFilter, minOfferingUsd, AI scoring criteria, and the hot-lead routing threshold to match the target customer profile and outbound priorities.",
+        "width": 480,
+        "height": 896
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        -144
+      ],
+      "id": "c1ce9d45-8dab-4b8f-8003-bf88a39335e5",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Start and configure\n\nProvides the scheduled and manual entry points, then sets the ICP and search filters used by the rest of the workflow.",
+        "width": 448,
+        "height": 496,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        16,
+        -112
+      ],
+      "id": "e3f3002c-585c-41ff-a816-13df54ccf10e",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Fetch and dedupe filings\n\nRetrieves recent SEC Form D filings from Apify, filters for operating startups, reads existing CRM filings from Google Sheets, and keeps only new filings for processing.",
+        "width": 832,
+        "height": 480,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        528,
+        -96
+      ],
+      "id": "3d575e0d-3b0f-42de-b8b4-5ca948c9d4f4",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Batch processing control\n\nLoops through each new startup one at a time and provides the completion endpoint when all new startups have been processed.",
+        "width": 240,
+        "height": 592,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        -112
+      ],
+      "id": "881c7158-a69a-4cf9-919c-921d74a76b97",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## AI score and outreach\n\nUses an OpenAI chat model with a structured output parser to evaluate ICP fit and generate outreach content for each startup.",
+        "width": 432,
+        "height": 528,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        -32
+      ],
+      "id": "552c6a51-d8a2-4764-ba9f-f6ddb4508603",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Merge and save CRM\n\nCombines the original filing data with the AI qualification output, then upserts the enriched startup record into the Google Sheets CRM.",
+        "width": 576,
+        "height": 320,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2272,
+        -32
+      ],
+      "id": "7a0f4938-ad0d-4826-bc62-9428d3249c93",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "## Route lead outcome\n\nChecks whether the enriched lead is high-value; hot leads are sent to Slack, while standard leads remain only in the CRM, and both paths return to the batch loop.",
+        "width": 496,
+        "height": 544,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2928,
+        -144
+      ],
+      "id": "e27a10f6-a08f-4626-afb7-d0277684f5b6",
+      "name": "Sticky Note6"
+    },
+    {
+      "id": "node-schedule-trigger",
+      "name": "When Weekday at 9AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        60,
+        40
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "node-manual-trigger",
+      "name": "Manual Start Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        60,
+        220
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "node-set-config",
+      "name": "Set ICP and Filters",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        320,
+        120
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-days",
+              "name": "daysBack",
+              "type": "number",
+              "value": 7
+            },
+            {
+              "id": "cfg-industry",
+              "name": "industryFilter",
+              "type": "string",
+              "value": "Technology"
+            },
+            {
+              "id": "cfg-state",
+              "name": "stateFilter",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "cfg-min-offer",
+              "name": "minOfferingUsd",
+              "type": "number",
+              "value": 500000
+            },
+            {
+              "id": "cfg-max-filings",
+              "name": "maxFilings",
+              "type": "number",
+              "value": 25
+            },
+            {
+              "id": "cfg-hot-score",
+              "name": "hotLeadMinScore",
+              "type": "number",
+              "value": 7
+            },
+            {
+              "id": "cfg-hot-offer",
+              "name": "hotLeadMinOfferingUsd",
+              "type": "number",
+              "value": 2000000
+            },
+            {
+              "id": "cfg-pitch",
+              "name": "yourProductPitch",
+              "type": "string",
+              "value": "We help newly funded B2B tech startups scale cloud infrastructure, security compliance (SOC 2), and product engineering velocity right after closing seed/Series A rounds."
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "node-apify-sec",
+      "name": "Post to SEC Filings API",
+      "type": "n8n-nodes-base.httpRequest",
+      "maxTries": 3,
+      "position": [
+        580,
+        120
+      ],
+      "parameters": {
+        "url": "https://api.apify.com/v2/acts/iomz~sec-edgar-form-d-mcp/run-sync-get-dataset-items",
+        "method": "POST",
+        "options": {
+          "timeout": 120000
+        },
+        "jsonBody": "={{ JSON.stringify({ daysBack: $json.daysBack, newFilingsOnly: true, excludePooledFunds: true, industryFilter: $json.industryFilter, stateFilter: $json.stateFilter, minOfferingUsd: $json.minOfferingUsd, maxFilings: $json.maxFilings }) }}",
+        "sendBody": true,
+        "sendQuery": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "memory",
+              "value": "128"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "node-filter-startups",
+      "name": "Filter by Startup Status",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        940,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": false,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cond-adsh",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              },
+              "leftValue": "={{ $json.accessionNumber }}",
+              "rightValue": ""
+            },
+            {
+              "id": "cond-not-pooled",
+              "operator": {
+                "type": "boolean",
+                "operation": "false"
+              },
+              "leftValue": "={{ $json.isPooledInvestmentFund }}",
+              "rightValue": false
+            },
+            {
+              "id": "cond-min-offer",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              },
+              "leftValue": "={{ Number($json.totalOfferingUsd || 0) }}",
+              "rightValue": "={{ Number($('Set ICP and Filters').first().json.minOfferingUsd || 0) }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "node-read-crm",
+      "name": "Read CRM Data in Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        940,
+        220
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "read",
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Funded Startups"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID"
+        }
+      },
+      "typeVersion": 4.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "node-merge-dedupe",
+      "name": "Merge and Deduplicate Filings",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1220,
+        120
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "joinMode": "keepNonMatches",
+        "combineBy": "combineByFields",
+        "outputDataFrom": "input1",
+        "fieldsToMatchString": "accessionNumber"
+      },
+      "typeVersion": 3.1
+    },
+    {
+      "id": "node-loop-startups",
+      "name": "Process Each New Startup",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1480,
+        120
+      ],
+      "parameters": {
+        "options": {},
+        "batchSize": 1
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "node-done-noop",
+      "name": "Finalize Startup Processing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1480,
+        320
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "node-llm-chain",
+      "name": "AI Scoring and Writing Agent",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        1840,
+        120
+      ],
+      "parameters": {
+        "text": "=You are a B2B revenue operations analyst evaluating newly funded US startups from official SEC EDGAR Form D filings.\n\nOur Offer / ICP Context:\n{{ $('Set ICP and Filters').first().json.yourProductPitch }}\n\nStartup Filing Details:\n- Company: {{ $json.entityName }}\n- Form Type: {{ $json.formType }} (Filed: {{ $json.filingDate }})\n- Industry Group: {{ $json.industryGroup || 'Unknown' }}\n- Entity Type / Year Incorporated: {{ $json.entityType || 'Unknown' }} / {{ $json.yearOfInc || 'Unknown' }}\n- HQ Location: {{ $json.city || 'Unknown' }}, {{ $json.state || 'US' }}\n- Total Offering USD: ${{ $json.totalOfferingUsd || 0 }}\n- Total Amount Sold USD: ${{ $json.totalSoldUsd || 0 }}\n- Investors Count: {{ $json.investorsCount || 'Unknown' }}\n- Revenue Range: {{ $json.revenueRange || 'Undisclosed' }}\n- Security Types: {{ ($json.securityTypes || []).join(', ') || 'Unknown' }}\n- Lead Executive / Director: {{ $json.leadExecutive || 'Unknown' }}\n\nEvaluate this company's ICP fit for our offer on a 1-10 integer scale, estimate its likely funding stage (Pre-Seed, Seed, Series A, Growth, or Other), write a concise 1-sentence business summary, identify the ideal buyer persona title, and craft a sharp 2-sentence cold outreach opener referencing their raise without sounding spammy.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Always return strictly valid JSON matching the requested schema. Be realistic and conservative with ICP scores."
+            }
+          ]
+        },
+        "promptType": "define",
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.4
+    },
+    {
+      "id": "node-openai-chat",
+      "name": "OpenAI GPT-4 Mini Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        1800,
+        340
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "node-output-parser",
+      "name": "Parse Structured JSON",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        2060,
+        340
+      ],
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"icpScore\": 8,\n  \"fundingStage\": \"Seed\",\n  \"companySummary\": \"Early-stage US B2B technology company raising equity capital to expand engineering and GTM.\",\n  \"targetPersona\": \"CTO or VP of Engineering\",\n  \"outreachHook\": \"Congrats on the new Form D financing round. As you scale post-raise, we help technology teams accelerate cloud and SOC 2 readiness without slowing product delivery.\"\n}"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "node-merge-ai",
+      "name": "Merge Filing and AI Data",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2320,
+        120
+      ],
+      "parameters": {
+        "jsCode": "const filing = $('Process Each New Startup').item.json;\nconst cfg = $('Set ICP and Filters').first().json;\nconst rawAi = $input.first().json;\nconst ai = rawAi.output && typeof rawAi.output === 'object' ? rawAi.output : rawAi;\n\nconst icpScore = Number(ai.icpScore || 0);\nconst offeringUsd = Number(filing.totalOfferingUsd || 0);\nconst soldUsd = Number(filing.totalSoldUsd || 0);\nconst isHot =\n  icpScore >= Number(cfg.hotLeadMinScore || 7) ||\n  offeringUsd >= Number(cfg.hotLeadMinOfferingUsd || 2000000);\n\nconst fmtUsd = (n) => (n > 0 ? '$' + n.toLocaleString('en-US') : 'Undisclosed');\n\nreturn [\n  {\n    json: {\n      accessionNumber: filing.accessionNumber || '',\n      cik: filing.cik || '',\n      filingDate: filing.filingDate || '',\n      formType: filing.formType || 'D',\n      entityName: filing.entityName || '',\n      industryGroup: filing.industryGroup || '',\n      location: [filing.city, filing.state].filter(Boolean).join(', '),\n      yearOfInc: filing.yearOfInc || '',\n      totalOfferingUsd: offeringUsd,\n      totalOfferingFormatted: fmtUsd(offeringUsd),\n      totalSoldUsd: soldUsd,\n      totalSoldFormatted: fmtUsd(soldUsd),\n      investorsCount: filing.investorsCount ?? '',\n      securityTypes: Array.isArray(filing.securityTypes) ? filing.securityTypes.join(', ') : '',\n      leadExecutive: filing.leadExecutive || '',\n      icpScore,\n      priorityTier: isHot ? 'HOT' : 'STANDARD',\n      isHotLead: isHot,\n      fundingStage: ai.fundingStage || 'Unknown',\n      targetPersona: ai.targetPersona || '',\n      companySummary: ai.companySummary || '',\n      outreachHook: ai.outreachHook || '',\n      filingUrl: filing.filingUrl || '',\n      processedAt: new Date().toISOString()\n    }\n  }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "node-upsert-crm",
+      "name": "Upsert to Google Sheets CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2700,
+        120
+      ],
+      "parameters": {
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "accessionNumber"
+          ]
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Funded Startups"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "node-if-hot",
+      "name": "If High-Value Lead",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2980,
+        120
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cond-is-hot",
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              },
+              "leftValue": "={{ $('Merge Filing and AI Data').item.json.isHotLead }}",
+              "rightValue": true
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "node-slack-alert",
+      "name": "Post Hot-Lead Alert to Slack",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        3280,
+        20
+      ],
+      "parameters": {
+        "text": "=:rocket: *Hot Funded Startup Alert (SEC Form D)*\n*Company:* {{ $('Merge Filing and AI Data').item.json.entityName }} ({{ $('Merge Filing and AI Data').item.json.location || 'US' }})\n*Industry / Stage:* {{ $('Merge Filing and AI Data').item.json.industryGroup || 'Tech' }} — {{ $('Merge Filing and AI Data').item.json.fundingStage }}\n*Offering / Sold:* {{ $('Merge Filing and AI Data').item.json.totalOfferingFormatted }} offering | {{ $('Merge Filing and AI Data').item.json.totalSoldFormatted }} sold\n*Lead Executive:* {{ $('Merge Filing and AI Data').item.json.leadExecutive || 'See filing' }}\n*AI ICP Score:* {{ $('Merge Filing and AI Data').item.json.icpScore }}/10 | *Target Persona:* {{ $('Merge Filing and AI Data').item.json.targetPersona }}\n\n*Summary:* {{ $('Merge Filing and AI Data').item.json.companySummary }}\n*Suggested Outreach Opener:*\n> {{ $('Merge Filing and AI Data').item.json.outreachHook }}\n\n<{{ $('Merge Filing and AI Data').item.json.filingUrl }}|View Official SEC EDGAR Filing>",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID"
+        },
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "node-archive-standard",
+      "name": "Archive Standard Leads in CRM",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        3280,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "Manual Start Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set ICP and Filters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Weekday at 9AM": {
+      "main": [
+        [
+          {
+            "node": "Set ICP and Filters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge and Deduplicate Filings": {
+      "main": [
+        [
+          {
+            "node": "Process Each New Startup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Each New Startup": {
+      "main": [
+        [
+          {
+            "node": "Finalize Startup Processing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Scoring and Writing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set ICP and Filters": {
+      "main": [
+        [
+          {
+            "node": "Post to SEC Filings API",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read CRM Data in Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter by Startup Status": {
+      "main": [
+        [
+          {
+            "node": "Merge and Deduplicate Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read CRM Data in Sheets": {
+      "main": [
+        [
+          {
+            "node": "Merge and Deduplicate Filings",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "If High-Value Lead": {
+      "main": [
+        [
+          {
+            "node": "Post Hot-Lead Alert to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Archive Standard Leads in CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Hot-Lead Alert to Slack": {
+      "main": [
+        [
+          {
+            "node": "Process Each New Startup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Structured JSON": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Scoring and Writing Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive Standard Leads in CRM": {
+      "main": [
+        [
+          {
+            "node": "Process Each New Startup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Scoring and Writing Agent": {
+      "main": [
+        [
+          {
+            "node": "Merge Filing and AI Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4 Mini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Scoring and Writing Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to SEC Filings API": {
+      "main": [
+        [
+          {
+            "node": "Filter by Startup Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Filing and AI Data": {
+      "main": [
+        [
+          {
+            "node": "Upsert to Google Sheets CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert to Google Sheets CRM": {
+      "main": [
+        [
+          {
+            "node": "If High-Value Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
