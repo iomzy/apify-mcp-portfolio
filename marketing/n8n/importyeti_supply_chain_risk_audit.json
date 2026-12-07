@@ -1,0 +1,766 @@
+{
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "name": "Interactive Supply-Chain Risk & Competitor Factory Audit with ImportYeti, Apify and OpenAI",
+  "tags": [
+    {
+      "name": "AI"
+    },
+    {
+      "name": "Apify"
+    },
+    {
+      "name": "Market Research"
+    },
+    {
+      "name": "Operations"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "0f78e2d5-c78c-50e6-876e-e457bc83aca2",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -600,
+        -180
+      ],
+      "parameters": {
+        "width": 520,
+        "height": 1060,
+        "content": "## Interactive Supply-Chain Concentration & Competitor Factory Audit (ImportYeti + Apify + OpenAI + Gmail + Sheets + Slack)\n\n### How it works\n1. **Interactive Web Form (`Form Trigger`)** collects a target US importer slug (e.g. `patagonia`), an optional competitor slug (e.g. `allbirds`), a country-concentration risk threshold (%), recipient email, and a custom strategic question.\n2. **Parallel Live Customs Extraction:** Fetches verified US CBP ocean-freight supplier tables, HS/HTS product codes, and recent Bills of Lading for both brands via Apify (`iomz/importyeti-suppliers-mcp`, 256 MB RAM).\n3. **Deterministic Risk Analytics (`Code`):** Computes country shipment concentration %, **Herfindahl-Hirschman Index (HHI)** scores for both country and supplier dependency, top-3 supplier share, shared overseas factories between both brands, and overlapping HS product codes.\n4. **AI Supply-Chain Strategist (`OpenAI + Structured Output Parser`):** Turns the computed metrics into a structured risk audit covering geopolitical/tariff vulnerabilities, shared factory leverage, and concrete diversification steps.\n5. **Multi-Channel Delivery:** Generates a styled HTML executive report + downloadable **CSV supplier breakdown attachment** sent via Gmail, logs KPIs to Google Sheets, and escalates to Slack when concentration breaches your threshold.\n\n### Setup steps\n- **Apify API Credential:** Create an `HTTP Header Auth` credential with Header Name `Authorization` and Value `Bearer <YOUR_APIFY_TOKEN>` for `iomz/importyeti-suppliers-mcp` (https://apify.com/iomz/importyeti-suppliers-mcp).\n- **OpenAI Credential:** Connect your OpenAI API key to the `OpenAI GPT-4o Mini` chat model node.\n- **Gmail Credential:** Connect Gmail OAuth2 on `Email Executive Audit & CSV`.\n- **Google Sheets Credential:** Connect Google Sheets OAuth2 and replace `REPLACE_WITH_YOUR_GOOGLE_SHEET_ID` with your spreadsheet ID (tab `Supply Chain Audits`).\n- **Slack Credential:** Connect Slack and replace `REPLACE_WITH_SLACK_CHANNEL_ID` for critical concentration escalations.\n\n### Customization\n- Adjust `maxSuppliersPerCompany` (up to 50) or `maxHsCodes` (up to 25) in the Apify HTTP nodes.\n- Tune the HHI thresholds (`2500+` = high concentration, `1500-2499` = moderate) inside `Compute HHI Risk & Factory Overlap`."
+      }
+    },
+    {
+      "id": "96f25418-b63b-53ad-a481-0acf559e2dc7",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -140
+      ],
+      "parameters": {
+        "width": 520,
+        "height": 420,
+        "color": 7,
+        "content": "## 1. Intake & Slug Validation\n\nCaptures target brand, optional competitor, concentration threshold, and recipient email from the interactive n8n Form, then normalizes ImportYeti URLs/slugs."
+      }
+    },
+    {
+      "id": "6df57c64-0791-5ad7-a57e-5c6153d2be3f",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        -160
+      ],
+      "parameters": {
+        "width": 980,
+        "height": 680,
+        "color": 7,
+        "content": "## 2. Parallel ImportYeti Customs Extraction\n\nFetches the primary brand's supplier graph via Apify while conditionally running a parallel lookup for the optional competitor brand, then merges both profiles cleanly."
+      }
+    },
+    {
+      "id": "e7df1156-dd00-569d-bce4-c2d0aa82f9bb",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        -140
+      ],
+      "parameters": {
+        "width": 780,
+        "height": 640,
+        "color": 7,
+        "content": "## 3. Deterministic Risk Math & AI Strategist\n\nCalculates HHI country/supplier concentration scores, shared overseas factories, and HS code overlap in JavaScript before invoking OpenAI with a strict JSON output schema."
+      }
+    },
+    {
+      "id": "5e766cdc-d228-55bb-9c52-0e5e47552939",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2440,
+        -160
+      ],
+      "parameters": {
+        "width": 1100,
+        "height": 780,
+        "color": 7,
+        "content": "## 4. Report Packaging, CSV Export & Risk Routing\n\nCompiles an executive HTML report, exports all extracted suppliers to a CSV file attachment for Gmail delivery, logs the audit KPIs to Google Sheets, and triggers a Slack alert if concentration exceeds threshold."
+      }
+    },
+    {
+      "id": "cf07f74f-54e5-5a8b-9da5-cf45d881ab8a",
+      "name": "Supply-Chain Audit Intake Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        40,
+        40
+      ],
+      "webhookId": "dc9989fc-7b74-591c-9a34-00938de0a6a7",
+      "parameters": {
+        "formTitle": "US Importer Supply-Chain Risk & Competitor Factory Audit",
+        "formDescription": "Enter a US brand's ImportYeti slug (e.g. patagonia) and an optional competitor (e.g. allbirds) to compute country/supplier HHI concentration, detect shared overseas factories, and receive an AI executive brief with CSV export.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Target Brand (ImportYeti Slug or URL)",
+              "placeholder": "patagonia",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Competitor Brand (Optional Slug or URL)",
+              "placeholder": "allbirds",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Country Concentration Alert Threshold (%)",
+              "fieldType": "number",
+              "placeholder": "60",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Recipient Email",
+              "fieldType": "email",
+              "placeholder": "Enter recipient email address",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Strategic Focus Question (Optional)",
+              "fieldType": "textarea",
+              "placeholder": "Highlight tariff exposure, single-country reliance, shared factories, and nearshoring opportunities.",
+              "requiredField": false
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Run Supply-Chain Audit",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Your ImportYeti supply-chain risk audit is running. The executive HTML brief and supplier CSV will arrive in your inbox shortly."
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "0b0dbef6-73ed-5015-a29b-a67bebeb89dc",
+      "name": "Normalize & Validate Audit Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        40
+      ],
+      "parameters": {
+        "jsCode": "const raw = $input.first().json || {};\nfunction toSlug(val) {\n  let s = String(val || '').trim();\n  if (!s) return '';\n  if (s.includes('importyeti.com')) {\n    const m = s.match(/\\/company\\/([^\\/?#]+)/i);\n    if (m && m[1]) s = m[1];\n  }\n  return s.replace(/^\\/+|\\/+$/g, '').toLowerCase().replace(/\\s+/g, '-');\n}\nconst targetSlug = toSlug(raw['Target Brand (ImportYeti Slug or URL)'] || raw.targetSlug || 'patagonia');\nconst competitorSlug = toSlug(raw['Competitor Brand (Optional Slug or URL)'] || raw.competitorSlug || '');\nconst thresholdRaw = Number(raw['Country Concentration Alert Threshold (%)'] || raw.alertThresholdPct || 60);\nconst alertThresholdPct = Number.isFinite(thresholdRaw) ? Math.max(10, Math.min(100, thresholdRaw)) : 60;\nconst recipientEmail = String(raw['Recipient Email'] || raw.recipientEmail || '').trim();\nconst focusQuestion = String(raw['Strategic Focus Question (Optional)'] || raw.focusQuestion || 'Evaluate tariff exposure, single-country dependency, shared competitor factories, and practical diversification steps.').trim();\nconst nowIso = new Date().toISOString();\nconst auditId = `${targetSlug}${competitorSlug ? '-vs-' + competitorSlug : ''}-${nowIso.slice(0, 10)}`;\nreturn [{\n  json: {\n    auditId,\n    targetSlug,\n    competitorSlug,\n    hasCompetitor: Boolean(competitorSlug && competitorSlug !== targetSlug),\n    alertThresholdPct,\n    recipientEmail,\n    focusQuestion,\n    requestedAt: nowIso\n  }\n}];"
+      }
+    },
+    {
+      "id": "ef4b1c54-74d6-5156-b7b1-0ef8f6831b2b",
+      "name": "Fetch Target Brand Suppliers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        -20
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/iomz~importyeti-suppliers-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "memory",
+              "value": "256"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ companySlugs: [$json.targetSlug], maxSuppliersPerCompany: 40, maxRecentBols: 15, maxHsCodes: 15 }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "59890ec5-0770-52b8-be0c-10bdb4a47869",
+      "name": "Has Competitor Brand?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        220
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ca1d74cf-79e4-57a4-9168-2127acdccaa2",
+              "leftValue": "={{ $json.hasCompetitor }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3872a45d-68b7-5de4-ba9e-5d06adcb540a",
+      "name": "Fetch Competitor Brand Suppliers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        140
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/iomz~importyeti-suppliers-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "memory",
+              "value": "256"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ companySlugs: [$json.competitorSlug], maxSuppliersPerCompany: 40, maxRecentBols: 10, maxHsCodes: 15 }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "2d999309-d1df-5cb2-9cc8-563314684f5b",
+      "name": "Skip Competitor Lookup",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        940,
+        340
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "174e88ea-e891-5d1c-a3d3-c459db665558",
+              "name": "isEmptyBaseline",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "481ca752-b5cc-5fce-ae8e-f8ee84b0c712",
+              "name": "companySlug",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "01eeee29-4ddd-5574-a53b-5733ad7ecd0b",
+      "name": "Combine Target & Competitor Profiles",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        1280,
+        60
+      ],
+      "parameters": {
+        "mode": "append"
+      }
+    },
+    {
+      "id": "3feb33c9-15ac-54b1-9353-698f7ca87378",
+      "name": "Compute HHI Risk & Factory Overlap",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1660,
+        60
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $('Normalize & Validate Audit Input').first().json;\nconst items = $input.all().map((x) => x.json || {});\n\nconst target = items.find((p) => (p.companySlug || '').toLowerCase() === cfg.targetSlug) || items.find((p) => !p.isEmptyBaseline && p.companyName) || {};\nconst competitor = cfg.hasCompetitor\n  ? (items.find((p) => (p.companySlug || '').toLowerCase() === cfg.competitorSlug) || items.find((p) => p !== target && !p.isEmptyBaseline && p.companyName) || null)\n  : null;\n\nfunction normName(s) {\n  return String(s || '')\n    .toLowerCase()\n    .replace(/\\b(co|ltd|limited|inc|corp|corporation|llc|pte|gmbh|s\\.a\\.|pvt|mfg|manufacturing|industrial|trading|international)\\b/g, '')\n    .replace(/[^a-z0-9]+/g, ' ')\n    .trim();\n}\n\nfunction analyzeProfile(profile) {\n  const suppliers = Array.isArray(profile?.suppliers) ? profile.suppliers : [];\n  const hsCodes = Array.isArray(profile?.topHsCodes) ? profile.topHsCodes : [];\n  const totalWeight = suppliers.reduce((acc, s) => acc + Number(s.shipmentPct || s.totalShipments || 0), 0) || 1;\n  const usePct = suppliers.some((s) => Number(s.shipmentPct || 0) > 0);\n\n  const byCountry = {};\n  const normalizedSuppliers = suppliers.map((s) => {\n    const share = usePct\n      ? Number(s.shipmentPct || 0)\n      : Number(((Number(s.totalShipments || 0) / totalWeight) * 100).toFixed(2));\n    const country = s.country || s.countryCode || 'Unknown';\n    byCountry[country] = (byCountry[country] || 0) + share;\n    return {\n      name: s.name || 'Unknown Supplier',\n      normKey: normName(s.name),\n      country,\n      location: s.location || '',\n      shipments12m: Number(s.shipments12m || 0),\n      totalShipments: Number(s.totalShipments || 0),\n      shipmentPct: Number(share.toFixed(2))\n    };\n  });\n\n  const countrySum = Object.values(byCountry).reduce((a, b) => a + b, 0) || 1;\n  const countryExposure = Object.entries(byCountry)\n    .map(([country, rawShare]) => ({\n      country,\n      sharePct: Number(((rawShare / countrySum) * 100).toFixed(1))\n    }))\n    .sort((a, b) => b.sharePct - a.sharePct);\n\n  const countryHhi = Math.round(countryExposure.reduce((acc, c) => acc + c.sharePct * c.sharePct, 0));\n  const supplierSum = normalizedSuppliers.reduce((acc, s) => acc + s.shipmentPct, 0) || 1;\n  const supplierHhi = Math.round(\n    normalizedSuppliers.reduce((acc, s) => {\n      const pct = (s.shipmentPct / supplierSum) * 100;\n      return acc + pct * pct;\n    }, 0)\n  );\n\n  const top3Share = Number(\n    normalizedSuppliers.slice(0, 3).reduce((acc, s) => acc + s.shipmentPct, 0).toFixed(1)\n  );\n\n  return {\n    companySlug: profile?.companySlug || '',\n    companyName: profile?.companyName || profile?.companySlug || 'Not Found',\n    address: profile?.address || '',\n    website: profile?.website || '',\n    sourceUrl: profile?.sourceUrl || '',\n    totalShipments: Number(profile?.totalShipments || 0),\n    shipments12m: Number(profile?.shipments12m || 0),\n    estTotalShippingCostUsd: profile?.estTotalShippingCostUsd ?? null,\n    suppliersCount: normalizedSuppliers.length,\n    countryCount: countryExposure.length,\n    topCountry: countryExposure[0]?.country || 'Unknown',\n    topCountrySharePct: countryExposure[0]?.sharePct || 0,\n    topSupplierName: normalizedSuppliers[0]?.name || 'None',\n    topSupplierSharePct: normalizedSuppliers[0]?.shipmentPct || 0,\n    top3SuppliersSharePct: top3Share,\n    countryHhi,\n    supplierHhi,\n    countryExposure: countryExposure.slice(0, 8),\n    suppliers: normalizedSuppliers,\n    topHsCodes: hsCodes.slice(0, 10)\n  };\n}\n\nconst tStats = analyzeProfile(target);\nconst cStats = competitor ? analyzeProfile(competitor) : null;\n\nconst compMap = new Map();\nif (cStats) {\n  for (const s of cStats.suppliers) {\n    if (s.normKey.length >= 4) compMap.set(s.normKey, s);\n  }\n}\n\nconst sharedSuppliers = [];\nconst sharedKeys = new Set();\nfor (const s of tStats.suppliers) {\n  if (s.normKey.length >= 4 && compMap.has(s.normKey)) {\n    const match = compMap.get(s.normKey);\n    sharedKeys.add(s.normKey);\n    sharedSuppliers.push({\n      supplierName: s.name,\n      country: s.country,\n      targetSharePct: s.shipmentPct,\n      competitorSharePct: match.shipmentPct,\n      targetShipments12m: s.shipments12m,\n      competitorShipments12m: match.shipments12m\n    });\n  }\n}\n\nconst compHsSet = new Set((cStats?.topHsCodes || []).map((h) => String(h.hsCode || '').slice(0, 4)).filter(Boolean));\nconst sharedHsCodes = (tStats.topHsCodes || [])\n  .filter((h) => compHsSet.has(String(h.hsCode || '').slice(0, 4)))\n  .map((h) => ({ hsCode: h.hsCode, description: h.description }));\n\nlet riskTier = 'DIVERSIFIED';\nif (tStats.topCountrySharePct >= cfg.alertThresholdPct || tStats.countryHhi >= 4000 || tStats.topSupplierSharePct >= 40) {\n  riskTier = 'CRITICAL';\n} else if (tStats.topCountrySharePct >= cfg.alertThresholdPct * 0.75 || tStats.countryHhi >= 2500 || tStats.top3SuppliersSharePct >= 60) {\n  riskTier = 'ELEVATED';\n}\n\nconst isHighRisk = riskTier === 'CRITICAL' || tStats.topCountrySharePct >= cfg.alertThresholdPct;\n\nreturn [{\n  json: {\n    auditId: cfg.auditId,\n    requestedAt: cfg.requestedAt,\n    recipientEmail: cfg.recipientEmail,\n    alertThresholdPct: cfg.alertThresholdPct,\n    focusQuestion: cfg.focusQuestion,\n    hasCompetitor: Boolean(cStats),\n    riskTier,\n    isHighRisk,\n    csvFileName: `${cfg.auditId}-suppliers.csv`,\n    target: tStats,\n    competitor: cStats,\n    sharedSuppliersCount: sharedSuppliers.length,\n    sharedSuppliers,\n    sharedHsCodesCount: sharedHsCodes.length,\n    sharedHsCodes,\n    sharedNormKeys: Array.from(sharedKeys)\n  }\n}];"
+      }
+    },
+    {
+      "id": "207a7340-029b-5fec-9ef4-8566a31aa2ac",
+      "name": "AI Supply-Chain Risk Strategist",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        1980,
+        60
+      ],
+      "parameters": {
+        "promptType": "define",
+        "hasOutputParser": true,
+        "text": "=You are a senior global supply-chain and trade-compliance strategist writing an executive due-diligence brief based strictly on verified US CBP ocean-freight customs data extracted from ImportYeti.\n\nUser Strategic Focus Question:\n{{ $json.focusQuestion }}\n\nDeterministic Audit Metrics:\n- Risk Tier: {{ $json.riskTier }} (Alert Threshold: {{ $json.alertThresholdPct }}%)\n- Target Brand: {{ $json.target.companyName }} ({{ $json.target.sourceUrl }})\n- Total Sea Shipments / Last 12m: {{ $json.target.totalShipments }} / {{ $json.target.shipments12m }}\n- Top Country Exposure: {{ $json.target.topCountry }} at {{ $json.target.topCountrySharePct }}% (Country HHI: {{ $json.target.countryHhi }} / 10000; >2500 = highly concentrated)\n- Top Supplier: {{ $json.target.topSupplierName }} at {{ $json.target.topSupplierSharePct }}% (Top 3 Combined: {{ $json.target.top3SuppliersSharePct }}%, Supplier HHI: {{ $json.target.supplierHhi }})\n- Country Breakdown: {{ JSON.stringify($json.target.countryExposure) }}\n- Top 5 Suppliers: {{ JSON.stringify($json.target.suppliers.slice(0, 5)) }}\n- Top 5 HS Codes: {{ JSON.stringify($json.target.topHsCodes.slice(0, 5)) }}\n- Competitor Compared: {{ $json.hasCompetitor ? $json.competitor.companyName + ' (Top Country: ' + $json.competitor.topCountry + ' ' + $json.competitor.topCountrySharePct + '%, Country HHI: ' + $json.competitor.countryHhi + ')' : 'None provided' }}\n- Shared Overseas Factories Detected ({{ $json.sharedSuppliersCount }}): {{ JSON.stringify($json.sharedSuppliers) }}\n- Shared HS Product Categories ({{ $json.sharedHsCodesCount }}): {{ JSON.stringify($json.sharedHsCodes) }}\n\nProduce a concise, actionable executive supply-chain risk audit strictly matching the JSON output schema. Cite exact numbers and countries from the metrics above without inventing unverified facts.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Return strictly valid JSON matching the structured output schema. Ground every claim in the deterministic customs metrics supplied."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b1a5ef9b-cf0e-5ab5-b796-f543d5faa2fd",
+      "name": "OpenAI GPT-4o Mini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1940,
+        300
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      }
+    },
+    {
+      "id": "667d450f-8647-5328-8eb5-102e604ae475",
+      "name": "Parse Structured Risk Audit",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        2180,
+        300
+      ],
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"executiveSummary\": \"Target brand relies heavily on Vietnam (48%) and China (24%) across 25 active ocean-freight factories, resulting in an elevated country HHI of 3120.\",\n  \"geopoliticalTariffRisks\": [\n    \"High exposure to Section 301 / reciprocal tariff shifts on footwear and apparel HS codes sourced from China and Vietnam.\",\n    \"Single-factory bottleneck: top manufacturer represents 18.4% of total ocean freight shipments.\"\n  ],\n  \"sharedFactoryAnalysis\": \"Two factories overlap with the benchmarked competitor, signaling proven export capacity but shared lead-time contention during peak Q3 shipping.\",\n  \"diversificationActions\": [\n    \"Qualify dual-source suppliers in Mexico or Central America for top HS 6404 / 6201 volume lines to reduce trans-Pacific lead time.\",\n    \"Cap single-supplier share below 15% on next annual RFQ cycle.\"\n  ],\n  \"competitorBenchmarkVerdict\": \"Competitor exhibits lower country concentration (HHI 2480 vs 3120) due to stronger Southeast Asia diversification.\",\n  \"recommendedFollowUps\": [\n    \"Audit Q3 Bills of Lading to verify whether China volume is declining year-over-year.\",\n    \"Request factory capacity and compliance certifications from top 3 secondary suppliers.\"\n  ]\n}"
+      }
+    },
+    {
+      "id": "f4306ebf-47c5-5ff6-b7f3-02598395fa15",
+      "name": "Build Executive HTML Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2500,
+        60
+      ],
+      "parameters": {
+        "jsCode": "const metrics = $('Compute HHI Risk & Factory Overlap').first().json;\nconst rawAi = $input.first().json || {};\nconst ai = rawAi.output && typeof rawAi.output === 'object' ? rawAi.output : rawAi;\nconst t = metrics.target;\nconst c = metrics.competitor;\n\nconst esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst badgeColor = metrics.riskTier === 'CRITICAL' ? '#dc2626' : (metrics.riskTier === 'ELEVATED' ? '#d97706' : '#059669');\n\nconst countryRows = (t.countryExposure || []).map((row) => `\n  <tr>\n    <td style=\"padding:8px 10px;border-bottom:1px solid #e5e7eb;\">${esc(row.country)}</td>\n    <td style=\"padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:600;\">${row.sharePct}%</td>\n    <td style=\"padding:8px 10px;border-bottom:1px solid #e5e7eb;width:45%;\">\n      <div style=\"background:#f3f4f6;border-radius:4px;height:10px;width:100%;\">\n        <div style=\"background:${badgeColor};border-radius:4px;height:10px;width:${Math.min(100, row.sharePct)}%;\"></div>\n      </div>\n    </td>\n  </tr>`).join('');\n\nconst supplierRows = (t.suppliers || []).slice(0, 10).map((s) => `\n  <tr>\n    <td style=\"padding:7px 10px;border-bottom:1px solid #e5e7eb;\">${esc(s.name)}</td>\n    <td style=\"padding:7px 10px;border-bottom:1px solid #e5e7eb;\">${esc(s.country)}</td>\n    <td style=\"padding:7px 10px;border-bottom:1px solid #e5e7eb;text-align:right;\">${s.shipments12m}</td>\n    <td style=\"padding:7px 10px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:600;\">${s.shipmentPct}%</td>\n  </tr>`).join('');\n\nconst sharedSection = metrics.sharedSuppliersCount > 0\n  ? `<h3 style=\"margin:24px 0 8px;\">Shared Overseas Factories (${metrics.sharedSuppliersCount})</h3><ul>` +\n    metrics.sharedSuppliers.map((s) => `<li><strong>${esc(s.supplierName)}</strong> (${esc(s.country)}) \u2014 ${esc(t.companyName)}: ${s.targetSharePct}% | ${esc(c?.companyName || 'Competitor')}: ${s.competitorSharePct}%</li>`).join('') +\n    `</ul>`\n  : '';\n\nconst listHtml = (arr) => '<ul>' + (Array.isArray(arr) ? arr : []).map((x) => `<li style=\"margin-bottom:6px;\">${esc(x)}</li>`).join('') + '</ul>';\n\nconst reportHtml = `<!DOCTYPE html><html><body style=\"font-family:Arial,sans-serif;color:#111827;max-width:760px;margin:0 auto;padding:24px;line-height:1.5;\">\n  <div style=\"border-bottom:2px solid #111827;padding-bottom:12px;margin-bottom:20px;\">\n    <span style=\"display:inline-block;background:${badgeColor};color:#ffffff;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:0.5px;\">${esc(metrics.riskTier)} CONCENTRATION RISK</span>\n    <h1 style=\"margin:10px 0 4px;font-size:22px;\">Supply-Chain Risk Audit: ${esc(t.companyName)}${c ? ' vs ' + esc(c.companyName) : ''}</h1>\n    <p style=\"margin:0;color:#6b7280;font-size:13px;\">Audit ID: ${esc(metrics.auditId)} | Alert Threshold: ${metrics.alertThresholdPct}% | Source: US CBP via ImportYeti</p>\n  </div>\n  <p style=\"background:#f9fafb;border-left:4px solid ${badgeColor};padding:12px 16px;margin:0 0 20px;\">${esc(ai.executiveSummary || '')}</p>\n  <table style=\"width:100%;border-collapse:collapse;margin-bottom:20px;\">\n    <tr>\n      <td style=\"background:#f3f4f6;padding:12px;border-radius:6px;width:25%;\"><div style=\"font-size:11px;color:#6b7280;\">TOP COUNTRY</div><div style=\"font-size:18px;font-weight:700;\">${esc(t.topCountry)} (${t.topCountrySharePct}%)</div></td>\n      <td style=\"width:2%;\"></td>\n      <td style=\"background:#f3f4f6;padding:12px;border-radius:6px;width:23%;\"><div style=\"font-size:11px;color:#6b7280;\">COUNTRY HHI</div><div style=\"font-size:18px;font-weight:700;\">${t.countryHhi}</div></td>\n      <td style=\"width:2%;\"></td>\n      <td style=\"background:#f3f4f6;padding:12px;border-radius:6px;width:23%;\"><div style=\"font-size:11px;color:#6b7280;\">TOP 3 FACTORIES</div><div style=\"font-size:18px;font-weight:700;\">${t.top3SuppliersSharePct}%</div></td>\n      <td style=\"width:2%;\"></td>\n      <td style=\"background:#f3f4f6;padding:12px;border-radius:6px;width:23%;\"><div style=\"font-size:11px;color:#6b7280;\">12M SHIPMENTS</div><div style=\"font-size:18px;font-weight:700;\">${t.shipments12m.toLocaleString('en-US')}</div></td>\n    </tr>\n  </table>\n  <h3 style=\"margin:20px 0 8px;\">Country Exposure Breakdown</h3>\n  <table style=\"width:100%;border-collapse:collapse;font-size:13px;\">${countryRows}</table>\n  <h3 style=\"margin:24px 0 8px;\">Top 10 Overseas Suppliers</h3>\n  <table style=\"width:100%;border-collapse:collapse;font-size:13px;\">\n    <thead><tr style=\"background:#f9fafb;text-align:left;\"><th style=\"padding:8px 10px;\">Supplier</th><th style=\"padding:8px 10px;\">Country</th><th style=\"padding:8px 10px;text-align:right;\">12m Shipments</th><th style=\"padding:8px 10px;text-align:right;\">Share</th></tr></thead>\n    <tbody>${supplierRows}</tbody>\n  </table>\n  ${sharedSection}\n  <h3 style=\"margin:24px 0 8px;\">Key Geopolitical &amp; Tariff Risks</h3>\n  ${listHtml(ai.geopoliticalTariffRisks)}\n  <h3 style=\"margin:20px 0 8px;\">Recommended Diversification Actions</h3>\n  ${listHtml(ai.diversificationActions)}\n  ${c ? `<h3 style=\"margin:20px 0 8px;\">Competitor Benchmark Verdict</h3><p>${esc(ai.competitorBenchmarkVerdict || '')}</p><p>${esc(ai.sharedFactoryAnalysis || '')}</p>` : ''}\n  <p style=\"margin-top:24px;font-size:12px;color:#6b7280;\">Full supplier table attached as CSV (${esc(metrics.csvFileName)}). Powered by ImportYeti Customs Extractor (iomz/importyeti-suppliers-mcp).</p>\n</body></html>`;\n\nreturn [{\n  json: {\n    auditId: metrics.auditId,\n    requestedAt: metrics.requestedAt,\n    recipientEmail: metrics.recipientEmail,\n    emailSubject: `[${metrics.riskTier}] Supply-Chain Risk Audit: ${t.companyName}${c ? ' vs ' + c.companyName : ''} (${t.topCountry} ${t.topCountrySharePct}%)`,\n    csvFileName: metrics.csvFileName,\n    riskTier: metrics.riskTier,\n    isHighRisk: metrics.isHighRisk,\n    alertThresholdPct: metrics.alertThresholdPct,\n    targetCompany: t.companyName,\n    competitorCompany: c ? c.companyName : 'None',\n    topCountry: t.topCountry,\n    topCountrySharePct: t.topCountrySharePct,\n    countryHhi: t.countryHhi,\n    supplierHhi: t.supplierHhi,\n    top3SuppliersSharePct: t.top3SuppliersSharePct,\n    shipments12m: t.shipments12m,\n    totalShipments: t.totalShipments,\n    suppliersAnalyzed: t.suppliersCount,\n    sharedSuppliersCount: metrics.sharedSuppliersCount,\n    sharedHsCodesCount: metrics.sharedHsCodesCount,\n    executiveSummary: ai.executiveSummary || '',\n    topRecommendation: (ai.diversificationActions || [])[0] || '',\n    sourceUrl: t.sourceUrl,\n    reportHtml\n  }\n}];"
+      }
+    },
+    {
+      "id": "f0249f01-f91a-5f73-8b97-702b42591950",
+      "name": "Prepare Supplier CSV Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2800,
+        -60
+      ],
+      "parameters": {
+        "jsCode": "const metrics = $('Compute HHI Risk & Factory Overlap').first().json;\nconst sharedSet = new Set(metrics.sharedNormKeys || []);\nconst rows = [];\n\nfor (const s of (metrics.target?.suppliers || [])) {\n  rows.push({\n    json: {\n      auditId: metrics.auditId,\n      brandRole: 'Target',\n      brandName: metrics.target.companyName,\n      supplierName: s.name,\n      country: s.country,\n      location: s.location,\n      shipments12m: s.shipments12m,\n      totalShipments: s.totalShipments,\n      shipmentPct: s.shipmentPct,\n      sharedWithCompetitor: sharedSet.has(s.normKey)\n    }\n  });\n}\n\nif (metrics.competitor) {\n  for (const s of (metrics.competitor.suppliers || [])) {\n    rows.push({\n      json: {\n        auditId: metrics.auditId,\n        brandRole: 'Competitor',\n        brandName: metrics.competitor.companyName,\n        supplierName: s.name,\n        country: s.country,\n        location: s.location,\n        shipments12m: s.shipments12m,\n        totalShipments: s.totalShipments,\n        shipmentPct: s.shipmentPct,\n        sharedWithCompetitor: sharedSet.has(s.normKey)\n      }\n    });\n  }\n}\n\nif (rows.length === 0) {\n  rows.push({ json: { auditId: metrics.auditId, brandRole: 'Target', brandName: metrics.target?.companyName || 'Unknown', supplierName: 'No supplier rows returned', country: '', location: '', shipments12m: 0, totalShipments: 0, shipmentPct: 0, sharedWithCompetitor: false } });\n}\nreturn rows;"
+      }
+    },
+    {
+      "id": "ccc588c7-9b82-5eb7-847d-e90d2d676988",
+      "name": "Convert Suppliers to CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3040,
+        -60
+      ],
+      "parameters": {
+        "operation": "toCsv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "={{ $('Build Executive HTML Report').first().json.csvFileName }}",
+          "headerRow": true
+        }
+      }
+    },
+    {
+      "id": "cded4339-2525-5eda-8b1f-b596aaf32ff6",
+      "name": "Email Executive Audit & CSV",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3300,
+        -60
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Build Executive HTML Report').first().json.recipientEmail }}",
+        "subject": "={{ $('Build Executive HTML Report').first().json.emailSubject }}",
+        "emailType": "html",
+        "message": "={{ $('Build Executive HTML Report').first().json.reportHtml }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "9c6e5207-0f05-5575-8c07-2478a3dca363",
+      "name": "Log Audit KPIs to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2800,
+        160
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Supply Chain Audits"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "auditId"
+          ],
+          "value": {
+            "auditId": "={{ $json.auditId }}",
+            "requestedAt": "={{ $json.requestedAt }}",
+            "targetCompany": "={{ $json.targetCompany }}",
+            "competitorCompany": "={{ $json.competitorCompany }}",
+            "riskTier": "={{ $json.riskTier }}",
+            "topCountry": "={{ $json.topCountry }}",
+            "topCountrySharePct": "={{ $json.topCountrySharePct }}",
+            "countryHhi": "={{ $json.countryHhi }}",
+            "supplierHhi": "={{ $json.supplierHhi }}",
+            "top3SuppliersSharePct": "={{ $json.top3SuppliersSharePct }}",
+            "shipments12m": "={{ $json.shipments12m }}",
+            "sharedSuppliersCount": "={{ $json.sharedSuppliersCount }}",
+            "executiveSummary": "={{ $json.executiveSummary }}",
+            "topRecommendation": "={{ $json.topRecommendation }}",
+            "sourceUrl": "={{ $json.sourceUrl }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "40e7067c-05a2-5344-98d5-1d3bc767068e",
+      "name": "If High Concentration Risk",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2800,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "f8a1ce2a-03ad-5457-bf0e-b976e88e0a80",
+              "leftValue": "={{ $json.isHighRisk }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "611b8678-075d-522b-acd5-ea60dfd2a4bf",
+      "name": "Escalate Critical Risk to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3160,
+        300
+      ],
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID"
+        },
+        "text": "=:warning: *Supply-Chain Concentration Alert ({{ $json.riskTier }})*\n*Target Brand:* {{ $json.targetCompany }} (vs {{ $json.competitorCompany }})\n*Top Country Exposure:* {{ $json.topCountry }} \u2014 *{{ $json.topCountrySharePct }}%* (Alert Threshold: {{ $json.alertThresholdPct }}%)\n*Country HHI:* {{ $json.countryHhi }} | *Top 3 Factories Share:* {{ $json.top3SuppliersSharePct }}% | *Shared Competitor Factories:* {{ $json.sharedSuppliersCount }}\n\n*Executive Summary:* {{ $json.executiveSummary }}\n*Top Action:* {{ $json.topRecommendation }}\n\n<{{ $json.sourceUrl }}|Inspect Importer on ImportYeti>",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "dd12f33c-b08d-5782-b1a5-256541f734da",
+      "name": "Within Risk Tolerance",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3160,
+        480
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Supply-Chain Audit Intake Form": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Validate Audit Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize & Validate Audit Input": {
+      "main": [
+        [
+          {
+            "node": "Fetch Target Brand Suppliers",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Has Competitor Brand?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Target Brand Suppliers": {
+      "main": [
+        [
+          {
+            "node": "Combine Target & Competitor Profiles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Competitor Brand?": {
+      "main": [
+        [
+          {
+            "node": "Fetch Competitor Brand Suppliers",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip Competitor Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Competitor Brand Suppliers": {
+      "main": [
+        [
+          {
+            "node": "Combine Target & Competitor Profiles",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Skip Competitor Lookup": {
+      "main": [
+        [
+          {
+            "node": "Combine Target & Competitor Profiles",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combine Target & Competitor Profiles": {
+      "main": [
+        [
+          {
+            "node": "Compute HHI Risk & Factory Overlap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute HHI Risk & Factory Overlap": {
+      "main": [
+        [
+          {
+            "node": "AI Supply-Chain Risk Strategist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4o Mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Supply-Chain Risk Strategist",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Structured Risk Audit": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Supply-Chain Risk Strategist",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Supply-Chain Risk Strategist": {
+      "main": [
+        [
+          {
+            "node": "Build Executive HTML Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Executive HTML Report": {
+      "main": [
+        [
+          {
+            "node": "Prepare Supplier CSV Rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log Audit KPIs to Google Sheets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If High Concentration Risk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Supplier CSV Rows": {
+      "main": [
+        [
+          {
+            "node": "Convert Suppliers to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Suppliers to CSV": {
+      "main": [
+        [
+          {
+            "node": "Email Executive Audit & CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If High Concentration Risk": {
+      "main": [
+        [
+          {
+            "node": "Escalate Critical Risk to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Within Risk Tolerance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
